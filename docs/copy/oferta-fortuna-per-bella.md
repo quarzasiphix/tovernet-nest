@@ -644,6 +644,12 @@ Uwaga: {email} is bold.
 Zamówienie dla konta {email}
 ```
 
+### checkout.prefilled_note
+Uwaga: shown when some fields were filled in from details we already have.
+```text
+Część danych uzupełniliśmy za Ciebie. Sprawdź, czy są aktualne.
+```
+
 ### checkout.fields
 Uwaga: form labels. "(opcjonalnie)" is shown small.
 ```text

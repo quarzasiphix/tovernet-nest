@@ -74,13 +74,33 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
   const business = sel.buyerType === 'business';
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((x) => ({ ...x, [k]: v }));
 
+  const [prefilled, setPrefilled] = useState(false);
   useEffect(() => {
     top.current?.scrollIntoView({ block: 'start' });
     try {
       const saved = window.localStorage.getItem(formKey(def));
       if (saved) setF({ ...EMPTY, ...JSON.parse(saved), offer: false, earlyStart: false });
     } catch { /* fine */ }
-  }, [def]);
+    // Details staff stored for this recipient (server only, never in the page bundle): fill empty fields.
+    let cancelled = false;
+    void (async () => {
+      try {
+        const r = await functionAction<{ prefill: Partial<Record<'name' | 'phone' | 'street' | 'postalCode' | 'city' | 'company' | 'nip', string>> | null }>(
+          'tovernetQuote.prefill', { slug }, (await accessToken()) ?? undefined);
+        if (cancelled || !r.prefill) return;
+        const p = r.prefill;
+        setF((cur) => {
+          const next = { ...cur };
+          (['name', 'phone', 'street', 'postalCode', 'city', 'company', 'nip'] as const).forEach((k) => { if (!next[k].trim() && p[k]) next[k] = p[k]!; });
+          return next;
+        });
+        setPrefilled(true);
+        track('quote_checkout_prefilled', props);
+      } catch { /* optional */ }
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [def, slug]);
   useEffect(() => {
     // Remember typed details on this device only (not consents).
     try { window.localStorage.setItem(formKey(def), JSON.stringify({ ...f, offer: undefined, earlyStart: undefined })); } catch { /* fine */ }
@@ -233,6 +253,7 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
           )}
 
           <p className={s.signedAs}>Zamówienie dla konta <b>{email}</b></p>
+          {prefilled && <p className={s.sumSmall}>Część danych uzupełniliśmy za Ciebie. Sprawdź, czy są aktualne.</p>}
 
           <div className={s.form}>
             {business && (
