@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, Minus, Plus, ShieldCheck } from 'lucide-react';
-import { publicAction } from '@/lib/tovernet/api';
+import { functionAction, publicAction } from '@/lib/tovernet/api';
 import { money } from '@/lib/tovernet/money';
 import { TOVERNET_PHONE } from '@/lib/tovernet/brand';
 import { track } from '@/lib/tovernet/analytics';
@@ -92,7 +92,7 @@ export default function QuotePage({ def, slug }: { def: QuoteDefinition; slug: s
     window.history.replaceState(null, '', window.location.pathname);
     void (async () => {
       try {
-        const r = await publicAction<{ status: string }>('tovernetQuote.confirm', { orderId, paymentIntentId: pi }, (await session.accessToken()) ?? undefined);
+        const r = await functionAction<{ status: string }>('tovernetQuote.confirm', { orderId, paymentIntentId: pi }, (await session.accessToken()) ?? undefined);
         if (r.status === 'paid') { track('quote_payment_succeeded', { ...propsRef.current, via: 'redirect' }); setView('paid'); }
       } catch { /* the webhook settles it; staff sees it */ }
     })();

@@ -73,3 +73,29 @@ export type NicheVariantKey =
   | 'law_firm'
   | 'business';
 export type VariantKey = ConstructionVariantKey | NicheVariantKey;
+
+/**
+ * Direct call to KsięgaI's public-api edge function, for actions the gateway does not list yet
+ * (tovernetQuote.*, 2026-11-27: the gateway allowlist change is committed but not deployed).
+ * Same auth model as the gateway route: anonymous, or the user's access token. The function
+ * answers with the bare body or { error }. Switch callers back to publicAction once deployed.
+ */
+export async function functionAction<T>(
+  action: string,
+  payload: Record<string, unknown>,
+  accessToken?: string,
+): Promise<T> {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
+  const anon = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  if (!url || !anon) throw new Error('Coś poszło nie tak. Spróbuj ponownie.');
+  const res = await fetch(`${url}/functions/v1/public-api`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json', apikey: anon, Authorization: `Bearer ${accessToken ?? anon}` },
+    body: JSON.stringify({ action, ...payload }),
+  });
+  const body = await res.json().catch(() => null);
+  if (!res.ok || !body || body.error) {
+    throw new Error(typeof body?.error === 'string' ? body.error : body?.error?.message ?? 'Coś poszło nie tak. Spróbuj ponownie.');
+  }
+  return body as T;
+}

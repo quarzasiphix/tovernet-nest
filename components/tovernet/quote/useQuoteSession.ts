@@ -8,7 +8,7 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import type { Session } from '@supabase/supabase-js';
-import { publicAction } from '@/lib/tovernet/api';
+import { functionAction } from '@/lib/tovernet/api';
 import { sha256hex } from '@/lib/tovernet/auth';
 import { authClient } from '@/lib/tovernet/supabase';
 import { identify, track } from '@/lib/tovernet/analytics';
@@ -33,12 +33,12 @@ export function useQuoteSession(slug: string): QuoteSession {
       if (TOKEN_RE.test(token)) {
         window.history.replaceState(null, '', window.location.pathname + window.location.search);
         try {
-          const tokens = await publicAction<{ access_token: string; refresh_token: string }>('tovernetQuote.login', {
+          const tokens = await functionAction<{ access_token: string; refresh_token: string }>('tovernetQuote.login', {
             slug, tokenHash: await sha256hex(token),
           });
           const { data, error } = await client.auth.setSession(tokens);
           if (error || !data.session) throw error ?? new Error('no session');
-          if (cancelled) return;
+          // No `cancelled` check: the token is single-use in the address bar, so this result must land.
           identify(data.session, 'quote_link');
           track('quote_link_login', { quote_slug: slug });
           setSession(data.session);

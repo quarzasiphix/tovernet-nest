@@ -6,7 +6,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, Lock, ShieldCheck } from 'lucide-react';
-import { publicAction } from '@/lib/tovernet/api';
+import { functionAction } from '@/lib/tovernet/api';
 import { money } from '@/lib/tovernet/money';
 import { track } from '@/lib/tovernet/analytics';
 import PayModal, { type ConfirmResult } from '@/components/tovernet/pay/PayModal';
@@ -88,7 +88,7 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
     setBusy(true); setError('');
     track('quote_checkout_submitted', props);
     try {
-      const res = await publicAction<{ orderId: string; clientSecret: string }>('tovernetQuote.checkout', {
+      const res = await functionAction<{ orderId: string; clientSecret: string }>('tovernetQuote.checkout', {
         slug,
         version: def.version,
         selection: sel,
@@ -111,7 +111,7 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
   const confirm = async (intentId: string): Promise<ConfirmResult> => {
     if (!pay) return { status: 'failed', message: paymentMessage(null) };
     try {
-      const r = await publicAction<{ paymentStatus: string; status: string; error: string | null }>('tovernetQuote.confirm',
+      const r = await functionAction<{ paymentStatus: string; status: string; error: string | null }>('tovernetQuote.confirm',
         { orderId: pay.orderId, paymentIntentId: intentId }, (await accessToken()) ?? undefined);
       if (r.status === 'paid') {
         track('quote_payment_succeeded', { ...props, amount_minor: first.amountMinor }, { beforeNavigation: true });
