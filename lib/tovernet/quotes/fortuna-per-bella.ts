@@ -103,4 +103,6 @@ export const fortunaPerBella: QuoteDefinition = {
 export const QUOTES: Record<string, QuoteDefinition> = {
   // Unguessable slug: the page is public but unlisted (noindex, not in the sitemap).
   'fortuna-per-bella-w7k3qx': fortunaPerBella,
+  // Owner's preview copy (recipient test@wiktor.vip in tovernet.quotes), same offer. Remove after review.
+  'fortuna-per-bella-test-2a617510': fortunaPerBella,
 };
