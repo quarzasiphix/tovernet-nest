@@ -1,16 +1,16 @@
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { unstable_setRequestLocale } from 'next-intl/server';
-import { ArrowRight, Sparkles, Calculator, PawPrint, Dog, Flower2, Hourglass, PanelsTopLeft, Database } from 'lucide-react';
+import { ArrowRight, Sparkles, Calculator, PawPrint, Dog, Flower2, Hourglass, PanelsTopLeft, Database, Globe } from 'lucide-react';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import { buildMetadata } from '@/lib/seo';
 
 type ProjectItem = { name: string; badge: string; description: string; cta?: string; url?: string; slug?: string };
 
-const OWN_BRAND_ICONS = [Calculator, PawPrint, Dog];
-const OWN_BRAND_GLOWS = ['magical-glow', 'magical-glow-green', 'magical-glow-forest'];
-const OWN_BRAND_ACCENTS = ['text-ksiegai-400', 'text-globalpet-400', 'text-anemalo-400'];
+const OWN_BRAND_ICONS = [Calculator, PawPrint, Dog, Globe];
+const OWN_BRAND_GLOWS = ['magical-glow', 'magical-glow-green', 'magical-glow-forest', 'magical-glow'];
+const OWN_BRAND_ACCENTS = ['text-ksiegai-400', 'text-globalpet-400', 'text-anemalo-400', 'text-tovernet-400'];
 
 const CLIENT_ICONS = [Flower2, Hourglass, PanelsTopLeft, PawPrint, Database];
 
@@ -23,8 +23,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
       ? 'Nasze Projekty | TOVERNET'
       : 'Our Projects | TOVERNET',
     description: isPolish
-      ? 'Nasze własne marki (KsięgaI, GlobalPet Transport) i realizacje dla klientów (Nekrolog Łódź, Gryfin York, POK CRM i inne) — systemy, które TOVERNET projektuje, buduje i utrzymuje.'
-      : 'Our own brands (KsięgaI, GlobalPet Transport) and client work (Nekrolog Łódź, Gryfin York, POK CRM, and more) — systems TOVERNET designs, builds, and maintains.',
+      ? 'Nasze własne marki (KsięgaI, Dalvo, GlobalPet Transport) i realizacje dla klientów (Nekrolog Łódź, Gryfin York, POK CRM i inne) — systemy, które TOVERNET projektuje, buduje i utrzymuje.'
+      : 'Our own brands (KsięgaI, Dalvo, GlobalPet Transport) and client work (Nekrolog Łódź, Gryfin York, POK CRM, and more) — systems TOVERNET designs, builds, and maintains.',
     keywords: isPolish
       ? ['portfolio TOVERNET', 'realizacje dla klientów', 'systemy dla branży zwierzęcej', 'przykłady stron dla hodowli']
       : ['TOVERNET portfolio', 'client case studies', 'animal industry systems'],

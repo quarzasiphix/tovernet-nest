@@ -771,6 +771,13 @@
           "description": "A dedicated platform connecting breeders, foundations, adoptions, community, and animal transport in one system — with an API gateway our own kennel clients already run on.",
           "cta": "See Case Study",
           "url": "/projekty/anemalo"
+        },
+        {
+          "name": "Dalvo",
+          "badge": "Business in the NL & US",
+          "description": "A workspace for running a business in the Netherlands and the United States — invoices, expenses, documents and your team in one place, with guides in English, Dutch and Polish.",
+          "cta": "Visit Dalvo",
+          "url": "https://dalvo.work/en"
         }
       ]
     },

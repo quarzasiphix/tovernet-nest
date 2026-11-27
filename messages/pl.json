@@ -771,6 +771,13 @@
           "description": "Dedykowana platforma łącząca hodowców, fundacje, adopcje, społeczność i transport zwierząt w jednym systemie — z gatewayem API, na którym już działają nasi klienci hodowlani.",
           "cta": "Zobacz Case Study",
           "url": "/projekty/anemalo"
+        },
+        {
+          "name": "Dalvo",
+          "badge": "Firma w Holandii i USA",
+          "description": "Platforma do prowadzenia firmy w Holandii i Stanach Zjednoczonych — faktury, koszty, dokumenty i zespół w jednym miejscu, z poradnikami po polsku, angielsku i niderlandzku.",
+          "cta": "Odwiedź Dalvo",
+          "url": "https://dalvo.work/pl"
         }
       ]
     },
