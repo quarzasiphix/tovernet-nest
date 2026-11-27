@@ -141,6 +141,22 @@
 
 .footer{padding:24px 16px 120px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;text-align:center}
 
+/* checkout (QuoteCheckout.tsx) */
+.main[hidden]{display:none}
+.ready{padding:22px 18px;border-radius:18px;border:1px solid rgba(100,160,255,.5);background:linear-gradient(130deg,rgba(47,107,255,.16),rgba(13,21,37,.9) 60%)}
+.checkout{max-width:1060px}
+.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 18px;padding:8px 12px;border:1px solid var(--line2);border-radius:10px;background:none;color:var(--body);font:600 14px var(--sans);cursor:pointer}
+.coLayout{display:grid;gap:22px;margin-top:22px}
+.coForm{display:grid;gap:14px;align-content:start}
+.coSummary{padding:18px;border-radius:18px;border:1px solid var(--line2);background:var(--panel)}
+.signedAs{margin:0;padding:10px 14px;border-radius:12px;background:rgba(34,211,238,.07);color:var(--body);font-size:14.5px;overflow-wrap:anywhere}
+.coGuarantee{display:flex;gap:8px;margin:16px 0 0;padding:12px 14px;border-radius:12px;background:rgba(61,220,151,.1);color:var(--body);font-size:14px}
+.coGuarantee svg{flex:none;margin-top:1px;color:var(--ok)}
+@media (min-width:900px){
+  .coLayout{grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:32px}
+  .coSummary{position:sticky;top:80px}
+}
+
 @media (min-width:720px){
   .pkgs{grid-template-columns:repeat(3,minmax(0,1fr))}
   .payGrid{grid-template-columns:repeat(3,minmax(0,1fr))}

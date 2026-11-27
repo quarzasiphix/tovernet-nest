@@ -22,5 +22,5 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
 export default function Page({ params }: { params: { slug: string } }) {
   const def = QUOTES[params.slug];
   if (!def) notFound();
-  return <QuotePage def={def} />;
+  return <QuotePage def={def} slug={params.slug} />;
 }

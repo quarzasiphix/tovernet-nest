@@ -1,15 +1,18 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Check, ChevronDown, Minus, Plus, ShieldCheck } from 'lucide-react';
 import { publicAction } from '@/lib/tovernet/api';
 import { money } from '@/lib/tovernet/money';
 import { TOVERNET_PHONE } from '@/lib/tovernet/brand';
+import { track } from '@/lib/tovernet/analytics';
 import { studioFonts } from '@/components/tovernet/studio/fonts';
 import {
   describeQuote, findPackage, priceQuote,
   type BuyerType, type PaymentOption, type QuoteDefinition, type QuoteSelection,
 } from '@/lib/tovernet/quotes/pricing';
+import QuoteCheckout from './QuoteCheckout';
+import { useQuoteSession } from './useQuoteSession';
 import s from './quote.module.css';
 
 const zl = (minor: number) => money(minor);
@@ -41,9 +44,12 @@ function loadSelection(def: QuoteDefinition): QuoteSelection | null {
   }
 }
 
-export default function QuotePage({ def }: { def: QuoteDefinition }) {
+export default function QuotePage({ def, slug }: { def: QuoteDefinition; slug: string }) {
   const [sel, setSel] = useState<QuoteSelection>(() => initialSelection(def));
   const [summaryOpen, setSummaryOpen] = useState(false);
+  const [view, setView] = useState<'configure' | 'checkout' | 'paid'>('configure');
+  const session = useQuoteSession(slug);
+  const signedIn = session.state === 'signed_in';
 
   useEffect(() => {
     const saved = loadSelection(def);
@@ -55,16 +61,59 @@ export default function QuotePage({ def }: { def: QuoteDefinition }) {
 
   const price = useMemo(() => priceQuote(def, sel), [def, sel]);
   const pkg = findPackage(def, sel.packageKey);
-  const update = (patch: Partial<QuoteSelection>) => setSel((cur) => ({ ...cur, ...patch }));
+  // PostHog context on every quote event (lib/tovernet/analytics prefixes tovernet_).
+  const props = {
+    quote: def.id, quote_version: def.version, quote_package: sel.packageKey, quote_payment: sel.payment,
+    quote_buyer_type: sel.buyerType, quote_plan: sel.planKey, quote_total_minor: price.totalMinor,
+    quote_first_minor: price.payments[0].amountMinor, quote_rounds: price.revisionRounds, quote_signed_in: signedIn,
+  };
+  const propsRef = useRef(props);
+  propsRef.current = props;
+  const update = (patch: Partial<QuoteSelection>, event?: string, extra: Record<string, unknown> = {}) => {
+    setSel((cur) => ({ ...cur, ...patch }));
+    if (event) track(event, { ...propsRef.current, ...extra });
+  };
+
+  // One view event per visit, once we know whether the personal link signed the visitor in.
+  const viewed = useRef(false);
+  useEffect(() => {
+    if (session.state === 'loading' || viewed.current) return;
+    viewed.current = true;
+    track('quote_viewed', { ...propsRef.current, quote_signed_in: session.state === 'signed_in', quote_link_failed: session.state === 'anonymous' && session.linkFailed });
+  }, [session]);
+
+  // Back from a payment method that redirected (rare for BLIK and card): settle and show the result.
+  useEffect(() => {
+    if (session.state !== 'signed_in') return;
+    const q = new URLSearchParams(window.location.search);
+    const orderId = q.get('platnosc');
+    const pi = q.get('payment_intent');
+    if (!orderId || !pi) return;
+    window.history.replaceState(null, '', window.location.pathname);
+    void (async () => {
+      try {
+        const r = await publicAction<{ status: string }>('tovernetQuote.confirm', { orderId, paymentIntentId: pi }, (await session.accessToken()) ?? undefined);
+        if (r.status === 'paid') { track('quote_payment_succeeded', { ...propsRef.current, via: 'redirect' }); setView('paid'); }
+      } catch { /* the webhook settles it; staff sees it */ }
+    })();
+  }, [session]);
+
+  const openCheckout = () => {
+    track('quote_checkout_opened', props);
+    setSummaryOpen(false);
+    setView('checkout');
+  };
 
   const choosePackage = (key: string) => {
     const next = findPackage(def, key);
     // Add-ons that the new package already includes are dropped, so they are never charged twice.
-    update({ packageKey: key, addedFeatures: sel.addedFeatures.filter((f) => !next.includes.includes(f)) });
+    update({ packageKey: key, addedFeatures: sel.addedFeatures.filter((f) => !next.includes.includes(f)) }, 'quote_package_selected', { quote_package: key });
   };
-  const toggleFeature = (key: string) =>
-    update({ addedFeatures: sel.addedFeatures.includes(key) ? sel.addedFeatures.filter((k) => k !== key) : [...sel.addedFeatures, key] });
-  const setExtra = (key: string, qty: number) => update({ extras: { ...sel.extras, [key]: qty } });
+  const toggleFeature = (key: string) => {
+    const on = !sel.addedFeatures.includes(key);
+    update({ addedFeatures: on ? [...sel.addedFeatures, key] : sel.addedFeatures.filter((k) => k !== key) }, 'quote_feature_toggled', { feature: key, on });
+  };
+  const setExtra = (key: string, qty: number) => update({ extras: { ...sel.extras, [key]: qty } }, 'quote_extra_changed', { extra: key, quantity: qty });
 
   const validUntil = new Date(`${def.validUntil}T12:00:00`).toLocaleDateString('pl-PL', { day: 'numeric', month: 'long', year: 'numeric' });
   const today = price.payments[0];
@@ -77,7 +126,23 @@ export default function QuotePage({ def }: { def: QuoteDefinition }) {
         <span className={s.barNote}>Oferta ważna do {validUntil}</span>
       </header>
 
-      <main className={s.main}>
+      {view === 'checkout' && session.state === 'signed_in' && (
+        <main className={s.main}>
+          <QuoteCheckout def={def} slug={slug} sel={sel} price={price} email={session.email} accessToken={session.accessToken}
+            props={props} onBuyerType={(t) => update({ buyerType: t }, 'quote_buyer_type_selected', { quote_buyer_type: t, step: 'checkout' })}
+            onBack={() => setView('configure')} onPaid={() => setView('paid')} />
+        </main>
+      )}
+      {view === 'paid' && (
+        <main className={s.main}>
+          <section className={`${s.step} ${s.done}`}>
+            <h1 className={s.h1}>Dziękujemy, zaczynamy!</h1>
+            <p className={s.body}>Pierwsza płatność jest opłacona. W ciągu 1 dnia roboczego odezwiemy się, żeby ustalić materiały i termin pierwszego podglądu strony.</p>
+            <p className={s.body}>Pytania? Zadzwoń: <a href={TOVERNET_PHONE.href}>{TOVERNET_PHONE.label}</a> albo napisz: <a href="mailto:contact@tovernet.online">contact@tovernet.online</a>.</p>
+          </section>
+        </main>
+      )}
+      <main className={s.main} hidden={view !== 'configure'}>
         <section className={s.hero}>
           <p className={s.kicker}>Oferta dla hodowli {def.customer.kennel}</p>
           <h1 className={s.h1}>Strona, na której Twoje Westie wyglądają tak dobrze jak na wystawie</h1>
@@ -153,7 +218,7 @@ export default function QuotePage({ def }: { def: QuoteDefinition }) {
                     <b>Dodatkowe rundy poprawek</b>
                     <span>W cenie masz {pkg.revisionRounds}. Każda kolejna {zl(def.roundPriceMinor)}. Możesz też dokupić ją później.</span>
                   </div>
-                  <Stepper value={sel.extraRounds} max={def.maxExtraRounds} onChange={(q) => update({ extraRounds: q })} label="Dodatkowe rundy poprawek" />
+                  <Stepper value={sel.extraRounds} max={def.maxExtraRounds} onChange={(q) => update({ extraRounds: q }, 'quote_rounds_changed', { extra_rounds: q })} label="Dodatkowe rundy poprawek" />
                 </li>
               </ul>
 
@@ -166,7 +231,7 @@ export default function QuotePage({ def }: { def: QuoteDefinition }) {
             <Step n={3} title="Jak chcesz zapłacić za stronę" note="Cena strony jest ta sama przy każdej formie płatności. Bez odsetek i bez dodatkowych opłat.">
               <div className={s.seg} role="radiogroup" aria-label="Kupuję jako">
                 {([['consumer', 'Kupuję prywatnie'], ['business', 'Kupuję jako firma']] as [BuyerType, string][]).map(([k, label]) => (
-                  <button key={k} type="button" role="radio" aria-checked={sel.buyerType === k} onClick={() => update({ buyerType: k })}>{label}</button>
+                  <button key={k} type="button" role="radio" aria-checked={sel.buyerType === k} onClick={() => update({ buyerType: k }, 'quote_buyer_type_selected', { quote_buyer_type: k })}>{label}</button>
                 ))}
               </div>
               <div className={s.payGrid} role="radiogroup" aria-label="Forma płatności">
@@ -177,7 +242,7 @@ export default function QuotePage({ def }: { def: QuoteDefinition }) {
                   ['split', 'Połowa teraz, połowa po akceptacji', 'Drugą część płacisz, gdy strona Ci się podoba'],
                   ['full', 'Całość od razu', 'Jedna płatność przy zamówieniu'],
                 ] as [PaymentOption, string, string][]).map(([k, label, hint]) => (
-                  <button key={k} type="button" role="radio" aria-checked={sel.payment === k} onClick={() => update({ payment: k })}
+                  <button key={k} type="button" role="radio" aria-checked={sel.payment === k} onClick={() => update({ payment: k }, 'quote_payment_selected', { quote_payment: k })}
                     className={`${s.card} ${s.payCard} ${sel.payment === k ? s.cardOn : ''}`}>
                     <span className={s.cardHead}><b>{label}</b><Radio on={sel.payment === k} /></span>
                     <span className={s.raty}>{hint}</span>
@@ -195,7 +260,7 @@ export default function QuotePage({ def }: { def: QuoteDefinition }) {
                 {def.plans.map((p) => {
                   const on = p.key === sel.planKey;
                   return (
-                    <button key={p.key} type="button" role="radio" aria-checked={on} onClick={() => update({ planKey: p.key })}
+                    <button key={p.key} type="button" role="radio" aria-checked={on} onClick={() => update({ planKey: p.key }, 'quote_plan_selected', { quote_plan: p.key })}
                       className={`${s.card} ${on ? s.cardOn : ''}`}>
                       {p.recommended && <span className={s.badge}>Polecamy</span>}
                       <span className={s.cardHead}><b>{p.name}</b><Radio on={on} /></span>
@@ -210,7 +275,15 @@ export default function QuotePage({ def }: { def: QuoteDefinition }) {
             </Step>
 
             <Process />
-            <Accept def={def} sel={sel} price={price} />
+            {signedIn ? (
+              <section id="akceptacja" className={`${s.step} ${s.ready}`}>
+                <h2 className={s.h2}>Gotowe? Zamów stronę</h2>
+                <p className={s.stepNote}>Podasz dane do zamówienia i zapłacisz pierwszą płatność, {zl(price.payments[0].amountMinor)}. Potem od razu zaczynamy.</p>
+                <button type="button" className={s.cta} onClick={openCheckout}>Przejdź do zamówienia</button>
+              </section>
+            ) : (
+              <Accept def={def} sel={sel} price={price} linkFailed={session.state === 'anonymous' && session.linkFailed} props={props} />
+            )}
           </div>
 
           <aside className={`${s.summary} ${summaryOpen ? s.summaryOpen : ''}`} aria-label="Podsumowanie">
@@ -240,7 +313,9 @@ export default function QuotePage({ def }: { def: QuoteDefinition }) {
               <p className={s.sumRow}><span>{price.plan.name}</span><b>{zl(price.plan.monthlyMinor)}/mies.</b></p>
               <p className={s.sumSmall}>Osobno od płatności za stronę. Od dnia publikacji.</p>
 
-              <a className={s.cta} href="#akceptacja" onClick={() => setSummaryOpen(false)}>Wybieram tę wersję</a>
+              {signedIn
+                ? <button type="button" className={s.cta} onClick={openCheckout}>Przejdź do zamówienia</button>
+                : <a className={s.cta} href="#akceptacja" onClick={() => setSummaryOpen(false)}>Wybieram tę wersję</a>}
             </div>
           </aside>
         </div>
@@ -339,7 +414,7 @@ function Process() {
 type Form = { name: string; email: string; phone: string; company: string; nip: string; address: string; message: string; agree: boolean };
 const EMPTY: Form = { name: '', email: '', phone: '', company: '', nip: '', address: '', message: '', agree: false };
 
-function Accept({ def, sel, price }: { def: QuoteDefinition; sel: QuoteSelection; price: ReturnType<typeof priceQuote> }) {
+function Accept({ def, sel, price, linkFailed, props }: { def: QuoteDefinition; sel: QuoteSelection; price: ReturnType<typeof priceQuote>; linkFailed: boolean; props: Record<string, unknown> }) {
   const [f, setF] = useState<Form>(EMPTY);
   const [state, setState] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle');
   const set = <K extends keyof Form>(k: K, v: Form[K]) => setF((x) => ({ ...x, [k]: v }));
@@ -366,8 +441,10 @@ function Accept({ def, sel, price }: { def: QuoteDefinition; sel: QuoteSelection
         notes,
       });
       setState('sent');
+      track('quote_inquiry_sent', props);
     } catch {
       setState('error');
+      track('quote_inquiry_failed', props);
     }
   };
 
@@ -383,7 +460,9 @@ function Accept({ def, sel, price }: { def: QuoteDefinition; sel: QuoteSelection
   return (
     <section id="akceptacja" className={s.step}>
       <h2 className={s.h2}>Wybieram tę wersję</h2>
-      <p className={s.stepNote}>To jeszcze nie zamówienie i nic nie płacisz. Na tej podstawie przygotujemy umowę, którą przeczytasz i zaakceptujesz, a potem link do pierwszej płatności.</p>
+      <p className={s.stepNote}>{linkFailed
+        ? 'Ten osobisty link wygasł albo oferta jest już opłacona. Wyślij nam swój wybór, a odezwiemy się z nowym linkiem.'
+        : 'Zamówić i zapłacić możesz z osobistego linku w e-mailu od nas. Możesz też wysłać nam swój wybór i pytania, nic nie płacisz.'}</p>
       <form className={s.form} onSubmit={submit} noValidate>
         <label>Imię i nazwisko<input value={f.name} onChange={(e) => set('name', e.target.value)} autoComplete="name" required /></label>
         <label>E-mail<input type="email" value={f.email} onChange={(e) => set('email', e.target.value)} autoComplete="email" required /></label>
