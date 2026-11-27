@@ -165,7 +165,7 @@ export function priceQuote(def: QuoteDefinition, sel: QuoteSelection): QuotePric
     lines,
     totalMinor,
     revisionRounds: pkg.revisionRounds + sel.extraRounds,
-    features: [...features],
+    features: Array.from(features),
     payments: schedule(totalMinor, sel, def),
     plan,
   };
