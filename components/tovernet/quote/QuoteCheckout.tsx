@@ -5,7 +5,7 @@
 // see ksiegai public-api domains/tovernet/quote.actions.ts. Staff is notified when it is paid.
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, Lock, ShieldCheck } from 'lucide-react';
+import { ArrowLeft, Check, Copy, Landmark, Lock, ShieldCheck } from 'lucide-react';
 import { functionAction } from '@/lib/tovernet/api';
 import { money } from '@/lib/tovernet/money';
 import { track } from '@/lib/tovernet/analytics';
@@ -24,7 +24,9 @@ const ERRORS: Record<string, string> = {
   terms_not_accepted: 'Zaznacz akceptację warunków oferty.',
   invalid_selection: 'Coś jest nie tak z wybraną konfiguracją. Odśwież stronę.',
   rate_limited: 'Za dużo prób w krótkim czasie. Spróbuj za kilka minut.',
-  checkout_disabled: 'Płatności są chwilowo wyłączone. Napisz do nas, a dokończymy zamówienie inaczej.',
+  checkout_disabled: 'Płatność BLIK i kartą jest chwilowo wyłączona. Wybierz przelew bankowy.',
+  transfer_unavailable: 'Przelew jest chwilowo niedostępny. Wybierz BLIK albo kartę, albo napisz do nas.',
+  order_cancelled: 'To zamówienie zostało zastąpione nowszym. Zacznij zamówienie jeszcze raz.',
   'Not authenticated': 'Sesja wygasła. Otwórz ofertę ponownie z linku w e-mailu.',
 };
 const errorText = (e: unknown) => {
@@ -39,6 +41,10 @@ const validNip = (nip: string) =>
 type Form = { name: string; phone: string; street: string; postalCode: string; city: string; company: string; nip: string; offer: boolean; earlyStart: boolean };
 const EMPTY: Form = { name: '', phone: '', street: '', postalCode: '', city: '', company: '', nip: '', offer: false, earlyStart: false };
 const formKey = (def: QuoteDefinition) => `tv-quote-buyer:${def.id}`;
+
+type Transfer = { reference: string; amount_minor: number; recipient: string; recipient_address: string; account: string; bank: string | null };
+/** Polish NRB in the usual groups: 12 3456 7890 1234 5678 9012 3456. */
+const nrb = (a: string) => `${a.slice(0, 2)} ${a.slice(2).replace(/(.{4})/g, '$1 ').trim()}`;
 
 type Props = {
   def: QuoteDefinition;
@@ -58,6 +64,11 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [pay, setPay] = useState<{ orderId: string; clientSecret: string } | null>(null);
+  const [method, setMethod] = useState<'stripe' | 'transfer' | null>(null);
+  const [transfer, setTransfer] = useState<{ orderId: string; details: Transfer } | null>(null);
+  const [declared, setDeclared] = useState(false);
+  const [declaring, setDeclaring] = useState(false);
+  const [copied, setCopied] = useState('');
   const paid = useRef(false);
   const top = useRef<HTMLDivElement>(null);
   const business = sel.buyerType === 'business';
@@ -77,7 +88,7 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
 
   const nip = f.nip.replace(/[\s-]/g, '');
   const postalOk = /^\d{2}-\d{3}$/.test(f.postalCode.trim());
-  const ready = f.name.trim().length >= 3 && f.street.trim() && postalOk && f.city.trim() && f.offer
+  const ready = method !== null && f.name.trim().length >= 3 && f.street.trim() && postalOk && f.city.trim() && f.offer
     && (!business || (f.company.trim() && validNip(nip)));
   const first = price.payments[0];
   const later = price.payments.slice(1);
@@ -88,8 +99,9 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
     setBusy(true); setError('');
     track('quote_checkout_submitted', props);
     try {
-      const res = await functionAction<{ orderId: string; clientSecret: string }>('tovernetQuote.checkout', {
+      const res = await functionAction<{ orderId: string; clientSecret?: string; transfer?: Transfer }>('tovernetQuote.checkout', {
         slug,
+        channel: method,
         version: def.version,
         selection: sel,
         expectedFirstMinor: first.amountMinor,
@@ -98,8 +110,14 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
         consents: { offer: f.offer, earlyStart: !business && f.earlyStart },
       }, (await accessToken()) ?? undefined);
       try { window.sessionStorage.setItem(`tv-quote-order:${def.id}`, res.orderId); } catch { /* fine */ }
-      setPay(res);
-      track('quote_payment_opened', { ...props, amount_minor: first.amountMinor });
+      if (res.transfer) {
+        setTransfer({ orderId: res.orderId, details: res.transfer });
+        track('quote_transfer_shown', { ...props, amount_minor: first.amountMinor });
+        top.current?.scrollIntoView({ block: 'start' });
+      } else if (res.clientSecret) {
+        setPay({ orderId: res.orderId, clientSecret: res.clientSecret });
+        track('quote_payment_opened', { ...props, amount_minor: first.amountMinor });
+      }
     } catch (err) {
       setError(errorText(err));
       track('quote_checkout_error', { ...props, code: err instanceof Error ? err.message : 'unknown' });
@@ -126,6 +144,75 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
       return { status: 'pending' };
     }
   };
+
+  const copy = async (key: string, value: string) => {
+    try { await navigator.clipboard.writeText(value); setCopied(key); window.setTimeout(() => setCopied(''), 1800); } catch { /* fine */ }
+    track('quote_transfer_copied', { ...props, field: key });
+  };
+  const declare = async () => {
+    if (!transfer || declaring) return;
+    setDeclaring(true); setError('');
+    try {
+      await functionAction('tovernetQuote.transferDeclare', { orderId: transfer.orderId }, (await accessToken()) ?? undefined);
+      setDeclared(true);
+      track('quote_transfer_declared', { ...props, amount_minor: first.amountMinor }, { beforeNavigation: true });
+    } catch (err) {
+      setError(errorText(err));
+      track('quote_checkout_error', { ...props, code: err instanceof Error ? err.message : 'unknown', step: 'transfer_declare' });
+    } finally {
+      setDeclaring(false);
+    }
+  };
+
+  if (transfer) {
+    const t = transfer.details;
+    const proof = `mailto:contact@tovernet.online?subject=${encodeURIComponent(`Potwierdzenie przelewu ${t.reference}`)}&body=${encodeURIComponent(`Dzień dobry,\n\nw załączniku potwierdzenie przelewu ${money(t.amount_minor)} za stronę dla hodowli ${def.customer.kennel} (tytuł: ${t.reference}).\n\n${f.name}`)}`;
+    const rows: [string, string, string][] = [
+      ['amount', 'Kwota', money(t.amount_minor)],
+      ['recipient', 'Odbiorca', t.recipient],
+      ['account', 'Numer konta', nrb(t.account)],
+      ['reference', 'Tytuł przelewu', t.reference],
+    ];
+    return (
+      <div ref={top} className={s.checkout}>
+        {!declared && <button type="button" className={s.back} onClick={() => setTransfer(null)}><ArrowLeft size={16} aria-hidden /> Wróć</button>}
+        <p className={s.kicker}>Zamówienie · {def.customer.kennel}</p>
+        {declared ? (
+          <section className={`${s.step} ${s.done}`}>
+            <h1 className={s.h1}>Dziękujemy!</h1>
+            <p className={s.body}>Gdy przelew dotrze na nasze konto (zwykle w 1 dzień roboczy), potwierdzimy to e-mailem na {email} i zaczynamy pracę nad Twoją stroną.</p>
+            <p className={s.body}>Chcesz przyspieszyć? Wyślij nam potwierdzenie przelewu z banku.</p>
+            <a className={s.cta} href={proof} onClick={() => track('quote_transfer_proof_clicked', props)}>Wyślij potwierdzenie przelewu</a>
+            <p className={s.sumSmall}>Albo prześlij je na contact@tovernet.online, w tytule: {t.reference}.</p>
+          </section>
+        ) : (
+          <>
+            <h1 className={s.h1}>Dane do przelewu</h1>
+            <p className={s.body}>Zrób przelew w swoim banku, a potem kliknij „Przelew wysłany”. Pierwsza płatność: {money(t.amount_minor)} z {money(price.totalMinor)} za stronę.</p>
+            <dl className={s.transfer}>
+              {rows.map(([k, label, value]) => (
+                <div key={k}>
+                  <dt>{label}</dt>
+                  <dd><span>{value}</span>
+                    {k !== 'recipient' && (
+                      <button type="button" onClick={() => void copy(k, k === 'account' ? t.account : k === 'amount' ? (t.amount_minor / 100).toFixed(2).replace('.', ',') : value)}
+                        aria-label={`Kopiuj: ${label}`}>{copied === k ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />}</button>
+                    )}
+                  </dd>
+                </div>
+              ))}
+              <div><dt>Adres odbiorcy</dt><dd><span>{t.recipient_address}</span></dd></div>
+            </dl>
+            <p className={s.sumSmall}>Ważne: wpisz tytuł {t.reference}, żebyśmy od razu przypisali wpłatę do Twojego zamówienia.</p>
+            {error && <p className={s.err} role="alert">{error}</p>}
+            <button type="button" className={s.cta} onClick={() => void declare()} disabled={declaring}>
+              <Landmark size={16} aria-hidden style={{ marginRight: 8 }} />{declaring ? 'Zapisujemy…' : 'Przelew wysłany'}
+            </button>
+          </>
+        )}
+      </div>
+    );
+  }
 
   return (
     <div ref={top} className={s.checkout}>
@@ -177,12 +264,23 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
             )}
           </div>
 
+          <h2 className={s.h3}>Jak zapłacisz {money(first.amountMinor)}?</h2>
+          <div className={s.payGrid2} role="radiogroup" aria-label="Metoda płatności">
+            {([['stripe', 'BLIK albo karta', 'Od razu, w bezpiecznym oknie Stripe'], ['transfer', 'Przelew bankowy', 'Dostaniesz dane do przelewu, zaczynamy po wpływie']] as const).map(([k, label, hint]) => (
+              <button key={k} type="button" role="radio" aria-checked={method === k}
+                onClick={() => { setMethod(k); track('quote_payment_channel_selected', { ...props, channel: k }); }}
+                className={`${s.card} ${s.payCard} ${method === k ? s.cardOn : ''}`}>
+                <span className={s.cardHead}><b>{label}</b><span className={`${s.radio} ${method === k ? s.radioOn : ''}`} aria-hidden><Check size={14} /></span></span>
+                <span className={s.raty}>{hint}</span>
+              </button>
+            ))}
+          </div>
           {error && <p className={s.err} role="alert">{error}</p>}
           <button type="submit" className={s.cta} disabled={!ready || busy}>
-            <Lock size={16} aria-hidden style={{ marginRight: 8 }} />
-            {busy ? 'Przygotowujemy płatność…' : `Zapłać ${money(first.amountMinor)} i zaczynamy`}
+            {method === 'transfer' ? <Landmark size={16} aria-hidden style={{ marginRight: 8 }} /> : <Lock size={16} aria-hidden style={{ marginRight: 8 }} />}
+            {busy ? 'Przygotowujemy…' : method === 'transfer' ? `Zamawiam i płacę przelewem ${money(first.amountMinor)}` : `Zapłać ${money(first.amountMinor)} i zaczynamy`}
           </button>
-          <p className={s.sumSmall} style={{ textAlign: 'center' }}>BLIK albo karta. Płatność obsługuje Stripe, nie widzimy danych Twojej karty.</p>
+          <p className={s.sumSmall} style={{ textAlign: 'center' }}>{method === 'transfer' ? 'Dane do przelewu zobaczysz w następnym kroku.' : 'BLIK albo karta. Płatność obsługuje Stripe, nie widzimy danych Twojej karty.'}</p>
         </form>
 
         <aside className={s.coSummary} aria-label="Twoje zamówienie">

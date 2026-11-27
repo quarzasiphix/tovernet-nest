@@ -152,12 +152,20 @@
 .signedAs{margin:0;padding:10px 14px;border-radius:12px;background:rgba(34,211,238,.07);color:var(--body);font-size:14.5px;overflow-wrap:anywhere}
 .coGuarantee{display:flex;gap:8px;margin:16px 0 0;padding:12px 14px;border-radius:12px;background:rgba(61,220,151,.1);color:var(--body);font-size:14px}
 .coGuarantee svg{flex:none;margin-top:1px;color:var(--ok)}
+.payGrid2{display:grid;gap:10px}
+.transfer{display:grid;gap:0;margin:18px 0 12px;padding:4px 16px;border-radius:16px;border:1px solid var(--line2);background:var(--panel)}
+.transfer>div{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid var(--line)}
+.transfer>div:last-child{border-bottom:0}
+.transfer dt{font:500 12px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.transfer dd{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0;font:700 17px/1.35 var(--display);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.transfer dd button{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--line2);border-radius:10px;background:rgba(255,255,255,.04);color:var(--ink);cursor:pointer}
 @media (min-width:900px){
   .coLayout{grid-template-columns:minmax(0,1fr) 340px;align-items:start;gap:32px}
   .coSummary{position:sticky;top:80px}
 }
 
 @media (min-width:720px){
+  .payGrid2{grid-template-columns:1fr 1fr}
   .pkgs{grid-template-columns:repeat(3,minmax(0,1fr))}
   .payGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .form{grid-template-columns:1fr 1fr}
