@@ -3,6 +3,9 @@ import type { QuoteDefinition } from './pricing';
 // First personal offer (inquiry 2026-11-25, /hodowcy form): Westie kennel, PL + EN, admin panel,
 // dog profiles, pedigrees, galleries. Prices: ksiegai docs/plans/tovernet/30-custom-offers.md § 6.
 // Data only. Any price or scope change: bump `version`.
+// v1: still served on the customer's link and stored in her tovernet.quotes row. v2 (new copy and
+// page design) is in fortuna-per-bella-v2.ts, on the owner's test link until approved; then switch
+// the customer slug in registry.ts and her DB row together and delete this file and QuotePage.tsx.
 export const fortunaPerBella: QuoteDefinition = {
   id: 'fortuna-per-bella',
   version: 1,
@@ -98,11 +101,4 @@ export const fortunaPerBella: QuoteDefinition = {
     },
   ],
   instalments: { count: 10, consumerFirstMinor: 70000 },
-};
-
-export const QUOTES: Record<string, QuoteDefinition> = {
-  // Unguessable slug: the page is public but unlisted (noindex, not in the sitemap).
-  'fortuna-per-bella-w7k3qx': fortunaPerBella,
-  // Owner's preview copy (recipient test@wiktor.vip in tovernet.quotes), same offer. Remove after review.
-  'fortuna-per-bella-test-2a617510': fortunaPerBella,
 };

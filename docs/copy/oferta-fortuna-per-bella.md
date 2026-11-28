@@ -1,3 +1,9 @@
+> **Superseded for v2 (2026-11-28).** This file lists the v1 copy, still live on the customer link.
+> The v2 copy (Pani voice, new packages and page design) lives in code, not here:
+> `lib/tovernet/quotes/copy.ts` (reusable Tovernet copy), `lib/tovernet/quotes/verticals/breeder.ts`
+> (breeder panel and portfolio), `lib/tovernet/quotes/fortuna-per-bella-v2.ts` (offer data and story).
+> Decisions behind it: ksiegai `docs/plans/tovernet/30-custom-offers.md` § 6c and D11–D19.
+
 # Copy: personal offer for Fortuna per Bella (oferta indywidualna)
 
 Version of the copy: 1 (2026-11-27). Live page: `https://tovernet.online/oferta-dla/fortuna-per-bella-w7k3qx/`

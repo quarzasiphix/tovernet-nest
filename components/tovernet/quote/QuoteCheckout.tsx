@@ -12,27 +12,8 @@ import { track } from '@/lib/tovernet/analytics';
 import PayModal, { type ConfirmResult } from '@/components/tovernet/pay/PayModal';
 import { paymentMessage } from '@/components/tovernet/pay/PaymentForm';
 import type { BuyerType, QuoteDefinition, QuotePrice, QuoteSelection } from '@/lib/tovernet/quotes/pricing';
+import { CHECKOUT_COPY, type CheckoutVoice } from '@/lib/tovernet/quotes/copy';
 import s from './quote.module.css';
-
-const ERRORS: Record<string, string> = {
-  quote_changed: 'Oferta została zaktualizowana. Odśwież stronę i sprawdź wybór.',
-  price_changed: 'Cena się zmieniła. Odśwież stronę i sprawdź wybór.',
-  quote_unavailable: 'Ta oferta jest niedostępna dla tego konta. Otwórz ją z linku w e-mailu od nas.',
-  quote_already_paid: 'Ta oferta jest już opłacona. Dziękujemy!',
-  invalid_nip: 'Sprawdź NIP i nazwę firmy.',
-  invalid_buyer: 'Uzupełnij imię i nazwisko oraz pełny adres (kod pocztowy w formacie 00-000).',
-  terms_not_accepted: 'Zaznacz akceptację warunków oferty.',
-  invalid_selection: 'Coś jest nie tak z wybraną konfiguracją. Odśwież stronę.',
-  rate_limited: 'Za dużo prób w krótkim czasie. Spróbuj za kilka minut.',
-  checkout_disabled: 'Płatność BLIK i kartą jest chwilowo wyłączona. Wybierz przelew bankowy.',
-  transfer_unavailable: 'Przelew jest chwilowo niedostępny. Wybierz BLIK albo kartę, albo napisz do nas.',
-  order_cancelled: 'To zamówienie zostało zastąpione nowszym. Zacznij zamówienie jeszcze raz.',
-  'Not authenticated': 'Sesja wygasła. Otwórz ofertę ponownie z linku w e-mailu.',
-};
-const errorText = (e: unknown) => {
-  const code = e instanceof Error ? e.message : '';
-  return ERRORS[code] ?? 'Nie udało się przygotować płatności. Spróbuj ponownie albo napisz do nas.';
-};
 
 /** Same checksum as the server (quote-buyer.ts). */
 const validNip = (nip: string) =>
@@ -47,6 +28,8 @@ type Transfer = { reference: string; amount_minor: number; recipient: string; re
 const nrb = (a: string) => `${a.slice(0, 2)} ${a.slice(2).replace(/(.{4})/g, '$1 ').trim()}`;
 
 type Props = {
+  /** Form of address; 'ty' for offers without content (first design). */
+  voice?: CheckoutVoice;
   def: QuoteDefinition;
   slug: string;
   sel: QuoteSelection;
@@ -59,7 +42,9 @@ type Props = {
   onPaid: () => void;
 };
 
-export default function QuoteCheckout({ def, slug, sel, price, email, accessToken, props, onBuyerType, onBack, onPaid }: Props) {
+export default function QuoteCheckout({ voice = 'ty', def, slug, sel, price, email, accessToken, props, onBuyerType, onBack, onPaid }: Props) {
+  const t = CHECKOUT_COPY[voice];
+  const errorText = (e: unknown) => t.errors[e instanceof Error ? e.message : ''] ?? t.errors.fallback;
   const [f, setF] = useState<Form>(EMPTY);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
@@ -185,48 +170,48 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
   };
 
   if (transfer) {
-    const t = transfer.details;
-    const proof = `mailto:contact@tovernet.online?subject=${encodeURIComponent(`Potwierdzenie przelewu ${t.reference}`)}&body=${encodeURIComponent(`Dzień dobry,\n\nw załączniku potwierdzenie przelewu ${money(t.amount_minor)} za stronę dla hodowli ${def.customer.kennel} (tytuł: ${t.reference}).\n\n${f.name}`)}`;
+    const d = transfer.details;
+    const proof = `mailto:contact@tovernet.online?subject=${encodeURIComponent(`Potwierdzenie przelewu ${d.reference}`)}&body=${encodeURIComponent(`Dzień dobry,\n\nw załączniku potwierdzenie przelewu ${money(d.amount_minor)} za stronę dla hodowli ${def.customer.kennel} (tytuł: ${d.reference}).\n\n${f.name}`)}`;
     const rows: [string, string, string][] = [
-      ['amount', 'Kwota', money(t.amount_minor)],
-      ['recipient', 'Odbiorca', t.recipient],
-      ['account', 'Numer konta', nrb(t.account)],
-      ['reference', 'Tytuł przelewu', t.reference],
+      ['amount', t.transfer.rows.amount, money(d.amount_minor)],
+      ['recipient', t.transfer.rows.recipient, d.recipient],
+      ['account', t.transfer.rows.account, nrb(d.account)],
+      ['reference', t.transfer.rows.reference, d.reference],
     ];
     return (
       <div ref={top} className={s.checkout}>
-        {!declared && <button type="button" className={s.back} onClick={() => setTransfer(null)}><ArrowLeft size={16} aria-hidden /> Wróć</button>}
-        <p className={s.kicker}>Zamówienie · {def.customer.kennel}</p>
+        {!declared && <button type="button" className={s.back} onClick={() => setTransfer(null)}><ArrowLeft size={16} aria-hidden /> {t.backShort}</button>}
+        <p className={s.kicker}>{t.kicker(def.customer.kennel)}</p>
         {declared ? (
           <section className={`${s.step} ${s.done}`}>
-            <h1 className={s.h1}>Dziękujemy!</h1>
-            <p className={s.body}>Gdy przelew dotrze na nasze konto (zwykle w 1 dzień roboczy), potwierdzimy to e-mailem na {email} i zaczynamy pracę nad Twoją stroną.</p>
-            <p className={s.body}>Chcesz przyspieszyć? Wyślij nam potwierdzenie przelewu z banku.</p>
-            <a className={s.cta} href={proof} onClick={() => track('quote_transfer_proof_clicked', props)}>Wyślij potwierdzenie przelewu</a>
-            <p className={s.sumSmall}>Albo prześlij je na contact@tovernet.online, w tytule: {t.reference}.</p>
+            <h1 className={s.h1}>{t.transfer.doneTitle}</h1>
+            <p className={s.body}>{t.transfer.done(email)}</p>
+            <p className={s.body}>{t.transfer.faster}</p>
+            <a className={s.cta} href={proof} onClick={() => track('quote_transfer_proof_clicked', props)}>{t.transfer.proof}</a>
+            <p className={s.sumSmall}>{t.transfer.proofAlt(d.reference)}</p>
           </section>
         ) : (
           <>
-            <h1 className={s.h1}>Dane do przelewu</h1>
-            <p className={s.body}>Zrób przelew w swoim banku, a potem kliknij „Przelew wysłany”. Pierwsza płatność: {money(t.amount_minor)} z {money(price.totalMinor)} za stronę.</p>
+            <h1 className={s.h1}>{t.transfer.title}</h1>
+            <p className={s.body}>{t.transfer.lead(money(d.amount_minor), money(price.totalMinor))}</p>
             <dl className={s.transfer}>
               {rows.map(([k, label, value]) => (
                 <div key={k}>
                   <dt>{label}</dt>
                   <dd><span>{value}</span>
                     {k !== 'recipient' && (
-                      <button type="button" onClick={() => void copy(k, k === 'account' ? t.account : k === 'amount' ? (t.amount_minor / 100).toFixed(2).replace('.', ',') : value)}
-                        aria-label={`Kopiuj: ${label}`}>{copied === k ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />}</button>
+                      <button type="button" onClick={() => void copy(k, k === 'account' ? d.account : k === 'amount' ? (d.amount_minor / 100).toFixed(2).replace('.', ',') : value)}
+                        aria-label={t.transfer.copy(label)}>{copied === k ? <Check size={15} aria-hidden /> : <Copy size={15} aria-hidden />}</button>
                     )}
                   </dd>
                 </div>
               ))}
-              <div><dt>Adres odbiorcy</dt><dd><span>{t.recipient_address}</span></dd></div>
+              <div><dt>{t.transfer.rows.address}</dt><dd><span>{d.recipient_address}</span></dd></div>
             </dl>
-            <p className={s.sumSmall}>Ważne: wpisz tytuł {t.reference}, żebyśmy od razu przypisali wpłatę do Twojego zamówienia.</p>
+            <p className={s.sumSmall}>{t.transfer.important(d.reference)}</p>
             {error && <p className={s.err} role="alert">{error}</p>}
             <button type="button" className={s.cta} onClick={() => void declare()} disabled={declaring}>
-              <Landmark size={16} aria-hidden style={{ marginRight: 8 }} />{declaring ? 'Zapisujemy…' : 'Przelew wysłany'}
+              <Landmark size={16} aria-hidden style={{ marginRight: 8 }} />{declaring ? t.transfer.declaring : t.transfer.declare}
             </button>
           </>
         )}
@@ -236,58 +221,58 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
 
   return (
     <div ref={top} className={s.checkout}>
-      <button type="button" className={s.back} onClick={onBack}><ArrowLeft size={16} aria-hidden /> Wróć do konfiguracji</button>
-      <p className={s.kicker}>Zamówienie · {def.customer.kennel}</p>
-      <h1 className={s.h1}>Ostatni krok: dane i pierwsza płatność</h1>
-      <p className={s.body}>Po płatności od razu zaczynamy. W ciągu 1 dnia roboczego odezwiemy się, żeby ustalić materiały i termin pierwszego podglądu.</p>
+      <button type="button" className={s.back} onClick={onBack}><ArrowLeft size={16} aria-hidden /> {t.back}</button>
+      <p className={s.kicker}>{t.kicker(def.customer.kennel)}</p>
+      <h1 className={s.h1}>{t.title}</h1>
+      <p className={s.body}>{t.lead}</p>
 
       <div className={s.coLayout}>
         <form className={s.coForm} onSubmit={submit} noValidate>
-          <div className={s.seg} role="radiogroup" aria-label="Kupuję jako">
-            {([['consumer', 'Kupuję prywatnie'], ['business', 'Kupuję jako firma']] as [BuyerType, string][]).map(([k, label]) => (
-              <button key={k} type="button" role="radio" aria-checked={sel.buyerType === k} onClick={() => onBuyerType(k)}>{label}</button>
+          <div className={s.seg} role="radiogroup" aria-label={t.buyerAria}>
+            {(['consumer', 'business'] as BuyerType[]).map((k) => (
+              <button key={k} type="button" role="radio" aria-checked={sel.buyerType === k} onClick={() => onBuyerType(k)}>{t.buyerTypes[k]}</button>
             ))}
           </div>
           {sel.payment === 'instalments' && (
-            <p className={s.sumSmall}>{business ? 'Firma: 10 równych płatności.' : `Prywatnie: ${money(def.instalments.consumerFirstMinor)} na start, potem 9 płatności.`} Pierwsza płatność obok się zaktualizowała.</p>
+            <p className={s.sumSmall}>{t.instalmentNote(business, money(def.instalments.consumerFirstMinor))}</p>
           )}
 
-          <p className={s.signedAs}>Zamówienie dla konta <b>{email}</b></p>
-          {prefilled && <p className={s.sumSmall}>Część danych uzupełniliśmy za Ciebie. Sprawdź, czy są aktualne.</p>}
+          <p className={s.signedAs}>{t.signedAs} <b>{email}</b></p>
+          {prefilled && <p className={s.sumSmall}>{t.prefilled}</p>}
 
           <div className={s.form}>
             {business && (
               <>
-                <label className={s.wide}>Nazwa firmy<input value={f.company} onChange={(e) => set('company', e.target.value)} autoComplete="organization" /></label>
-                <label>NIP<input value={f.nip} onChange={(e) => set('nip', e.target.value)} inputMode="numeric" aria-invalid={nip.length > 0 && !validNip(nip)} />
-                  {nip.length >= 10 && !validNip(nip) && <small className={s.err}>Ten NIP się nie zgadza.</small>}</label>
+                <label className={s.wide}>{t.fields.company}<input value={f.company} onChange={(e) => set('company', e.target.value)} autoComplete="organization" /></label>
+                <label>{t.fields.nip}<input value={f.nip} onChange={(e) => set('nip', e.target.value)} inputMode="numeric" aria-invalid={nip.length > 0 && !validNip(nip)} />
+                  {nip.length >= 10 && !validNip(nip) && <small className={s.err}>{t.fields.nipBad}</small>}</label>
               </>
             )}
-            <label className={business ? '' : s.wide}>Imię i nazwisko<input value={f.name} onChange={(e) => set('name', e.target.value)} autoComplete="name" /></label>
-            <label>Telefon <small>(opcjonalnie)</small><input type="tel" value={f.phone} onChange={(e) => set('phone', e.target.value)} autoComplete="tel" /></label>
-            <label className={s.wide}>Ulica i numer<input value={f.street} onChange={(e) => set('street', e.target.value)} autoComplete="street-address" /></label>
-            <label>Kod pocztowy<input value={f.postalCode} onChange={(e) => set('postalCode', e.target.value)} autoComplete="postal-code" placeholder="00-000" inputMode="numeric"
+            <label className={business ? '' : s.wide}>{t.fields.name}<input value={f.name} onChange={(e) => set('name', e.target.value)} autoComplete="name" /></label>
+            <label>{t.fields.phone} <small>{t.fields.optional}</small><input type="tel" value={f.phone} onChange={(e) => set('phone', e.target.value)} autoComplete="tel" /></label>
+            <label className={s.wide}>{t.fields.street}<input value={f.street} onChange={(e) => set('street', e.target.value)} autoComplete="street-address" /></label>
+            <label>{t.fields.postalCode}<input value={f.postalCode} onChange={(e) => set('postalCode', e.target.value)} autoComplete="postal-code" placeholder="00-000" inputMode="numeric"
               aria-invalid={f.postalCode.length >= 6 && !postalOk} /></label>
-            <label>Miejscowość<input value={f.city} onChange={(e) => set('city', e.target.value)} autoComplete="address-level2" /></label>
+            <label>{t.fields.city}<input value={f.city} onChange={(e) => set('city', e.target.value)} autoComplete="address-level2" /></label>
 
             <label className={`${s.wide} ${s.check}`}>
               <input type="checkbox" checked={f.offer} onChange={(e) => set('offer', e.target.checked)} />
-              <span>Zamawiam stronę w wybranej konfiguracji i akceptuję zakres, cenę ({money(price.totalMinor)}), harmonogram płatności oraz zasady Gwarancji zadowolenia z tej oferty.</span>
+              <span>{t.consent(money(price.totalMinor))}</span>
             </label>
             {!business && (
               <>
                 <label className={`${s.wide} ${s.check}`}>
                   <input type="checkbox" checked={f.earlyStart} onChange={(e) => set('earlyStart', e.target.checked)} />
-                  <span>Proszę o rozpoczęcie prac od razu, przed upływem 14 dni na odstąpienie od umowy. <small>(opcjonalnie)</small></span>
+                  <span>{t.earlyStart} <small>{t.fields.optional}</small></span>
                 </label>
-                <p className={`${s.wide} ${s.sumSmall}`}>Kupując prywatnie, możesz odstąpić od umowy w ciągu 14 dni bez podania przyczyny. Jeśli poprosisz o wcześniejszy start i odstąpisz, zapłacisz tylko za wykonaną część. Bez zaznaczenia zaczynamy po 14 dniach.</p>
+                <p className={`${s.wide} ${s.sumSmall}`}>{t.withdrawal}</p>
               </>
             )}
           </div>
 
-          <h2 className={s.h3}>Jak zapłacisz {money(first.amountMinor)}?</h2>
-          <div className={s.payGrid2} role="radiogroup" aria-label="Metoda płatności">
-            {([['stripe', 'BLIK albo karta', 'Od razu, w bezpiecznym oknie Stripe'], ['transfer', 'Przelew bankowy', 'Dostaniesz dane do przelewu, zaczynamy po wpływie']] as const).map(([k, label, hint]) => (
+          <h2 className={s.h3}>{t.methodTitle(money(first.amountMinor))}</h2>
+          <div className={s.payGrid2} role="radiogroup" aria-label={t.methodAria}>
+            {(['stripe', 'transfer'] as const).map((k) => [k, ...t.methods[k]] as const).map(([k, label, hint]) => (
               <button key={k} type="button" role="radio" aria-checked={method === k}
                 onClick={() => { setMethod(k); track('quote_payment_channel_selected', { ...props, channel: k }); }}
                 className={`${s.card} ${s.payCard} ${method === k ? s.cardOn : ''}`}>
@@ -299,22 +284,22 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
           {error && <p className={s.err} role="alert">{error}</p>}
           <button type="submit" className={s.cta} disabled={!ready || busy}>
             {method === 'transfer' ? <Landmark size={16} aria-hidden style={{ marginRight: 8 }} /> : <Lock size={16} aria-hidden style={{ marginRight: 8 }} />}
-            {busy ? 'Przygotowujemy…' : method === 'transfer' ? `Zamawiam i płacę przelewem ${money(first.amountMinor)}` : `Zapłać ${money(first.amountMinor)} i zaczynamy`}
+            {busy ? t.preparing : method === 'transfer' ? t.submitTransfer(money(first.amountMinor)) : t.submitStripe(money(first.amountMinor))}
           </button>
-          <p className={s.sumSmall} style={{ textAlign: 'center' }}>{method === 'transfer' ? 'Dane do przelewu zobaczysz w następnym kroku.' : 'BLIK albo karta. Płatność obsługuje Stripe, nie widzimy danych Twojej karty.'}</p>
+          <p className={s.sumSmall} style={{ textAlign: 'center' }}>{method === 'transfer' ? t.submitHintTransfer : t.submitHintStripe}</p>
         </form>
 
-        <aside className={s.coSummary} aria-label="Twoje zamówienie">
-          <h2 className={s.sumH}>Twoja strona</h2>
+        <aside className={s.coSummary} aria-label={t.summaryAria}>
+          <h2 className={s.sumH}>{t.summaryWebsite}</h2>
           <ul className={s.lines}>{price.lines.map((l) => <li key={l.key}><span>{l.label}</span><span>{money(l.amountMinor)}</span></li>)}</ul>
-          <p className={s.sumRow}><span>Razem za stronę</span><b>{money(price.totalMinor)}</b></p>
-          <h2 className={s.sumH}>Płacisz teraz</h2>
-          <p className={s.sumRow}><span>Płatność 1 z {price.payments.length}</span><b className={s.big}>{money(first.amountMinor)}</b></p>
-          {later.length > 0 && <p className={s.sumSmall}>{later.length === 1 ? `Potem ${money(later[0].amountMinor)} ${later[0].when}.` : `Potem ${later.length} płatności po ok. ${money(later[0].amountMinor)}, co miesiąc od miesiąca po akceptacji strony.`}</p>}
-          <h2 className={s.sumH}>Po publikacji</h2>
-          <p className={s.sumRow}><span>Plan {price.plan.name}</span><b>{money(price.plan.monthlyMinor)}/mies.</b></p>
-          <p className={s.sumSmall}>Osobno, od dnia publikacji. Nie płacisz go teraz.</p>
-          <p className={s.coGuarantee}><ShieldCheck size={18} aria-hidden /> Nie spodoba się po rundach poprawek? Oddajemy wpłaty za stronę.</p>
+          <p className={s.sumRow}><span>{t.summaryTotal}</span><b>{money(price.totalMinor)}</b></p>
+          <h2 className={s.sumH}>{t.summaryNow}</h2>
+          <p className={s.sumRow}><span>{t.paymentOf(price.payments.length)}</span><b className={s.big}>{money(first.amountMinor)}</b></p>
+          {later.length > 0 && <p className={s.sumSmall}>{t.summaryLater(later.length, money(later[0].amountMinor), later[0].when)}</p>}
+          <h2 className={s.sumH}>{t.summaryAfter}</h2>
+          <p className={s.sumRow}><span>{t.summaryPlan(price.plan.name)}</span><b>{money(price.plan.monthlyMinor)}/mies.</b></p>
+          <p className={s.sumSmall}>{t.summaryPlanNote}</p>
+          <p className={s.coGuarantee}><ShieldCheck size={18} aria-hidden /> {t.summaryGuarantee}</p>
         </aside>
       </div>
 
@@ -322,21 +307,21 @@ export default function QuoteCheckout({ def, slug, sel, price, email, accessToke
         open={pay !== null}
         onClose={() => { setPay(null); if (paid.current) onPaid(); }}
         kicker={def.customer.kennel}
-        title={`Płatność 1 z ${price.payments.length}`}
+        title={t.paymentOf(price.payments.length)}
         todayAmount={money(first.amountMinor)}
         lines={price.lines.map((l) => ({ label: l.label, amount: money(l.amountMinor) }))}
-        future={later.length > 0 ? <p>Razem za stronę {money(price.totalMinor)}. Kolejne płatności dopiero po akceptacji strony.</p> : undefined}
-        note="BLIK albo karta. Bez odsetek i dodatkowych opłat."
+        future={later.length > 0 ? <p>{t.modal.future(money(price.totalMinor))}</p> : undefined}
+        note={t.modal.note}
         clientSecret={pay?.clientSecret ?? null}
-        submitLabel={`Zapłać ${money(first.amountMinor)}`}
+        submitLabel={t.modal.pay(money(first.amountMinor))}
         returnUrl={typeof window !== 'undefined' ? `${window.location.origin}/oferta-dla/${slug}/?platnosc=${pay?.orderId ?? ''}` : ''}
         confirm={confirm}
         onMethod={(type) => track('quote_payment_method_selected', { ...props, method: type })}
         email={email}
         success={{
-          title: 'Zaczynamy!',
-          text: `Płatność przyjęta. W ciągu 1 dnia roboczego napiszemy na ${email}, żeby ustalić materiały i termin pierwszego podglądu. Dokument sprzedaży wyślemy e-mailem.`,
-          action: { label: 'Gotowe', onClick: () => { setPay(null); onPaid(); } },
+          title: t.modal.successTitle,
+          text: t.modal.success(email),
+          action: { label: t.modal.done, onClick: () => { setPay(null); onPaid(); } },
         }}
       />
     </div>
