@@ -1,7 +1,8 @@
 'use client';
 
 import { useId, useRef, useState, type CSSProperties, type FormEvent } from 'react';
-import { Sofia_Sans, Sofia_Sans_Extra_Condensed } from 'next/font/google';
+import { Sofia_Sans } from '@/lib/fonts/google/Sofia_Sans';
+import { Sofia_Sans_Extra_Condensed } from '@/lib/fonts/google/Sofia_Sans_Extra_Condensed';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity, presentName } from '@/lib/tovernet/construction';
 import { nameScale, presentPkd } from '@/lib/tovernet/niches/business';

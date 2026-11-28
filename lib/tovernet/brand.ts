@@ -1,4 +1,5 @@
-import { IBM_Plex_Mono, Schibsted_Grotesk } from 'next/font/google';
+import { IBM_Plex_Mono } from '@/lib/fonts/google/IBM_Plex_Mono';
+import { Schibsted_Grotesk } from '@/lib/fonts/google/Schibsted_Grotesk';
 
 // Tovernet's own frame: e-mail, offer page, pricing and panel. Client concepts bring their own type.
 const sans = Schibsted_Grotesk({ subsets: ['latin', 'latin-ext'], weight: ['400', '500', '600', '700', '800'], display: 'swap', variable: '--tv-sans' });

@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from 'react';
-import { Courier_Prime, Figtree, Fraunces } from 'next/font/google';
+import { Courier_Prime } from '@/lib/fonts/google/Courier_Prime';
+import { Figtree } from '@/lib/fonts/google/Figtree';
+import { Fraunces } from '@/lib/fonts/google/Fraunces';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity, presentName } from '@/lib/tovernet/construction';
 import {

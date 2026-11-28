@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter } from '@/lib/fonts/google/Inter';
 import PostHogProvider from "@/components/PostHogProvider";
 import LoginLinkConfirm from "@/components/tovernet/LoginLinkConfirm";
 import KsiegaiReturnLink from "@/components/tovernet/KsiegaiReturnLink";

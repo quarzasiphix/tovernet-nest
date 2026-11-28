@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { Overpass, Overpass_Mono } from 'next/font/google';
+import { Overpass } from '@/lib/fonts/google/Overpass';
+import { Overpass_Mono } from '@/lib/fonts/google/Overpass_Mono';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity, presentName } from '@/lib/tovernet/construction';
 import { nameScale } from '@/lib/tovernet/niches/business';

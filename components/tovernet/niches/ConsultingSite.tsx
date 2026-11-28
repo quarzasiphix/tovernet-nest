@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { Hanken_Grotesk, Spectral } from 'next/font/google';
+import { Hanken_Grotesk } from '@/lib/fonts/google/Hanken_Grotesk';
+import { Spectral } from '@/lib/fonts/google/Spectral';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity, presentName } from '@/lib/tovernet/construction';
 import { nameScale, presentPkd, sentenceCase } from '@/lib/tovernet/niches/business';

@@ -1,7 +1,8 @@
 'use client';
 
 import { useId, useRef, useState, type FormEvent } from 'react';
-import { Bodoni_Moda, Manrope } from 'next/font/google';
+import { Bodoni_Moda } from '@/lib/fonts/google/Bodoni_Moda';
+import { Manrope } from '@/lib/fonts/google/Manrope';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity, presentName } from '@/lib/tovernet/construction';
 import { nameScale } from '@/lib/tovernet/niches/business';

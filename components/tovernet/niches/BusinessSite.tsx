@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { DM_Mono, Newsreader, Onest } from 'next/font/google';
+import { DM_Mono } from '@/lib/fonts/google/DM_Mono';
+import { Newsreader } from '@/lib/fonts/google/Newsreader';
+import { Onest } from '@/lib/fonts/google/Onest';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity, presentName } from '@/lib/tovernet/construction';
 import {

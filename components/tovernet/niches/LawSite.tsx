@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { Archivo_Narrow, Spectral } from 'next/font/google';
+import { Archivo_Narrow } from '@/lib/fonts/google/Archivo_Narrow';
+import { Spectral } from '@/lib/fonts/google/Spectral';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity, presentName } from '@/lib/tovernet/construction';
 import { nameScale, presentPkd } from '@/lib/tovernet/niches/business';

@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { Familjen_Grotesk, JetBrains_Mono } from 'next/font/google';
+import { Familjen_Grotesk } from '@/lib/fonts/google/Familjen_Grotesk';
+import { JetBrains_Mono } from '@/lib/fonts/google/JetBrains_Mono';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity, presentName } from '@/lib/tovernet/construction';
 import { initials, nameScale, presentPkd } from '@/lib/tovernet/niches/business';

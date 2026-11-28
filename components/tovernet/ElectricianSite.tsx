@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
-import { Barlow, Barlow_Condensed } from 'next/font/google';
+import { Barlow } from '@/lib/fonts/google/Barlow';
+import { Barlow_Condensed } from '@/lib/fonts/google/Barlow_Condensed';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity, presentName } from '@/lib/tovernet/construction';
 import { BUILDINGS, CIRCUITS, FORM_COPY, PREPARE, SAFETY, STEPS, type Circuit } from '@/lib/tovernet/electrician';

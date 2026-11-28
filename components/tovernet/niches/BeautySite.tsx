@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
-import { Noto_Serif_Display, Jost } from 'next/font/google';
+import { Noto_Serif_Display } from '@/lib/fonts/google/Noto_Serif_Display';
+import { Jost } from '@/lib/fonts/google/Jost';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity } from '@/lib/tovernet/construction';
 import { beautyName, beautyVariant, DAYPART, HOURS, STEPS, STRANDS, TIPS, WHEN, type BeautyVariant } from '@/lib/tovernet/niches/beauty';

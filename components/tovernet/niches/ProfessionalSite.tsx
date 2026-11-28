@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
-import { Newsreader, Public_Sans } from 'next/font/google';
+import { Newsreader } from '@/lib/fonts/google/Newsreader';
+import { Public_Sans } from '@/lib/fonts/google/Public_Sans';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity, presentName } from '@/lib/tovernet/construction';
 import {

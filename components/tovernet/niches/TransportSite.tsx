@@ -1,7 +1,8 @@
 'use client';
 
 import { useCallback, useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
-import { Archivo, Overpass_Mono } from 'next/font/google';
+import { Archivo } from '@/lib/fonts/google/Archivo';
+import { Overpass_Mono } from '@/lib/fonts/google/Overpass_Mono';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity, presentName } from '@/lib/tovernet/construction';
 import { liverySize, transportVariant, validContact, type TransportBox, type TransportField } from '@/lib/tovernet/niches/transport';

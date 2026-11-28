@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useRef, useState, type FormEvent } from 'react';
-import { Hanken_Grotesk, Instrument_Serif } from 'next/font/google';
+import { Hanken_Grotesk } from '@/lib/fonts/google/Hanken_Grotesk';
+import { Instrument_Serif } from '@/lib/fonts/google/Instrument_Serif';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity, presentName } from '@/lib/tovernet/construction';
 import { MATERIALS, PREPARE, ROOMS, SCHEDULE, STATES, TIMES } from '@/lib/tovernet/finishing';

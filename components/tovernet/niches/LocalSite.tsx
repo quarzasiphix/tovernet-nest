@@ -1,7 +1,10 @@
 'use client';
 
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
-import { Archivo, Fraunces, Instrument_Sans, Outfit } from 'next/font/google';
+import { Archivo } from '@/lib/fonts/google/Archivo';
+import { Fraunces } from '@/lib/fonts/google/Fraunces';
+import { Instrument_Sans } from '@/lib/fonts/google/Instrument_Sans';
+import { Outfit } from '@/lib/fonts/google/Outfit';
 import type { PublicDemo } from '@/lib/tovernet/api';
 import { presentCity, presentName } from '@/lib/tovernet/construction';
 import { isBlank, localContent, sampleValues, sentenceText, type Blank, type LocalContent } from '@/lib/tovernet/niches/local';

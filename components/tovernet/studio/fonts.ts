@@ -1,4 +1,6 @@
-import { Inter, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
+import { Inter } from '@/lib/fonts/google/Inter';
+import { JetBrains_Mono } from '@/lib/fonts/google/JetBrains_Mono';
+import { Plus_Jakarta_Sans } from '@/lib/fonts/google/Plus_Jakarta_Sans';
 
 // Type for the redesigned sales journey (owner review, 2026-11-02). All three cover
 // Polish diacritics through latin-ext. Client concepts keep their own type.
