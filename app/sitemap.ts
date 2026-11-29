@@ -14,6 +14,7 @@ const STATIC_ROUTES: StaticRoute[] = [
   { path: '/projekty', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/projekty/gryfin-york', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/projekty/ksiegai', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/projekty/dalvo', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/projekty/anemalo', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/projekty/kolorowa-pasja', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/projekty/pokiu', priority: 0.6, changeFrequency: 'monthly' },

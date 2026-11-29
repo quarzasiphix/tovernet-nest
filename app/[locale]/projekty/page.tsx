@@ -10,7 +10,7 @@ type ProjectItem = { name: string; badge: string; description: string; cta?: str
 
 const OWN_BRAND_ICONS = [Calculator, PawPrint, Dog, Globe];
 const OWN_BRAND_GLOWS = ['magical-glow', 'magical-glow-green', 'magical-glow-forest', 'magical-glow'];
-const OWN_BRAND_ACCENTS = ['text-ksiegai-400', 'text-globalpet-400', 'text-anemalo-400', 'text-tovernet-400'];
+const OWN_BRAND_ACCENTS = ['text-ksiegai-400', 'text-globalpet-400', 'text-anemalo-400', 'text-emerald-400'];
 
 const CLIENT_ICONS = [Flower2, Hourglass, PanelsTopLeft, PawPrint, Database];
 

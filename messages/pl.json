@@ -774,10 +774,10 @@
         },
         {
           "name": "Dalvo",
-          "badge": "Firma w Holandii i USA",
-          "description": "Platforma do prowadzenia firmy w Holandii i Stanach Zjednoczonych — faktury, koszty, dokumenty i zespół w jednym miejscu, z poradnikami po polsku, angielsku i niderlandzku.",
-          "cta": "Odwiedź Dalvo",
-          "url": "https://dalvo.work/pl"
+          "badge": "Międzynarodowa platforma biznesowa",
+          "description": "Międzynarodowa marka KsięgaI: wspólne konto, silnik i baza danych, z modułami dopasowanymi do jurysdykcji firmy. Rozwijana m.in. dla Polski, USA i Holandii.",
+          "cta": "Zobacz Case Study",
+          "url": "/projekty/dalvo"
         }
       ]
     },

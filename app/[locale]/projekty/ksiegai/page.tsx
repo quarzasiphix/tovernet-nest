@@ -93,6 +93,23 @@ export default function KsiegaiCaseStudy({ params: { locale } }: { params: { loc
         </div>
       </section>
 
+      {/* International brand */}
+      <section className="pb-16">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto rounded-3xl border border-emerald-400/25 bg-gradient-to-br from-emerald-950/60 to-slate-950 p-6 sm:p-8">
+            <p className="text-sm font-semibold text-emerald-300 mb-3">dalvo · {locale === 'pl' ? 'Marka międzynarodowa' : 'International brand'}</p>
+            <h2 className="text-2xl font-bold text-white mb-3">{locale === 'pl' ? 'Dwie marki. Jeden system.' : 'Two brands. One platform.'}</h2>
+            <p className="text-gray-300 leading-relaxed mb-6">{locale === 'pl'
+              ? 'Dalvo to międzynarodowa marka KsięgaI. Obie korzystają z tego samego silnika, kont użytkowników i bazy danych. Z dowolnej marki możesz zarządzać swoimi firmami w obsługiwanych jurysdykcjach, bez migracji danych i zakładania drugiego konta. Dostępne funkcje wynikają z jurysdykcji firmy, nie z wybranej marki.'
+              : 'Dalvo is the international brand of KsięgaI. Both share the same engine, user accounts and database. Manage your businesses in supported jurisdictions from either brand, without migrating data or creating another account. Available features follow the business jurisdiction, not the brand.'}</p>
+            <div className="flex flex-wrap gap-4">
+              <a href={`/${locale}/projekty/dalvo`} className="inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-5 py-3 font-semibold text-slate-950 hover:bg-emerald-300">{locale === 'pl' ? 'Poznaj architekturę Dalvo' : 'Explore Dalvo’s architecture'} <ArrowRight className="h-4 w-4" /></a>
+              <a href={`https://dalvo.work/${locale}`} className="inline-flex items-center gap-2 text-emerald-300 font-semibold hover:text-white">{locale === 'pl' ? 'Odwiedź Dalvo' : 'Visit Dalvo'} <ArrowUpRight className="h-4 w-4" /></a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Showcase */}
       <section className="pb-16">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
