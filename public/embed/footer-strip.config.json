@@ -40,6 +40,13 @@
         "en": "https://tovernet.online/en/projekty/ksiegai/"
       }
     },
+    "dalvo": {
+      "headline": { "pl": "Platforma zbudowana przez", "en": "Platform built by" },
+      "url": {
+        "pl": "https://tovernet.online/pl/projekty/dalvo/",
+        "en": "https://tovernet.online/en/projekty/dalvo/"
+      }
+    },
     "ksef-bez-paniki": {
       "url": {
         "pl": "https://tovernet.online/pl/projekty/ksiegai/",
