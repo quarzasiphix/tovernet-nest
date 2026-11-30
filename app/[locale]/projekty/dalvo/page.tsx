@@ -79,6 +79,7 @@ export default function DalvoCaseStudy({ params: { locale } }: Props) {
           <p className="text-6xl md:text-8xl font-bold tracking-tight text-emerald-400 mb-6">dalvo<span className="text-emerald-200">.</span></p>
           <h1 className="text-3xl md:text-5xl font-bold mb-6">{c.title}</h1>
           <p className="text-lg text-gray-300 leading-relaxed max-w-3xl mx-auto">{c.intro}</p>
+          <p className="mt-6"><a href="/en/free-invoice-generator/" className="inline-flex items-center gap-2 text-emerald-300 font-semibold hover:text-white">{locale === 'pl' ? 'Darmowy generator faktur dla USA i Holandii' : 'Free invoice generator for US and Dutch businesses'} <ArrowRight className="h-4 w-4" /></a></p>
           <div className="flex flex-wrap justify-center gap-4 mt-8">
             <a href={`https://dalvo.work/${locale}`} className="inline-flex items-center gap-2 rounded-xl bg-emerald-400 px-6 py-3 font-semibold text-slate-950 hover:bg-emerald-300">{c.visit}<ArrowUpRight className="h-4 w-4" /></a>
             <a href={`/${locale}/projekty/ksiegai`} className="inline-flex items-center gap-2 rounded-xl border border-white/20 px-6 py-3 font-semibold hover:bg-white/10">{c.sister}<ArrowRight className="h-4 w-4" /></a>
