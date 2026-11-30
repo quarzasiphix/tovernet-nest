@@ -71,6 +71,7 @@ export default function KsiegaiCaseStudy({ params: { locale } }: { params: { loc
               ))}
             </div>
 
+            <p className="mb-5"><a href="/pl/darmowy-generator-faktur/" className="inline-flex gap-2 items-center text-purple-300 font-semibold hover:text-white">{locale === 'pl' ? 'Darmowy generator faktur bez konta' : 'Free invoice generator for Polish businesses'} <ArrowRight className="h-4 w-4" /></a></p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <a
                 href={c('cta.url')}
