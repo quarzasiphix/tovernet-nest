@@ -63,6 +63,12 @@ export default function SiteFooter({ locale }: { locale: string }) {
                   </a>
                 </li>
                 <li>
+                  <a href={`/${locale}/projekty/dalvo/`} className="hover:text-emerald-400 transition-colors">Dalvo</a>
+                </li>
+                <li>
+                  <a href={locale === 'pl' ? '/pl/darmowy-generator-faktur/' : '/en/free-invoice-generator/'} className="hover:text-tovernet-400 transition-colors">{locale === 'pl' ? 'Darmowy generator faktur' : 'Free invoice generator'}</a>
+                </li>
+                <li>
                   {/* TODO: swap back to https://globalpet.online once GlobalPet Transport's licence comes through */}
                   <a href="https://www.facebook.com/share/194QgDs1Nu/" target="_blank" rel="noopener noreferrer" className="hover:text-globalpet-400 transition-colors">
                     {t('globalPet')}
