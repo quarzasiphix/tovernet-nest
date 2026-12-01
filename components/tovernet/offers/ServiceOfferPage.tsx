@@ -114,7 +114,7 @@ export default function ServiceOfferPage({ def, slug, offer, preview = false, al
   const validUntil = fmtDate(def.validUntil);
 
   return (
-    <div className={`${s.root} ${studioFonts}`}>
+    <div className={`${s.root} ${v.root} ${studioFonts}`}>
       <header className={s.bar}>
         <a className={s.logo} href="/"><i aria-hidden />Tovernet</a>
         <span className={s.barNote}>{preview ? 'Podgląd dla Tovernet' : `Oferta ważna do ${validUntil}`}</span>
@@ -353,7 +353,7 @@ function Hero({ def, onAction }: { def: ServiceOfferDefinition; onAction: (a: Of
           ))}
         </p>
       )}
-      <nav className={o.jump} aria-label="Spis treści">{jumps.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
+      <nav className={`${o.jump} ${v.jump}`} aria-label="Spis treści">{jumps.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
     </section>
   );
 }
@@ -395,16 +395,16 @@ function CostSchedule({ def, price }: { def: ServiceOfferDefinition; price: Serv
     <div className={v.schedule}>
       <h3 className={s.h3}>Harmonogram kosztów</h3>
       <div className={v.tableWrap}>
-        <table className={v.table}>
-          <thead><tr><th>Miesiąc</th><th>Wdrożenie</th><th>Pozostało</th><th>Abonament</th><th>Razem</th></tr></thead>
-          <tbody>
+        <table className={v.table} role="table" aria-label="Harmonogram kosztów">
+          <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Miesiąc</th><th role="columnheader" scope="col">Wdrożenie</th><th role="columnheader" scope="col">Pozostało</th><th role="columnheader" scope="col">Abonament</th><th role="columnheader" scope="col">Razem</th></tr></thead>
+          <tbody role="rowgroup">
             {plan.rows.map((r) => (
-              <tr key={r.month} className={r.free ? v.freeRow : undefined}>
-                <td>{monthName(r.month)}</td>
-                <td>{r.implementationMinor ? zl(r.implementationMinor) : '—'}</td>
-                <td>{zl(r.remainingMinor)}</td>
-                <td>{r.free ? 'gratis' : r.subscriptionMinor ? zl(r.subscriptionMinor) : '—'}</td>
-                <td><b>{zl(r.totalMinor)}</b></td>
+              <tr role="row" key={r.month} className={r.free ? v.freeRow : undefined}>
+                <td role="cell" data-label="Miesiąc">{monthName(r.month)}</td>
+                <td role="cell" data-label="Wdrożenie">{r.implementationMinor ? zl(r.implementationMinor) : '—'}</td>
+                <td role="cell" data-label="Pozostało">{zl(r.remainingMinor)}</td>
+                <td role="cell" data-label="Abonament">{r.free ? 'gratis' : r.subscriptionMinor ? zl(r.subscriptionMinor) : '—'}</td>
+                <td role="cell" data-label="Razem"><b>{zl(r.totalMinor)}</b></td>
               </tr>
             ))}
           </tbody>
@@ -428,20 +428,20 @@ function Plans({ def, planKey, onChoose }: { def: ServiceOfferDefinition; planKe
   const cell = (n: number | null | undefined, f: (n: number) => string) => (n === null || n === undefined ? 'indywidualnie' : f(n));
   return (
     <div className={v.tableWrap}>
-      <table className={`${v.table} ${v.plans}`}>
-        <thead><tr><th>Pakiet</th><th>Miesięcznie</th><th>Zwierzęta</th><th>Aktywni hodowcy</th><th>Pliki</th><th><span className={v.sr}>Wybór</span></th></tr></thead>
-        <tbody>
+      <table className={`${v.table} ${v.plans}`} role="table" aria-label="Pakiety abonamentowe">
+        <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Pakiet</th><th role="columnheader" scope="col">Miesięcznie</th><th role="columnheader" scope="col">Zwierzęta</th><th role="columnheader" scope="col">Aktywni hodowcy</th><th role="columnheader" scope="col">Pliki</th><th role="columnheader" scope="col"><span className={v.sr}>Wybór</span></th></tr></thead>
+        <tbody role="rowgroup">
           {plans.map((p) => {
             const on = p.key === planKey;
             const choosable = p.selectable !== false;
             return (
-              <tr key={p.key} className={on ? v.planOn : undefined}>
-                <td><b>{p.name}</b>{p.recommended && <em className={v.recommend}>Polecamy</em>}</td>
-                <td>{p.monthlyMinor === 0 ? '0 zł' : `${p.from ? 'od ' : ''}${zl(p.monthlyMinor)}`}</td>
-                <td>{cell(p.limits?.animals, num)}</td>
-                <td>{cell(p.limits?.breeders, num)}</td>
-                <td>{cell(p.limits?.storageGb, storage)}</td>
-                <td>{choosable
+              <tr role="row" key={p.key} className={on ? v.planOn : undefined}>
+                <td role="cell" data-label="Pakiet"><b>{p.name}</b>{p.recommended && <em className={v.recommend}>Polecamy</em>}</td>
+                <td role="cell" data-label="Miesięcznie">{p.monthlyMinor === 0 ? '0 zł' : `${p.from ? 'od ' : ''}${zl(p.monthlyMinor)}`}</td>
+                <td role="cell" data-label="Zwierzęta">{cell(p.limits?.animals, num)}</td>
+                <td role="cell" data-label="Aktywni hodowcy">{cell(p.limits?.breeders, num)}</td>
+                <td role="cell" data-label="Pliki">{cell(p.limits?.storageGb, storage)}</td>
+                <td role="cell" data-label="Wybór">{choosable
                   ? <button type="button" className={on ? v.pickOn : v.pick} aria-pressed={on} onClick={() => onChoose(p.key)}>{on ? 'Wybrany' : 'Wybierz'}</button>
                   : <small>na start</small>}</td>
               </tr>
@@ -609,7 +609,7 @@ function Accept({ def, slug, sel, price, session, preview, accepted, onAccepted,
               <label>Telefon<input type="tel" value={contact.phone} onChange={(e) => setContact((c) => ({ ...c, phone: e.target.value }))} maxLength={40} /></label>
             </fieldset>
             <label>Wymagania do wdrożenia i uwagi do umowy <small>(opcjonalnie)</small><textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={1500} placeholder="np. zakres danych do przeniesienia, potrzebne wzory dokumentów" /></label>
-            <label className={s.check}><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} required />
+            <label className={`${s.check} ${v.check}`}><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} required />
               <span>Akceptuję warunki handlowe tej oferty i proszę o przygotowanie umowy. Rozumiem, że akceptacja nie powoduje płatności.</span></label>
             <p className={o.fine}>Zalogowano jako {session.email}.</p>
             {error && <p className={s.err} role="alert">{error}</p>}

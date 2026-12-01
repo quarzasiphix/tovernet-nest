@@ -88,3 +88,59 @@
   .arrGrid{grid-template-columns:repeat(3,1fr)}
   .benefits{grid-template-columns:1fr 1fr}
 }
+
+/* Service offers must fit the viewport, including Safari's intrinsic grid/fieldset sizing.
+   Keep the fix scoped: the older quote-v1 and marketing layouts are unchanged. */
+.root{min-width:0;width:100%;max-width:100%;overflow-wrap:anywhere;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.root main,.root section,.root header>*,.root form,.root form label,.root fieldset{min-width:0;max-width:100%}
+.root fieldset{min-inline-size:0}
+.root input:not([type=checkbox]),.root select,.root textarea{min-width:0;max-width:100%;width:100%;font-size:16px}
+.root form{grid-template-columns:minmax(0,1fr)}
+.root form label{min-width:0}
+.root form label{grid-template-columns:minmax(0,1fr)}
+.root form .check{grid-template-columns:auto minmax(0,1fr)}
+.pkgChoice,.arrGrid,.benefits,.services,.stages,.parties,.calcRow,.contact,.later{min-width:0;grid-template-columns:minmax(0,1fr)}
+.pkgChoice>*,.arrGrid>*,.benefits>*,.services>*,.stages>*,.parties>*,.calcRow>*,.contact>*,.later>*{min-width:0;max-width:100%}
+.benefits li{grid-template-columns:auto minmax(0,1fr)}
+.benefits li>div,.stages li>div,.services li>div,.subNote span,.schedule li span{min-width:0}
+.services li>div{flex-basis:min(240px,100%)}
+.limits{grid-template-columns:repeat(auto-fit,minmax(min(130px,100%),1fr))}
+.limits>div,.tableWrap,.schedule{min-width:0;max-width:100%}
+.schedule li{flex-wrap:wrap}
+.schedule li b{white-space:normal;text-align:right;margin-left:auto}
+.actions a,.demo a,.ghost{min-width:0;max-width:100%;white-space:normal}
+.actions a svg,.demo a svg,.ghost svg{flex:none}
+.jump{margin:24px 0 0;padding:0;flex-wrap:wrap;overflow:visible}
+.jump a{min-width:0;max-width:100%;white-space:normal}
+.pick,.pickOn{min-height:44px}
+@media (min-width:760px){
+  .root form{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .root form fieldset{grid-column:1/-1}
+  .parties,.calcRow,.benefits{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .contact,.arrGrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .pkgChoice{grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr))}
+}
+@media (max-width:759px){
+  .root header{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .root main{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  .actions a,.demo a{width:100%;justify-content:center;text-align:center}
+  .tableWrap{overflow:visible;border:0;border-radius:0}
+  .table{display:block;width:100%;min-width:0;max-width:100%;border-collapse:separate}
+  /* Visually hide the column headers, retaining them for assistive technology. */
+  .table thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+  .table tbody{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+  .table tr{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:rgba(13,21,37,.7)}
+  .table td{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start;min-width:0;padding:6px 0;white-space:normal;text-align:right;border-bottom:1px solid var(--line)}
+  .table td::before{content:attr(data-label);color:var(--soft);font-size:12.5px;text-align:left;overflow-wrap:anywhere}
+  .table tr td:last-child{border-bottom:0}
+  .table td:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;font-weight:700;color:var(--ink);text-align:left}
+  .table td:first-child::before{display:none}
+  .table td:last-child{font-weight:700}
+  .freeRow{border-color:rgba(61,220,151,.35)!important}
+  .freeRow td,.planOn td{background:none}
+  .plans .planOn{border-color:#648fff;background:rgba(47,107,255,.12)}
+  .plans td:last-child{display:block;padding-top:10px;text-align:left}
+  .plans td:last-child::before{display:none}
+  .plans .pick,.plans .pickOn{width:100%}
+  .recommend{margin-left:0}
+}
