@@ -11,4 +11,6 @@ import { zwiazkiV2 } from './zwiazki-v2';
 
 import { zwiazkiV3 } from './zwiazki-v3';
 
-export const TEMPLATES: OfferTemplate[] = [breedersV1, zwiazkiV1, zwiazkiV2, zwiazkiV3, websitesV1, customV1];
+import { zwiazkiV4 } from './zwiazki-v4';
+
+export const TEMPLATES: OfferTemplate[] = [breedersV1, zwiazkiV1, zwiazkiV2, zwiazkiV3, zwiazkiV4, websitesV1, customV1];
