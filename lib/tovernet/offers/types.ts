@@ -74,6 +74,10 @@ export type SubscriptionPlan = {
   from?: boolean;
   points: string[];
   recommended?: boolean;
+  /** Plan allowances for the comparison table (template v2+). null = agreed individually. */
+  limits?: { animals: number | null; breeders: number | null; storageGb: number | null };
+  /** false = shown in the comparison only (testing environment), never chosen at acceptance. */
+  selectable?: boolean;
 };
 
 export type Subscription = {
@@ -98,6 +102,47 @@ export type TrialEnvironment = {
 
 export type Stage = { title: string; text: string; when?: string };
 
+/** A button to the live product (demo account, test payment, product page). Template v2+. */
+export type OfferAction = { key: string; label: string; url: string; note?: string };
+
+/** Online payments section (KsięgaI Pay), template v2+. Fee rules are data that must match
+ *  ksiegai pay.fee_schedules and the processor's price list; every number is overridable per offer. */
+export type PaymentFeeRule = {
+  key: string;
+  label: string;
+  /** Basis points of the payment amount (80 = 0.8 %). */
+  bps: number;
+  fixedMinor: number;
+  /** No fee below this amount (platform rule). */
+  freeBelowMinor?: number;
+  minMinor?: number;
+  maxMinor?: number;
+};
+
+export type PaymentsSection = {
+  kicker: string;
+  title: string;
+  lead: string;
+  benefits: ServiceBenefit[];
+  /** Who does what in the payment flow. */
+  parties: { name: string; role: string }[];
+  /** Tovernet / KsięgaI Pay fee (one rule). */
+  platformFee: PaymentFeeRule;
+  /** Processor fees by payment method, charged by the processor directly (source in `feeSource`). */
+  processorFees: PaymentFeeRule[];
+  feeSource: string;
+  /** Other possible costs (disputes, refunds, currency), in customer words. */
+  otherFees: string[];
+  settlement: { title: string; text: string; items: string[]; status: DeliveryStatus };
+  /** Accounting and VAT wording. Must match the verified configuration. */
+  accounting: { title: string; text: string; points: string[] };
+  notes: string[];
+  actions: OfferAction[];
+};
+
+/** Plain-language species module (e.g. dogs and cats), template v2+. */
+export type FeatureBlock = { kicker: string; title: string; lead: string; items: ServiceBenefit[]; note?: string };
+
 export type FaqItem = { q: string; a: string };
 
 export type ServiceOfferDefinition = {
@@ -119,6 +164,16 @@ export type ServiceOfferDefinition = {
   trial: TrialEnvironment | null;
   stages: Stage[];
   demo: { url: string; label: string; note: string } | null;
+  /** Template v2+: hero and demo buttons. */
+  actions?: OfferAction[];
+  /** Template v2+: personal demo account section. */
+  demoAccount?: { title: string; lead: string; points: string[]; action: OfferAction | null; note?: string } | null;
+  /** Template v2+: dedicated scope block (e.g. dogs and cats in one system). */
+  feature?: FeatureBlock | null;
+  /** Template v2+: online payments section. */
+  payments?: PaymentsSection | null;
+  /** Template v2+: planning assumptions for the cost schedule. */
+  timeline?: { signMonth: string; activationDate: string; costMonths: number; note: string };
   /** Planned, not built, not part of the offer. Shown so nobody mistakes it for a promise. */
   roadmap: { title: string; text: string }[];
   risk: string[];

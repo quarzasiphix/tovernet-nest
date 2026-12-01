@@ -7,5 +7,6 @@ import { breedersV1 } from './breeders';
 import { customV1 } from './custom';
 import { websitesV1 } from './websites';
 import { zwiazkiV1 } from './zwiazki';
+import { zwiazkiV2 } from './zwiazki-v2';
 
-export const TEMPLATES: OfferTemplate[] = [breedersV1, zwiazkiV1, websitesV1, customV1];
+export const TEMPLATES: OfferTemplate[] = [breedersV1, zwiazkiV1, zwiazkiV2, websitesV1, customV1];

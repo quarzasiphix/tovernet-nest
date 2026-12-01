@@ -7,7 +7,7 @@
 // Visual language: the Fortuna offer (quote.module.css + offer.module.css).
 
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
-import { ArrowUpRight, Check, ChevronDown, Clock, ShieldCheck } from 'lucide-react';
+import { ArrowUpRight, Calculator, Check, ChevronDown, Clock, ShieldCheck } from 'lucide-react';
 import { functionAction } from '@/lib/tovernet/api';
 import { money as zl } from '@/lib/tovernet/money';
 import { TOVERNET_PHONE } from '@/lib/tovernet/brand';
@@ -16,7 +16,8 @@ import { studioFonts } from '@/components/tovernet/studio/fonts';
 import { fmtDate } from '@/lib/tovernet/quotes/copy';
 import { priceServiceOffer, type ServicePrice, type ServiceSelection } from '@/lib/tovernet/offers/service';
 import { OFFER_EVENTS, offerEventProps, type OfferRef } from '@/lib/tovernet/offers/events';
-import type { DeliveryStatus, ServiceOfferDefinition } from '@/lib/tovernet/offers/types';
+import { costPlan, monthName, parseZl, paymentFees } from '@/lib/tovernet/offers/costs';
+import type { DeliveryStatus, OfferAction, PaymentsSection, ServiceOfferDefinition, SubscriptionPlan } from '@/lib/tovernet/offers/types';
 import { useQuoteSession } from '@/components/tovernet/quote/useQuoteSession';
 import s from '@/components/tovernet/quote/quote.module.css';
 import o from '@/components/tovernet/quote/offer.module.css';
@@ -30,6 +31,10 @@ const STATUS_LABEL: Record<DeliveryStatus, string> = {
   roadmap: 'Na zamówienie',
 };
 
+const selectablePlans = (def: ServiceOfferDefinition): SubscriptionPlan[] => def.subscription?.plans.filter((p) => p.selectable !== false) ?? [];
+const num = (n: number) => n.toLocaleString('pl-PL');
+const storage = (gb: number) => (gb < 1 ? `${num(gb * 1000)} MB` : `${num(gb)} GB`);
+
 const STATUS_CLASS: Record<DeliveryStatus, string> = { existing: v.existing, implementation: v.implementation, roadmap: v.planned };
 
 function initialSelection(def: ServiceOfferDefinition): ServiceSelection {
@@ -37,7 +42,7 @@ function initialSelection(def: ServiceOfferDefinition): ServiceSelection {
     packageKey: (def.packages.find((p) => p.recommended) ?? def.packages[0]).key,
     services: {},
     arrangementKey: def.recommendedArrangement,
-    planKey: def.subscription ? (def.subscription.plans.find((p) => p.recommended) ?? def.subscription.plans[0]).key : null,
+    planKey: def.subscription ? (def.subscription.plans.find((p) => p.recommended) ?? selectablePlans(def)[0] ?? def.subscription.plans[0]).key : null,
   };
 }
 
@@ -64,15 +69,23 @@ export default function ServiceOfferPage({ def, slug, offer, preview = false, al
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Package viewed: the first time the package section is on screen.
+  // Package viewed / plans compared: the first time each section is on screen.
   useEffect(() => {
-    const el = document.getElementById('zakres');
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    const io = new IntersectionObserver((entries) => {
-      if (entries.some((e) => e.isIntersecting)) { ev(OFFER_EVENTS.packageViewed, { package: sel.packageKey }); io.disconnect(); }
-    }, { threshold: 0.25 });
-    io.observe(el);
-    return () => io.disconnect();
+    if (typeof IntersectionObserver === 'undefined') return;
+    const watch: [string, () => void][] = [
+      ['zakres', () => ev(OFFER_EVENTS.packageViewed, { package: sel.packageKey })],
+      ['abonament', () => ev(OFFER_EVENTS.plansCompared, { plans: def.subscription?.plans.length ?? 0 })],
+    ];
+    const observers = watch.map(([id, fire]) => {
+      const el = document.getElementById(id);
+      if (!el) return null;
+      const io = new IntersectionObserver((entries) => {
+        if (entries.some((e) => e.isIntersecting)) { fire(); io.disconnect(); }
+      }, { threshold: 0.25 });
+      io.observe(el);
+      return io;
+    });
+    return () => observers.forEach((io) => io?.disconnect());
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -87,6 +100,14 @@ export default function ServiceOfferPage({ def, slug, offer, preview = false, al
     setSel((c) => ({ ...c, arrangementKey: key }));
     ev(OFFER_EVENTS.arrangementSelected, { arrangement: key });
   };
+  const choosePlan = (key: string) => {
+    if (key === sel.planKey) return;
+    setSel((c) => ({ ...c, planKey: key }));
+    ev(OFFER_EVENTS.planSelected, { plan: key });
+  };
+  const onAction = (a: OfferAction) => {
+    ev(a.key.startsWith('demo') ? OFFER_EVENTS.demoOpened : OFFER_EVENTS.actionClicked, { action: a.key });
+  };
   const setService = (key: string, qty: number) => setSel((c) => ({ ...c, services: { ...c.services, [key]: qty } }));
 
   const pkg = def.packages.find((p) => p.key === sel.packageKey)!;
@@ -100,7 +121,22 @@ export default function ServiceOfferPage({ def, slug, offer, preview = false, al
       </header>
 
       <main className={s.main}>
-        <Hero def={def} />
+        <Hero def={def} onAction={onAction} />
+
+        {def.demoAccount && (
+          <Section id="demo" kicker="Konto demonstracyjne" title={def.demoAccount.title} intro={def.demoAccount.lead}>
+            <ul className={o.pills}>{def.demoAccount.points.map((p) => <li key={p}><Check size={15} aria-hidden />{p}</li>)}</ul>
+            {def.demoAccount.action && (
+              <p className={v.demo}>
+                <a className={s.cta} href={def.demoAccount.action.url} target="_blank" rel="noopener" onClick={() => onAction(def.demoAccount!.action!)}>
+                  {def.demoAccount.action.label} <ArrowUpRight size={16} aria-hidden />
+                </a>
+                {def.demoAccount.action.note && <span>{def.demoAccount.action.note}</span>}
+              </p>
+            )}
+            {def.demoAccount.note && <p className={o.fine}>{def.demoAccount.note}</p>}
+          </Section>
+        )}
 
         {def.trial && (
           <Section id="test" kicker="Krok pierwszy, bez opłat" title="Najpierw sprawdzą Państwo system w praktyce"
@@ -150,6 +186,21 @@ export default function ServiceOfferPage({ def, slug, offer, preview = false, al
           <p className={o.fine}>„Działa dziś” to funkcje dostępne już teraz w systemie. „W ramach wdrożenia” to praca, którą wykonujemy dla Państwa przed uruchomieniem.</p>
         </Section>
 
+        {def.feature && (
+          <Section id="gatunki" kicker={def.feature.kicker} title={def.feature.title} intro={def.feature.lead}>
+            <ul className={v.benefits}>
+              {def.feature.items.map((b) => (
+                <li key={b.title}>
+                  <span className={v.tick} aria-hidden><Check size={14} /></span>
+                  <div><b>{b.title}</b><span>{b.text}</span></div>
+                  <em className={STATUS_CLASS[b.status]}>{STATUS_LABEL[b.status]}</em>
+                </li>
+              ))}
+            </ul>
+            {def.feature.note && <p className={o.fine}>{def.feature.note}</p>}
+          </Section>
+        )}
+
         {def.roadmap.length > 0 && (
           <Section id="rozwoj" kicker="Dla jasności" title="Czego ta oferta nie obejmuje"
             intro="Te funkcje są w planie rozwoju systemu. Nie mają ustalonego terminu i nie są częścią ceny. Możemy je wycenić osobno.">
@@ -158,7 +209,7 @@ export default function ServiceOfferPage({ def, slug, offer, preview = false, al
         )}
 
         <Section id="platnosc" kicker="Płatność" title="Jedna cena, trzy sposoby zapłaty"
-          intro={<>Każdy wariant to razem dokładnie <b>{zl(price.totalMinor)}</b>. Bez odsetek i bez dopłat za raty.</>}>
+          intro={<>Każdy wariant to razem dokładnie <b>{zl(price.totalMinor)}</b>, z tym samym zakresem wdrożenia. Bez odsetek i bez dopłat za raty.</>}>
           <div className={v.arrGrid} role="radiogroup" aria-label="Sposób płatności">
             {def.arrangements.map((a) => {
               const p = priceServiceOffer(def, { ...sel, arrangementKey: a.key });
@@ -175,8 +226,21 @@ export default function ServiceOfferPage({ def, slug, offer, preview = false, al
               );
             })}
           </div>
-          <Schedule def={def} price={price} />
+          {def.timeline ? <CostSchedule def={def} price={price} /> : <Schedule def={def} price={price} />}
         </Section>
+
+        {def.subscription && def.subscription.plans.some((p) => p.limits) && (
+          <Section id="abonament" kicker="Abonament" title="Płacą Państwo za wielkość związku, nie za funkcje"
+            intro={<>Pierwsze {def.subscription.freeMonths} miesiące abonamentu otrzymują Państwo w ramach wdrożenia. Następnie koszt utrzymania systemu zaczyna się od <b>{zl(Math.min(...selectablePlans(def).map((p) => p.monthlyMinor)))}</b> miesięcznie.</>}>
+            <Plans def={def} planKey={sel.planKey} onChoose={choosePlan} />
+            <ul className={v.fineList}>
+              {def.subscription.included.map((t) => <li key={t}>{t}</li>)}
+              {def.subscription.separate.map((t) => <li key={t}>Osobno: {t}</li>)}
+            </ul>
+          </Section>
+        )}
+
+        {def.payments && <Payments p={def.payments} onAction={onAction} onCalc={(method) => ev(OFFER_EVENTS.feeCalculatorUsed, { method })} />}
 
         {def.services.length > 0 && (
           <Section id="uslugi" kicker="Opcjonalnie" title="Usługi dodatkowe" intro="Nie są potrzebne do startu. Można je dodać teraz albo później.">
@@ -225,7 +289,7 @@ export default function ServiceOfferPage({ def, slug, offer, preview = false, al
         )}
 
         <Accept def={def} slug={slug} sel={sel} price={price} session={session} preview={preview} accepted={accepted} onAlready={() => setAccepted(true)}
-          onAccepted={() => { setAccepted(true); ev(OFFER_EVENTS.accepted, { package: sel.packageKey, arrangement: sel.arrangementKey, total_minor: price.totalMinor }); }} />
+          onAccepted={() => { setAccepted(true); ev(OFFER_EVENTS.accepted, { package: sel.packageKey, arrangement: sel.arrangementKey, plan: sel.planKey, total_minor: price.totalMinor }); }} />
 
         <Section id="warunki" kicker="Warunki" title="Najważniejsze warunki">
           <ul className={v.terms}>{def.terms.map((t) => <li key={t}>{t}</li>)}</ul>
@@ -253,14 +317,17 @@ function Section({ id, kicker, title, intro, children }: { id: string; kicker?: 
   );
 }
 
-function Hero({ def }: { def: ServiceOfferDefinition }) {
+function Hero({ def, onAction }: { def: ServiceOfferDefinition; onAction: (a: OfferAction) => void }) {
   const paid = def.packages.filter((p) => p.priceMinor > 0);
   const lowestStart = paid.length
     ? Math.min(...def.arrangements.flatMap((a) => paid.map((p) => priceServiceOffer({ ...def, packages: [p] }, { packageKey: p.key, services: {}, arrangementKey: a.key, planKey: null }).payments[0].amountMinor)))
     : null;
   const jumps: [string, string][] = [
     ...(def.trial ? [['test', 'Wersja testowa'] as [string, string]] : []),
+    ...(def.demoAccount ? [['demo', 'Demo'] as [string, string]] : []),
     ['zakres', 'Zakres'], ['platnosc', 'Płatność'],
+    ...(def.subscription?.plans.some((p) => p.limits) ? [['abonament', 'Abonament'] as [string, string]] : []),
+    ...(def.payments ? [['platnosci-online', 'Płatności online'] as [string, string]] : []),
     ...(def.stages.length ? [['przebieg', 'Przebieg'] as [string, string]] : []),
     ['akceptacja', 'Akceptacja'],
   ];
@@ -275,7 +342,15 @@ function Hero({ def }: { def: ServiceOfferDefinition }) {
         <p className={o.heroPrice}>
           Wdrożenie <b>{zl(Math.min(...paid.map((p) => p.priceMinor)))}</b>
           {lowestStart !== null && <> · na start od <b>{zl(lowestStart)}</b></>}
-          {def.subscription && <> · abonament {def.subscription.plans[0].from ? 'od ' : ''}<b>{zl(Math.min(...def.subscription.plans.map((p) => p.monthlyMinor)))}</b>/mies., pierwsze {def.subscription.freeMonths} mies. w cenie</>}
+          {def.subscription && selectablePlans(def).length > 0 && <> · abonament od <b>{zl(Math.min(...selectablePlans(def).map((p) => p.monthlyMinor)))}</b>/mies., pierwsze {def.subscription.freeMonths} mies. gratis</>}
+        </p>
+      )}
+      {def.actions && def.actions.length > 0 && (
+        <p className={v.actions}>
+          {def.actions.map((a, i) => (
+            <a key={a.key} className={i === 0 ? s.cta : v.ghost} href={a.url} onClick={() => onAction(a)}
+              {...(a.url.startsWith('#') ? {} : { target: '_blank', rel: 'noopener' })}>{a.label}</a>
+          ))}
         </p>
       )}
       <nav className={o.jump} aria-label="Spis treści">{jumps.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}</nav>
@@ -312,7 +387,159 @@ function Schedule({ def, price }: { def: ServiceOfferDefinition; price: ServiceP
   );
 }
 
+function CostSchedule({ def, price }: { def: ServiceOfferDefinition; price: ServicePrice }) {
+  const t = def.timeline!;
+  const plan = useMemo(() => costPlan(price, t), [price, t]);
+  const sub = price.subscription;
+  return (
+    <div className={v.schedule}>
+      <h3 className={s.h3}>Harmonogram kosztów</h3>
+      <div className={v.tableWrap}>
+        <table className={v.table}>
+          <thead><tr><th>Miesiąc</th><th>Wdrożenie</th><th>Pozostało</th><th>Abonament</th><th>Razem</th></tr></thead>
+          <tbody>
+            {plan.rows.map((r) => (
+              <tr key={r.month} className={r.free ? v.freeRow : undefined}>
+                <td>{monthName(r.month)}</td>
+                <td>{r.implementationMinor ? zl(r.implementationMinor) : '—'}</td>
+                <td>{zl(r.remainingMinor)}</td>
+                <td>{r.free ? 'gratis' : r.subscriptionMinor ? zl(r.subscriptionMinor) : '—'}</td>
+                <td><b>{zl(r.totalMinor)}</b></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <ol>
+        <li><span>Wdrożenie razem</span><b>{zl(price.totalMinor)}</b></li>
+        {sub && <li><span>Abonament {sub.planName} od {monthName(plan.subscriptionFrom!)}</span><b>{sub.from ? 'od ' : ''}{zl(sub.monthlyMinor)}/mies.</b></li>}
+        <li className={v.total}><span>Razem przez pierwsze {t.costMonths} mies. działania systemu</span><b>{sub?.from ? 'od ' : ''}{zl(plan.totalMinor)}</b></li>
+      </ol>
+      <p className={v.subNote}>
+        <Clock size={16} aria-hidden />
+        <span>{t.note} Kwoty bez opłat za płatności online i usług dodatkowych.</span>
+      </p>
+    </div>
+  );
+}
+
+function Plans({ def, planKey, onChoose }: { def: ServiceOfferDefinition; planKey: string | null; onChoose: (k: string) => void }) {
+  const plans = def.subscription!.plans;
+  const cell = (n: number | null | undefined, f: (n: number) => string) => (n === null || n === undefined ? 'indywidualnie' : f(n));
+  return (
+    <div className={v.tableWrap}>
+      <table className={`${v.table} ${v.plans}`}>
+        <thead><tr><th>Pakiet</th><th>Miesięcznie</th><th>Zwierzęta</th><th>Aktywni hodowcy</th><th>Pliki</th><th><span className={v.sr}>Wybór</span></th></tr></thead>
+        <tbody>
+          {plans.map((p) => {
+            const on = p.key === planKey;
+            const choosable = p.selectable !== false;
+            return (
+              <tr key={p.key} className={on ? v.planOn : undefined}>
+                <td><b>{p.name}</b>{p.recommended && <em className={v.recommend}>Polecamy</em>}</td>
+                <td>{p.monthlyMinor === 0 ? '0 zł' : `${p.from ? 'od ' : ''}${zl(p.monthlyMinor)}`}</td>
+                <td>{cell(p.limits?.animals, num)}</td>
+                <td>{cell(p.limits?.breeders, num)}</td>
+                <td>{cell(p.limits?.storageGb, storage)}</td>
+                <td>{choosable
+                  ? <button type="button" className={on ? v.pickOn : v.pick} aria-pressed={on} onClick={() => onChoose(p.key)}>{on ? 'Wybrany' : 'Wybierz'}</button>
+                  : <small>na start</small>}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
+  );
+}
+
+function Payments({ p, onAction, onCalc }: { p: PaymentsSection; onAction: (a: OfferAction) => void; onCalc: (method: string) => void }) {
+  const [amount, setAmount] = useState('200');
+  const [method, setMethod] = useState(p.processorFees[0]?.key ?? '');
+  const reported = useRef(false);
+  const proc = p.processorFees.find((x) => x.key === method) ?? p.processorFees[0];
+  const minor = parseZl(amount);
+  const fees = minor !== null && proc ? paymentFees(p.platformFee, proc, minor) : null;
+  const touched = (m: string) => { if (!reported.current) { reported.current = true; onCalc(m); } };
+  const pct = (bps: number) => `${(bps / 100).toLocaleString('pl-PL')} %`;
+  const f = p.platformFee;
+  return (
+    <Section id="platnosci-online" kicker={p.kicker} title={p.title} intro={p.lead}>
+      <ul className={v.benefits}>
+        {p.benefits.map((b) => (
+          <li key={b.title}>
+            <span className={v.tick} aria-hidden><Check size={14} /></span>
+            <div><b>{b.title}</b><span>{b.text}</span></div>
+            <em className={STATUS_CLASS[b.status]}>{STATUS_LABEL[b.status]}</em>
+          </li>
+        ))}
+      </ul>
+
+      <h3 className={s.h3}>Kto za co odpowiada</h3>
+      <dl className={v.parties}>{p.parties.map((x) => <div key={x.name}><dt>{x.name}</dt><dd>{x.role}</dd></div>)}</dl>
+
+      <div className={v.schedule}>
+        <h3 className={s.h3}><Calculator size={18} aria-hidden /> Kalkulator opłat</h3>
+        <div className={v.calcRow}>
+          <label>Kwota płatności (zł)
+            <input inputMode="decimal" value={amount} onChange={(e) => { setAmount(e.target.value); touched(method); }} aria-invalid={minor === null} />
+          </label>
+          <label>Metoda
+            <select value={method} onChange={(e) => { setMethod(e.target.value); touched(e.target.value); }}>
+              {p.processorFees.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}
+            </select>
+          </label>
+        </div>
+        {fees ? (
+          <ol>
+            <li><span>Wpłata hodowcy</span><b>{zl(fees.amountMinor)}</b></li>
+            <li><span>Opłata operatora (Stripe): {pct(proc.bps)} + {zl(proc.fixedMinor)}</span><b>− {zl(fees.processorMinor)}</b></li>
+            <li><span>{f.label}: {pct(f.bps)}, min. {zl(f.minMinor ?? 0)}, maks. {zl(f.maxMinor ?? 0)}, 0 zł poniżej {zl(f.freeBelowMinor ?? 0)}</span><b>− {zl(fees.platformMinor)}</b></li>
+            <li><span>Łącznie opłaty</span><b>{zl(fees.totalFeesMinor)}</b></li>
+            <li className={v.total}><span>Trafia do Związku</span><b>{zl(fees.netMinor)}</b></li>
+          </ol>
+        ) : <p className={s.err} role="alert">Wpisz kwotę, np. 120 albo 120,50.</p>}
+        <p className={o.fine}>{p.feeSource}</p>
+      </div>
+
+      <ul className={v.fineList}>{p.otherFees.map((t) => <li key={t}>{t}</li>)}</ul>
+
+      <div className={v.schedule}>
+        <h3 className={s.h3}>{p.settlement.title}</h3>
+        <p className={s.body}>{p.settlement.text}</p>
+        <ul className={o.pills}>{p.settlement.items.map((t) => <li key={t}><Check size={15} aria-hidden />{t}</li>)}</ul>
+      </div>
+
+      <div className={v.schedule}>
+        <h3 className={s.h3}>{p.accounting.title}</h3>
+        <p className={s.body}>{p.accounting.text}</p>
+        <ul className={v.fineList}>{p.accounting.points.map((t) => <li key={t}>{t}</li>)}</ul>
+      </div>
+
+      <ul className={o.pills}>{p.notes.map((t) => <li key={t}><ShieldCheck size={15} aria-hidden />{t}</li>)}</ul>
+
+      {p.actions.length > 0 && (
+        <p className={v.actions}>
+          {p.actions.map((a) => (
+            <a key={a.key} className={v.ghost} href={a.url} onClick={() => onAction(a)} {...(a.url.startsWith('#') ? {} : { target: '_blank', rel: 'noopener' })}>
+              {a.label}{a.note ? `: ${a.note}` : ''} {!a.url.startsWith('#') && <ArrowUpRight size={15} aria-hidden />}
+            </a>
+          ))}
+        </p>
+      )}
+    </Section>
+  );
+}
+
 type SessionLike = ReturnType<typeof useQuoteSession>;
+
+/** The server stores one free-text note with the acceptance snapshot; the implementation contact
+ *  goes there (never into analytics). */
+function acceptNote(note: string, c: { name: string; email: string; phone: string }): string | null {
+  const who = [c.name, c.email, c.phone].map((x) => x.trim()).filter(Boolean).join(', ');
+  const out = [who && `Osoba odpowiedzialna za wdrożenie: ${who}`, note.trim()].filter(Boolean).join('\n\n');
+  return out ? out.slice(0, 2000) : null;
+}
 
 function Accept({ def, slug, sel, price, session, preview, accepted, onAccepted, onAlready }: {
   def: ServiceOfferDefinition; slug: string; sel: ServiceSelection; price: ServicePrice; session: SessionLike;
@@ -321,6 +548,7 @@ function Accept({ def, slug, sel, price, session, preview, accepted, onAccepted,
   const [name, setName] = useState('');
   const [role, setRole] = useState('');
   const [note, setNote] = useState('');
+  const [contact, setContact] = useState({ name: '', email: '', phone: '' });
   const [agree, setAgree] = useState(false);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -342,7 +570,7 @@ function Accept({ def, slug, sel, price, session, preview, accepted, onAccepted,
     try {
       await functionAction('tovernetQuote.accept', {
         slug, version: def.version, selection: sel, expectedTotalMinor: price.totalMinor,
-        acceptedBy: { name: name.trim(), role: role.trim() }, note: note.trim() || null, consent: agree,
+        acceptedBy: { name: name.trim(), role: role.trim() }, note: acceptNote(note, contact), consent: agree,
       }, (await session.accessToken()) ?? undefined);
       onAccepted();
     } catch (e) {
@@ -360,7 +588,8 @@ function Accept({ def, slug, sel, price, session, preview, accepted, onAccepted,
       <p className={o.kicker}>Następny krok</p>
       <h2 id="akceptacja-h" className={o.h2}>Akceptacja bez kolejnego spotkania</h2>
       <p className={s.stepNote}>
-        Wybrany wariant: <b>{def.packages.find((p) => p.key === sel.packageKey)?.name}</b>, płatność <b>{arr.name}</b>, razem <b>{zl(price.totalMinor)}</b>.
+        Wybrany wariant: <b>{def.packages.find((p) => p.key === sel.packageKey)?.name}</b>, płatność <b>{arr.name}</b>, razem <b>{zl(price.totalMinor)}</b>
+        {price.subscription && <>; abonament na start: <b>{price.subscription.planName}</b> ({price.subscription.from ? 'od ' : ''}{zl(price.subscription.monthlyMinor)}/mies. po {price.subscription.freeMonths} mies. gratis)</>}.
         Akceptacja niczego nie pobiera: na jej podstawie przygotujemy umowę do zatwierdzenia przez Zarząd.
       </p>
       {preview ? <p className={o.fine}>Podgląd: akceptacja jest wyłączona.</p>
@@ -373,7 +602,13 @@ function Accept({ def, slug, sel, price, session, preview, accepted, onAccepted,
           <form className={s.form} onSubmit={(e) => { e.preventDefault(); void submit(); }}>
             <label>Imię i nazwisko<input required value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" maxLength={120} /></label>
             <label>Funkcja w Związku<input required value={role} onChange={(e) => setRole(e.target.value)} placeholder="np. Prezes Zarządu" maxLength={80} /></label>
-            <label>Uwagi do umowy <small>(opcjonalnie)</small><textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={2000} /></label>
+            <fieldset className={v.contact}>
+              <legend>Osoba odpowiedzialna za wdrożenie <small>(jeśli inna)</small></legend>
+              <label>Imię i nazwisko<input value={contact.name} onChange={(e) => setContact((c) => ({ ...c, name: e.target.value }))} maxLength={120} /></label>
+              <label>E-mail<input type="email" value={contact.email} onChange={(e) => setContact((c) => ({ ...c, email: e.target.value }))} maxLength={160} /></label>
+              <label>Telefon<input type="tel" value={contact.phone} onChange={(e) => setContact((c) => ({ ...c, phone: e.target.value }))} maxLength={40} /></label>
+            </fieldset>
+            <label>Wymagania do wdrożenia i uwagi do umowy <small>(opcjonalnie)</small><textarea value={note} onChange={(e) => setNote(e.target.value)} rows={3} maxLength={1500} placeholder="np. zakres danych do przeniesienia, potrzebne wzory dokumentów" /></label>
             <label className={s.check}><input type="checkbox" checked={agree} onChange={(e) => setAgree(e.target.checked)} required />
               <span>Akceptuję warunki handlowe tej oferty i proszę o przygotowanie umowy. Rozumiem, że akceptacja nie powoduje płatności.</span></label>
             <p className={o.fine}>Zalogowano jako {session.email}.</p>

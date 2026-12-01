@@ -51,7 +51,39 @@
 .terms{margin:0;padding-left:18px;color:var(--body);font-size:15px}
 .terms li+li{margin-top:6px}
 
+/* Template v2 */
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.actions a{width:auto;text-decoration:none}
+.ghost{display:inline-flex;align-items:center;gap:6px;padding:11px 16px;border-radius:999px;border:1px solid var(--line2);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.ghost:hover{border-color:var(--cyan)}
+.tableWrap{margin:12px 0 0;overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--line)}
+.table{width:100%;min-width:560px;border-collapse:collapse;font-size:14.5px;font-variant-numeric:tabular-nums}
+.table th{padding:10px 12px;text-align:left;color:var(--soft);font:600 12px var(--mono);text-transform:uppercase;letter-spacing:.05em;border-bottom:1px solid var(--line);white-space:nowrap}
+.table td{padding:9px 12px;border-bottom:1px solid var(--line);color:var(--body);white-space:nowrap}
+.table tr:last-child td{border-bottom:0}
+.table td b{color:var(--ink)}
+.freeRow td{background:rgba(61,220,151,.06)}
+.plans td:first-child b{display:inline}
+.planOn td{background:rgba(47,107,255,.12)}
+.recommend{margin-left:8px;padding:1px 8px;border-radius:999px;background:rgba(61,220,151,.14);color:var(--ok);font:600 11.5px/1.6 var(--sans);font-style:normal}
+.pick,.pickOn{padding:6px 12px;border-radius:999px;border:1px solid var(--line2);background:none;color:var(--ink);font:600 13.5px var(--sans);cursor:pointer}
+.pickOn{background:var(--grad);border-color:transparent;color:#fff}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.parties{display:grid;gap:8px;margin:10px 0 0}
+.parties div{padding:12px 14px;border-radius:14px;border:1px solid var(--line)}
+.parties dt{font-weight:700;color:var(--ink)}
+.parties dd{margin:2px 0 0;color:var(--soft);font-size:14.5px}
+.calcRow{display:grid;gap:10px;margin:12px 0 0}
+.calcRow label{display:grid;gap:4px;color:var(--soft);font-size:13.5px}
+.calcRow input,.calcRow select{padding:10px 12px;border-radius:10px;border:1px solid var(--line2);background:rgba(13,21,37,.9);color:var(--ink);font:500 16px var(--sans)}
+.contact{display:grid;gap:10px;margin:0;padding:12px 14px;border-radius:14px;border:1px solid var(--line)}
+.contact legend{padding:0 6px;color:var(--ink);font-weight:600}
+.schedule h3 svg{vertical-align:-3px;margin-right:4px}
+
 @media (min-width:760px){
+  .parties{grid-template-columns:1fr 1fr}
+  .calcRow{grid-template-columns:1fr 1fr}
+  .contact{grid-template-columns:repeat(3,1fr)}
   .pkgChoice{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
   .arrGrid{grid-template-columns:repeat(3,1fr)}
   .benefits{grid-template-columns:1fr 1fr}
