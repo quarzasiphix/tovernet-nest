@@ -105,11 +105,11 @@ export const fortunaPerBellaV2Content: OfferContent = {
   voice: 'pani',
   hero: {
     kicker: 'Oferta dla hodowli Fortuna per Bella (FCI)',
-    title: 'Strona, która pokaże Pani Westie tak, jak na to zasługują',
+    title: 'Profesjonalna hodowla zasługuje na profesjonalną stronę.',
     greeting: 'Dzień dobry, Pani Joanno,',
     paragraphs: [
       'dziękujemy za zapytanie. Tę ofertę przygotowaliśmy specjalnie dla Fortuna per Bella, na podstawie tego, o co Pani prosiła.',
-      'Zaprojektujemy stronę od podstaw, w Pani kolorach i stylu, razem z panelem, w którym sama doda Pani psy, zdjęcia i mioty. Zanim cokolwiek opublikujemy, zobaczy Pani gotową stronę. O tym, kiedy jest gotowa, decyduje Pani.',
+      'Własna strona internetowa, prezentacja psów i miotów oraz wygodny panel do zarządzania hodowlą — w jednym miejscu. Zaprojektujemy stronę od podstaw, w Pani kolorach i stylu. Zanim cokolwiek opublikujemy, zobaczy Pani gotową stronę. O tym, kiedy jest gotowa, decyduje Pani.',
     ],
   },
   request: {
