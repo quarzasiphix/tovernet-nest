@@ -90,7 +90,7 @@ export function costPlan(price: ServicePrice, t: { signMonth: string; activation
   const subscriptionTotalMinor = rows.reduce((s, r) => s + r.subscriptionMinor, 0);
   return {
     rows,
-    subscriptionFrom: sub ? label(act + freeMonths) : null,
+    subscriptionFrom: sub && monthly > 0 ? label(act + freeMonths) : null,
     totalMinor: price.totalMinor + subscriptionTotalMinor,
     subscriptionTotalMinor,
   };

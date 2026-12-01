@@ -32,6 +32,7 @@ const STATUS_LABEL: Record<DeliveryStatus, string> = {
 };
 
 const selectablePlans = (def: ServiceOfferDefinition): SubscriptionPlan[] => def.subscription?.plans.filter((p) => p.selectable !== false) ?? [];
+const hasFreeProduction = (def: ServiceOfferDefinition) => selectablePlans(def).some(p => p.key === 'free' && p.monthlyMinor === 0);
 const num = (n: number) => n.toLocaleString('pl-PL');
 const storage = (gb: number) => (gb < 1 ? `${num(gb * 1000)} MB` : `${num(gb)} GB`);
 
@@ -231,7 +232,7 @@ export default function ServiceOfferPage({ def, slug, offer, preview = false, al
 
         {def.subscription && def.subscription.plans.some((p) => p.limits) && (
           <Section id="abonament" kicker="Abonament" title="Płacą Państwo za wielkość związku, nie za funkcje"
-            intro={<>Pierwsze {def.subscription.freeMonths} miesiące abonamentu otrzymują Państwo w ramach wdrożenia. Następnie koszt utrzymania systemu zaczyna się od <b>{zl(Math.min(...selectablePlans(def).map((p) => p.monthlyMinor)))}</b> miesięcznie.</>}>
+            intro={hasFreeProduction(def) ? <>Po wdrożeniu zaczynają Państwo od <b>0 zł miesięcznie</b>, bez limitu czasu w ramach Free. Wyższy pakiet jest potrzebny dopiero, gdy związek wykorzysta swoje zasoby. Wybór poniżej pokazuje przykładowy koszt.</> : <>Pierwsze {def.subscription.freeMonths} miesiące abonamentu otrzymują Państwo w ramach wdrożenia. Następnie koszt utrzymania systemu zaczyna się od <b>{zl(Math.min(...selectablePlans(def).map((p) => p.monthlyMinor)))}</b> miesięcznie.</>}>
             <Plans def={def} planKey={sel.planKey} onChoose={choosePlan} />
             <ul className={v.fineList}>
               {def.subscription.included.map((t) => <li key={t}>{t}</li>)}
@@ -342,7 +343,7 @@ function Hero({ def, onAction }: { def: ServiceOfferDefinition; onAction: (a: Of
         <p className={o.heroPrice}>
           Wdrożenie <b>{zl(Math.min(...paid.map((p) => p.priceMinor)))}</b>
           {lowestStart !== null && <> · na start od <b>{zl(lowestStart)}</b></>}
-          {def.subscription && selectablePlans(def).length > 0 && <> · abonament od <b>{zl(Math.min(...selectablePlans(def).map((p) => p.monthlyMinor)))}</b>/mies., pierwsze {def.subscription.freeMonths} mies. gratis</>}
+          {def.subscription && selectablePlans(def).length > 0 && (hasFreeProduction(def) ? <> · <b>0 zł/mies.</b> w Free, bez limitu czasu</> : <> · abonament od <b>{zl(Math.min(...selectablePlans(def).map((p) => p.monthlyMinor)))}</b>/mies., pierwsze {def.subscription.freeMonths} mies. gratis</>)}
         </p>
       )}
       {def.actions && def.actions.length > 0 && (
@@ -399,11 +400,11 @@ function CostSchedule({ def, price }: { def: ServiceOfferDefinition; price: Serv
           <thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Miesiąc</th><th role="columnheader" scope="col">Wdrożenie</th><th role="columnheader" scope="col">Pozostało</th><th role="columnheader" scope="col">Abonament</th><th role="columnheader" scope="col">Razem</th></tr></thead>
           <tbody role="rowgroup">
             {plan.rows.map((r) => (
-              <tr role="row" key={r.month} className={r.free ? v.freeRow : undefined}>
+              <tr role="row" key={r.month} className={r.free || (r.production && sub?.monthlyMinor === 0) ? v.freeRow : undefined}>
                 <td role="cell" data-label="Miesiąc">{monthName(r.month)}</td>
                 <td role="cell" data-label="Wdrożenie">{r.implementationMinor ? zl(r.implementationMinor) : '—'}</td>
                 <td role="cell" data-label="Pozostało">{zl(r.remainingMinor)}</td>
-                <td role="cell" data-label="Abonament">{r.free ? 'gratis' : r.subscriptionMinor ? zl(r.subscriptionMinor) : '—'}</td>
+                <td role="cell" data-label="Abonament">{r.free ? 'gratis' : r.production && sub?.monthlyMinor === 0 ? '0 zł (Free)' : r.subscriptionMinor ? zl(r.subscriptionMinor) : '—'}</td>
                 <td role="cell" data-label="Razem"><b>{zl(r.totalMinor)}</b></td>
               </tr>
             ))}
@@ -412,7 +413,7 @@ function CostSchedule({ def, price }: { def: ServiceOfferDefinition; price: Serv
       </div>
       <ol>
         <li><span>Wdrożenie razem</span><b>{zl(price.totalMinor)}</b></li>
-        {sub && <li><span>Abonament {sub.planName} od {monthName(plan.subscriptionFrom!)}</span><b>{sub.from ? 'od ' : ''}{zl(sub.monthlyMinor)}/mies.</b></li>}
+        {sub && <li><span>{sub.monthlyMinor === 0 ? 'Abonament ' + sub.planName + ' (w granicach limitów)' : 'Abonament ' + sub.planName + ' od ' + monthName(plan.subscriptionFrom!)}</span><b>{sub.from ? 'od ' : ''}{zl(sub.monthlyMinor)}/mies.</b></li>}
         <li className={v.total}><span>Razem przez pierwsze {t.costMonths} mies. działania systemu</span><b>{sub?.from ? 'od ' : ''}{zl(plan.totalMinor)}</b></li>
       </ol>
       <p className={v.subNote}>
@@ -589,7 +590,7 @@ function Accept({ def, slug, sel, price, session, preview, accepted, onAccepted,
       <h2 id="akceptacja-h" className={o.h2}>Akceptacja bez kolejnego spotkania</h2>
       <p className={s.stepNote}>
         Wybrany wariant: <b>{def.packages.find((p) => p.key === sel.packageKey)?.name}</b>, płatność <b>{arr.name}</b>, razem <b>{zl(price.totalMinor)}</b>
-        {price.subscription && <>; abonament na start: <b>{price.subscription.planName}</b> ({price.subscription.from ? 'od ' : ''}{zl(price.subscription.monthlyMinor)}/mies. po {price.subscription.freeMonths} mies. gratis)</>}.
+        {price.subscription && <>; abonament na start: <b>{price.subscription.planName}</b> ({price.subscription.from ? 'od ' : ''}{zl(price.subscription.monthlyMinor)}/mies.{price.subscription.freeMonths > 0 ? ' po ' + price.subscription.freeMonths + ' mies. gratis' : price.subscription.monthlyMinor === 0 ? ' w granicach limitów' : ''})</>}.
         Akceptacja niczego nie pobiera: na jej podstawie przygotujemy umowę do zatwierdzenia przez Zarząd.
       </p>
       {preview ? <p className={o.fine}>Podgląd: akceptacja jest wyłączona.</p>

@@ -7,6 +7,7 @@ import { fortunaPerBellaOffer } from './fortuna-per-bella';
 import { wzhzOffer } from './wzhz';
 
 export const INSTANCES: Record<string, OfferInstance> = {
-  wzhz: wzhzOffer,
+  wzhz: { ...wzhzOffer, templateVersion: 3 },
+  'wzhz-v2': wzhzOffer,
   'fortuna-per-bella': fortunaPerBellaOffer,
 };
