@@ -14,7 +14,8 @@
 //     fee to the association. Processor rates: stripe.com/pl/pricing read 2026-11-21.
 //   - Monthly settlement statement from Tovernet is NOT built: shown as implementation wording only
 //     where data already exists (Stripe dashboard), the statement itself is roadmap.
-//   - Tovernet is VAT-exempt (art. 113 ust. 1), business profile in KsięgaI.
+//   - Tovernet is VAT-exempt (art. 113 ust. 1), business profile in KsięgaI. KsięgaI's Stripe platform
+//     account (receives the application fee) belongs to Tovernet sp. z o.o. (owner, 2026-12-01).
 // Capacity of Plus/Pro/Enterprise is a commercial allowance, not a tested load: wording says so.
 // Prices are configurable per offer (overrides) and per association (Związki org_entitlements).
 
@@ -167,7 +168,7 @@ const definition: ServiceOfferDefinition = {
       text: 'Opłata KsięgaI Pay jest pobierana automatycznie przy każdej płatności, więc nie wystawiamy za nią drugiego rachunku do zapłaty. Abonament i wdrożenie Tovernet fakturuje w Polsce, w złotych.',
       points: [
         'Opłata operatora płatności jest pobierana przez Stripe bezpośrednio od płatności, zgodnie z jego cennikiem.',
-        'Opłata KsięgaI Pay jest potrącana automatycznie i widoczna przy każdej transakcji.',
+        'Opłata KsięgaI Pay jest potrącana automatycznie i widoczna przy każdej transakcji. Tovernet sp. z o.o. dokumentuje pobrane opłaty fakturą za miesiąc, bez dodatkowej płatności.',
         'Faktury Tovernet za wdrożenie i abonament: polska faktura, bez VAT (zwolnienie podmiotowe).',
       ],
     },
