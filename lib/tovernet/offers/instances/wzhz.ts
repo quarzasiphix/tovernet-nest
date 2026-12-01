@@ -7,6 +7,7 @@
 //     litters) is deployed; cats are not yet switched on for WZHZ or testowa WZHZ;
 //   - WZHZ document layouts (pedigree, registration card) and cat documents do not exist yet;
 //   - "wycofany z hodowli", automatic blocking and fee reminder e-mails are not built: roadmap only.
+//   - demo account info@wzhz.pl (admin of testowa WZHZ only) signs in with an e-mail code (pok `emailCodeLogin`);
 //   - testowa WZHZ (is_test, prefix TEST) has KsięgaI Pay active in sandbox mode; a 200 zł test card
 //     payment on 2026-12-01 marked the fee as paid automatically.
 
@@ -43,7 +44,7 @@ export const wzhzOffer: OfferInstance = {
         'Płatności KsięgaI Pay w trybie testowym: żadne prawdziwe pieniądze nie są pobierane.',
         'Bez limitu czasu, w granicach środowiska testowego. Oddzielone od danych produkcyjnych i innych związków.',
       ],
-      action: { key: 'demo_account', label: 'Przejdź do swojego konta demonstracyjnego', url: APP, note: 'Logowanie na adres e-mail, na który wyślemy zaproszenie.' },
+      action: { key: 'demo_account', label: 'Przejdź do swojego konta demonstracyjnego', url: APP, note: 'Wpisują Państwo adres e-mail, na który otrzymali tę ofertę, i kod z wiadomości. Bez hasła i bez zakładania konta.' },
     },
     feature: {
       kicker: 'W cenie wdrożenia',
