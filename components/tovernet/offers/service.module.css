@@ -1,0 +1,58 @@
+/* Service-v1 offer page (ServiceOfferPage.tsx). Uses the tokens of quote.module.css .root. Mobile first. */
+
+.limits{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0 0}
+.limits div{padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(13,21,37,.7)}
+.limits dt{color:var(--soft);font-size:13px}
+.limits dd{margin:2px 0 0;font:700 17px var(--display)}
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 0}
+.demo a{display:inline-flex;align-items:center;gap:6px;width:auto;text-decoration:none}
+.demo span{color:var(--soft);font-size:14.5px}
+
+.pkgChoice{display:grid;gap:12px;margin:0 0 18px}
+.benefits{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.benefits li{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;padding:12px 14px;border-radius:14px;border:1px solid var(--line);background:rgba(13,21,37,.7)}
+.benefits b{display:block;font-size:15.5px}
+.benefits span{display:block;color:var(--soft);font-size:14.5px}
+.benefits em{grid-column:2;justify-self:start;padding:2px 9px;border-radius:999px;font:600 12px/1.6 var(--sans);font-style:normal}
+.tick{display:grid!important;place-items:center;width:24px;height:24px;margin-top:1px;border-radius:50%;background:rgba(61,220,151,.14);color:var(--ok)!important}
+.existing{background:rgba(61,220,151,.14);color:var(--ok)}
+.implementation{background:rgba(58,123,255,.16);color:#8FB4FF}
+.planned{background:rgba(148,170,210,.12);color:var(--soft)}
+.later{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.later li{padding:12px 14px;border-radius:14px;border:1px dashed var(--line2)}
+.later b{display:block;font-size:15.5px}
+.later span{display:block;color:var(--soft);font-size:14.5px}
+
+.arrGrid{display:grid;gap:12px}
+.schedule{margin:20px 0 0;padding:16px;border-radius:16px;border:1px solid var(--line);background:rgba(13,21,37,.7)}
+.schedule ol{display:grid;gap:6px;margin:10px 0 0;padding:0;list-style:none}
+.schedule li{display:flex;justify-content:space-between;gap:12px;color:var(--body);font-size:15px}
+.schedule li b{color:var(--ink);white-space:nowrap}
+.total{margin-top:6px;padding-top:8px;border-top:1px solid var(--line)}
+.total span{font-weight:700;color:var(--ink)}
+.subNote{display:flex;gap:10px;margin:14px 0 0;padding:12px 14px;border-radius:12px;background:rgba(47,107,255,.12);color:var(--body);font-size:15px}
+.subNote svg{flex:none;margin-top:3px;color:var(--cyan)}
+.fineList{margin:12px 0 0;padding-left:18px;color:var(--soft);font-size:14px}
+
+.services{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.services li{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 16px;padding:12px 14px;border-radius:14px;border:1px solid var(--line)}
+.services li>div{flex:1 1 240px}
+.services b{display:block;font-size:15.5px}
+.services li>div span{display:block;color:var(--soft);font-size:14.5px}
+.services em{color:var(--soft);font-size:14px;font-style:normal}
+
+.stages{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.stages li{display:flex;gap:12px}
+.stages i{display:grid;place-items:center;flex:none;width:28px;height:28px;border-radius:50%;background:var(--grad);color:#fff;font:700 14px var(--display);font-style:normal}
+.stages b{display:block;font-size:15.5px}
+.stages small{display:block;color:var(--cyan);font:500 12px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.stages span{display:block;color:var(--soft);font-size:14.5px}
+
+.terms{margin:0;padding-left:18px;color:var(--body);font-size:15px}
+.terms li+li{margin-top:6px}
+
+@media (min-width:760px){
+  .pkgChoice{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+  .arrGrid{grid-template-columns:repeat(3,1fr)}
+  .benefits{grid-template-columns:1fr 1fr}
+}
