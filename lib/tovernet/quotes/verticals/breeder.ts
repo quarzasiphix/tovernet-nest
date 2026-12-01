@@ -12,7 +12,7 @@ export function breederPanel(kennel: string): PanelStory {
     abilities: [
       { title: 'Psy', text: 'Dodaje Pani psa w kilka minut: zdjęcia, imię z przydomkiem, data urodzenia, umaszczenie, wyniki badań. Profil od razu pojawia się na stronie.', feature: 'dogs' },
       { title: 'Zdjęcia i galerie', text: 'Wgrywa Pani zdjęcia prosto z telefonu i układa je w albumy psów, miotów i wystaw.', feature: 'gallery' },
-      { title: 'Rodowody', text: 'Wpisuje Pani rodziców i dziadków, a skan rodowodu dołącza do profilu psa.', feature: 'pedigrees' },
+      { title: 'Rodowody i dokumenty psów', text: 'Do profilu psa dołącza Pani posiadany rodowód w formie PDF lub zdjęcia. Nie trzeba przepisywać dokumentu ani tworzyć go od nowa.', feature: 'pedigrees' },
       { title: 'Mioty i szczenięta', text: 'Zapowiada Pani miot, dodaje szczenięta i jednym kliknięciem zmienia ich status: dostępne, zarezerwowane, ma już dom.', feature: 'litters' },
       { title: 'Wystawy i tytuły', text: 'Po każdej wystawie dopisuje Pani wynik, a on pojawia się przy psie.', feature: 'achievements' },
       { title: 'Lista chętnych', text: 'Widzi Pani zapisy na szczenięta z planowanych miotów, w jednym miejscu.', feature: 'plans' },
