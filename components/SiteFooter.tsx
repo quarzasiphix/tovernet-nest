@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import { Sparkles } from 'lucide-react';
 import PhoneCTA from './PhoneCTA';
 import SellerFooter from './legal/SellerFooter';
+import { funeralHref } from '@/lib/funeral-solution';
 
 export default function SiteFooter({ locale }: { locale: string }) {
   const t = useTranslations('footer');
@@ -37,6 +38,7 @@ export default function SiteFooter({ locale }: { locale: string }) {
                     {tn('kennelClubs')}
                   </a>
                 </li>
+                <li><a href={funeralHref(locale)} className="hover:text-tovernet-400 transition-colors">{locale === 'pl' ? 'System dla zakładów pogrzebowych' : 'Funeral home software'}</a></li>
                 <li>
                   <a href={`/${locale}/projekty`} className="hover:text-tovernet-400 transition-colors">
                     {tn('projects')}

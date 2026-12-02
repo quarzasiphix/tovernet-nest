@@ -8,6 +8,7 @@ import {
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import { buildMetadata } from '@/lib/seo';
+import { funeralHref } from '@/lib/funeral-solution';
 
 const GOLD = 'hsl(43, 85%, 55%)';
 
@@ -58,6 +59,8 @@ export default function NekrologLodzCaseStudy({ params: { locale } }: { params: 
           </div>
         </div>
       </section>
+
+      <section className="pb-12"><div className="container mx-auto px-4 sm:px-6 lg:px-8"><div className="mx-auto max-w-3xl rounded-xl border border-white/15 bg-white/5 p-6 font-sans"><h2 className="text-xl font-bold text-white">{locale === 'pl' ? 'Od strony internetowej do systemu obsługi pogrzebów' : 'From a website to funeral operations software'}</h2><p className="mt-3 text-gray-300">{locale === 'pl' ? 'W ramach współpracy technologicznej rozwijamy także moduł KsięgaI dla zakładów pogrzebowych, oparty na potrzebach codziennej pracy Nekrolog Łódź.' : 'Our technology partnership also informs the funeral home workflow in KsięgaI, built around the operational needs of Nekrolog Łódź.'}</p><a href={funeralHref(locale)} className="mt-4 inline-flex items-center gap-2 font-semibold text-blue-300 hover:underline">{locale === 'pl' ? 'Poznaj system dla zakładów pogrzebowych' : 'Explore funeral home software'} <ArrowRight className="h-4 w-4" /></a></div></div></section>
 
       {/* Screenshot */}
       <section className="pb-16">

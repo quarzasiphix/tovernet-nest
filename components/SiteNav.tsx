@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 import { Sparkles } from 'lucide-react';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import AccountLink from '@/components/tovernet/AccountLink';
+import { funeralHref } from '@/lib/funeral-solution';
 
 export default function SiteNav({ locale }: { locale: string }) {
   const t = useTranslations('nav');
@@ -19,6 +20,7 @@ export default function SiteNav({ locale }: { locale: string }) {
           <div className="flex items-center gap-4 md:gap-8">
             <a href={`/${locale}/hodowcy`} className="hidden md:inline text-gray-300 hover:text-white transition-colors">{t('breeders')}</a>
             <a href={`/${locale}/zwiazki-kynologiczne`} className="hidden md:inline text-gray-300 hover:text-white transition-colors">{t('kennelClubs')}</a>
+            <a href={funeralHref(locale)} className="hidden lg:inline text-gray-300 hover:text-white transition-colors">{locale === 'pl' ? 'Zakłady pogrzebowe' : 'Funeral homes'}</a>
             <a href={`/${locale}/projekty`} className="hidden md:inline text-gray-300 hover:text-white transition-colors">{t('projects')}</a>
             <a href={`/${locale}/poradnik`} className="hidden md:inline text-gray-300 hover:text-white transition-colors">{t('poradnik')}</a>
             <a href={`/${locale}/${locale === 'pl' ? 'audyt-dostawcy-uslug-cyfrowych' : 'digital-provider-audit'}`} className="hidden lg:inline text-gray-300 hover:text-white transition-colors">{t('providerAudit')}</a>

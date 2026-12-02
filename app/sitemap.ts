@@ -3,6 +3,7 @@ import { locales } from '@/i18n';
 import { getArticlesForLocale, getOtherLocaleSlug } from '@/lib/poradnik';
 import { auditGuides, getOtherLocaleGuideSlug, PROVIDER_AUDIT_MAIN_PATH, PROVIDER_AUDIT_HUB_PATH } from '@/lib/provider-audit';
 import { SITE_URL } from '@/lib/seo';
+import { FUNERAL_PATH } from '@/lib/funeral-solution';
 import { NICHES } from '@/lib/tovernet/niches';
 
 type StaticRoute = { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] };
@@ -55,6 +56,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly',
       priority: 0.8,
       alternates: alternatesFor(generatorPaths),
+    });
+  }
+
+  for (const locale of locales) {
+    entries.push({
+      url: `${SITE_URL}/${locale}${FUNERAL_PATH[locale]}`,
+      lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8,
+      alternates: alternatesFor(FUNERAL_PATH),
     });
   }
 
