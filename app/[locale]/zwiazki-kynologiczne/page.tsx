@@ -7,6 +7,7 @@ import SiteFooter from '@/components/SiteFooter';
 import AssociationPanelDemo from '@/components/PokPanelDemo';
 import AssociationPaymentsDemo from '@/components/kennelclub/AssociationPaymentsDemo';
 import AssociationPricing from '@/components/kennelclub/AssociationPricing';
+import BreederWorkflow from '@/components/kennelclub/BreederWorkflow';
 import PedigreeVerificationDemo from '@/components/kennelclub/PedigreeVerificationDemo';
 import { buildMetadata } from '@/lib/seo';
 import { getArticlesByCategory } from '@/lib/poradnik';
@@ -152,29 +153,7 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
         </div>
       </section>
 
-      {/* Breeder collaboration */}
-      <section className="py-20">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-6xl mx-auto">
-            <div className="text-center mb-16">
-              <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">{t('collaboration.title')}</h2>
-              <p className="text-xl text-gray-300 max-w-3xl mx-auto">{t('collaboration.subtitle')}</p>
-            </div>
-            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-              {t.raw('collaboration.items').map((item: { title: string; description: string }, i: number) => {
-                const Icon = COLLAB_ICONS[i] ?? LayoutDashboard;
-                return (
-                  <div key={i} className="bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl p-6 hover:bg-white/10 transition-all">
-                    <Icon className="h-8 w-8 text-kennelclub-400 mb-3" />
-                    <h3 className="text-white font-semibold mb-2">{item.title}</h3>
-                    <p className="text-gray-400 text-sm">{item.description}</p>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-      </section>
+      <BreederWorkflow locale={locale} />
 
       {/* QR verification */}
       <section className="py-20 bg-black/20 backdrop-blur-sm border-y border-white/10">
@@ -196,6 +175,7 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
                 );
               })}
             </div>
+            <p className="mb-6 text-center text-kennelclub-300 font-semibold">{locale === 'pl' ? 'Weryfikacja kodem QR jest częścią standardowego wdrożenia. Nabywca może sprawdzić, czy dokument pochodzi z rejestru związku — bez kontaktowania się z biurem.' : 'QR verification is included in standard onboarding. A buyer can check whether a document comes from the association registry without contacting the office.'}</p>
             <div data-agent-exclude><PedigreeVerificationDemo content={t.raw('qrVerification.demo')} /></div>
 
           </div>
