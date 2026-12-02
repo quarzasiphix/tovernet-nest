@@ -29,7 +29,7 @@
       "cta": "See the Breeder Offer"
     },
     "kennelClubs": {
-      "title": "For Kennel Clubs",
+      "title": "Tovernet Związki · Platform for breeding organizations",
       "description": "Registries of people, dogs, and litters, pedigrees, registration cards, document numbering, public QR verification, a change history, and an office-to-breeder collaboration portal.",
       "cta": "See the Kennel Club Offer"
     },
@@ -610,18 +610,18 @@
   "kennelClubs": {
     "hero": {
       "badge": "For Kennel Clubs",
-      "title": "A System For Your Kennel Club Office",
-      "subtitle": "Dog registry, litters, pedigrees, and members in one auditable system — instead of Excel and paper.",
+      "title": "Tovernet Związki",
+      "subtitle": "One system for club offices and breeders. Animal registries, pedigrees, documents, membership dues and online payments — in one place.",
       "ctaPrimary": "Discuss an Implementation",
-      "ctaSecondary": "See What's Included"
+      "ctaSecondary": "Explore online payments"
     },
     "problem": {
       "title": "Paper and Excel Don't Scale",
       "description": "Running a pedigree registry, breeder files, and payments by hand invites errors and makes it hard to keep control of what's happening in the office. What you need is a system that holds all of it in one place — with a full history of every change."
     },
     "solution": {
-      "title": "What The System Covers",
-      "subtitle": "Built and battle-tested as the CRM system we run for POKIU (Polska Organizacja Kynologiczna International Union).",
+      "title": "One engine. All essential workflows.",
+      "subtitle": "A shared platform for independent clubs, adapted to each office's registry and workflows.",
       "features": [
         {
           "title": "Pedigree Registry",
@@ -640,8 +640,8 @@
           "description": "Track titles and achievements attached to specific dogs."
         },
         {
-          "title": "Payments",
-          "description": "Track payments tied to specific people and dogs."
+          "title": "Finance & KsięgaI Pay",
+          "description": "Issue charges, track membership dues, accept BLIK and card payments, and access payment history and reports."
         },
         {
           "title": "Full Audit Trail",
@@ -650,9 +650,9 @@
       ]
     },
     "screenshots": {
-      "title": "Try the Real Office Panel",
-      "subtitle": "This isn't a screenshot — it's an interactive rebuild of the same requests panel that runs POKIU's office today. Click a request, approve it, or reject it.",
-      "caption": "The same panel (with real data instead of this demo) runs the office at:",
+      "title": "Explore the Tovernet Związki office panel",
+      "subtitle": "Switch between registries, litters and requests. An interactive demonstration based on the actual system interface.",
+      "caption": "Example data only — changes in this demo do not affect a real registry.",
       "linkLabel": "See the POKIU Case Study"
     },
     "collaboration": {
@@ -701,7 +701,7 @@
       "proof": "This exact system runs today for POKIU (psy.pokiu.pl).",
       "proofCta": "See the POKIU Case Study",
       "demo": {
-        "intro": "Try it — this isn't a mockup, it's the same mechanism running in the real POKIU system.",
+        "intro": "Try document verification with sample data.",
         "fields": {
           "breed": "Breed",
           "sex": "Sex",
@@ -731,8 +731,8 @@
       "description": "Regular backups and rehearsed changes against a local copy before anything touches production — because issued pedigrees are documents your clients already hold in their hands."
     },
     "ksiegaiBanner": {
-      "title": "Need Accounting For Your Association Too? We Cover That.",
-      "description": "A kennel club is usually organized as an association with its own bookkeeping — membership fees, invoices, KSeF compliance. We run that side in KsięgaI, our financial system — one provider for both needs.",
+      "title": "Tovernet Związki + KsięgaI",
+      "description": "Connect your charge records with KsięgaI financial software. Documents, invoices and reconciliation data in one ecosystem.",
       "cta": "Visit KsięgaI"
     },
     "cta": {

@@ -4,7 +4,8 @@ import { unstable_setRequestLocale } from 'next-intl/server';
 import { ArrowRight, BookOpen, Users, FileCheck, Trophy, Receipt, History, Building2, ShieldCheck, LayoutDashboard, FileUp, Clock3, UserPlus, Calculator, QrCode, ScanLine, KeyRound, Lock, ExternalLink } from 'lucide-react';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
-import PokPanelDemo from '@/components/PokPanelDemo';
+import AssociationPanelDemo from '@/components/PokPanelDemo';
+import AssociationPaymentsDemo from '@/components/kennelclub/AssociationPaymentsDemo';
 import PedigreeVerificationDemo from '@/components/kennelclub/PedigreeVerificationDemo';
 import { buildMetadata } from '@/lib/seo';
 import { getArticlesByCategory } from '@/lib/poradnik';
@@ -19,15 +20,15 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     locale,
     path: '/zwiazki-kynologiczne',
     title: isPolish
-      ? 'System Dla Związków Kynologicznych | TOVERNET'
-      : 'System For Kennel Clubs | TOVERNET',
+      ? 'Tovernet Związki — System dla związków kynologicznych'
+      : 'Tovernet Związki — Kennel club management software',
     description: isPolish
       ? 'Rejestr psów, rodowody, rozliczenia i pełny audyt w jednym systemie multi-tenant dla biur związków kynologicznych.'
       : 'Dog registry, pedigrees, payments, and a full audit trail in one multi-tenant system for kennel club offices.',
     keywords: isPolish
       ? ['system dla związku kynologicznego', 'elektroniczna księga rodowodowa', 'panel hodowcy online', 'weryfikacja rodowodu kodem QR', 'rejestr psów program']
       : ['kennel club software', 'electronic pedigree registry', 'breeder panel for kennel clubs', 'QR pedigree verification'],
-    ogImage: '/screenshots/pok/dashboard.png',
+    
   });
 }
 
@@ -65,7 +66,7 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
                 <ArrowRight className="h-5 w-5" />
               </a>
               <a
-                href="#solution"
+                href="#platnosci"
                 className="inline-flex items-center justify-center gap-2 bg-white/5 border border-white/10 text-white text-lg px-10 py-4 rounded-xl font-semibold hover:bg-white/10 transition-all"
               >
                 {t('hero.ctaSecondary')}
@@ -119,19 +120,34 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
           </div>
 
           <div className="max-w-5xl mx-auto">
-            <PokPanelDemo />
+            <AssociationPanelDemo />
           </div>
 
-          <div className="max-w-3xl mx-auto mt-8 text-center">
-            <p className="text-gray-400 mb-4">{t('screenshots.caption')}</p>
-            <a
-              href={`/${locale}/projekty/pokiu`}
-              className="inline-flex items-center gap-2 bg-white/10 border border-white/10 text-white px-5 py-2.5 rounded-lg font-semibold hover:bg-white/20 transition-colors"
-            >
-              {t('screenshots.linkLabel')}
-              <ExternalLink className="h-4 w-4" />
-            </a>
+          <p className="mt-6 text-center text-sm text-gray-400">{t('screenshots.caption')}</p>
+        </div>
+      </section>
+
+      {/* Integrated finance — interactive, isolated example */}
+      <section id="platnosci" className="py-20 border-b border-white/10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-3xl mx-auto text-center mb-10">
+            <p className="text-sm font-bold uppercase tracking-widest text-emerald-300 mb-4">KsięgaI Pay · Stripe</p>
+            <h2 className="text-3xl md:text-5xl font-bold text-white mb-5">{locale === 'pl' ? 'Od naliczenia opłaty do rozliczenia' : 'From issuing a charge to reconciliation'}</h2>
+            <p className="text-lg text-gray-300 leading-relaxed">{locale === 'pl' ? 'Składki, rodowody i inne opłaty w jednym panelu. Wyślij hodowcy link do zapłaty BLIK-iem lub kartą. Po potwierdzeniu płatności status aktualizuje się w systemie, a dane trafiają do KsięgaI.' : 'Membership dues, pedigrees and other charges in one panel. Send breeders a link to pay by BLIK or card. Once confirmed, the payment status updates in the system and the financial data flows into KsięgaI.'}</p>
           </div>
+          <div className="max-w-6xl mx-auto"><AssociationPaymentsDemo locale={locale} /></div>
+          <div className="grid sm:grid-cols-3 gap-4 max-w-6xl mx-auto mt-8">
+            {(locale === 'pl' ? [
+              ['Bez zmiany banku', 'Stripe obsługuje płatność online i wypłaca środki na konto bankowe związku.'],
+              ['Mniej pracy w biurze', 'Status wpłaty, składki, historia transakcji i raporty dostępne w panelu.'],
+              ['Rozliczenia w KsięgaI', 'Dokumenty powiązane z opłatami oraz ewidencja kwot, opłat i wpływów.']
+            ] : [
+              ['Keep your bank', 'Stripe processes the online payment and pays out to the club bank account.'],
+              ['Less office work', 'Payment status, membership dues, transaction history and reports in the panel.'],
+              ['Reconciliation in KsięgaI', 'Documents linked to charges and records of amounts, fees and receipts.']
+            ]).map(([title, detail]) => <div key={title} className="rounded-xl border border-white/10 bg-white/5 p-5"><h3 className="font-semibold text-white mb-2">{title}</h3><p className="text-sm text-gray-300">{detail}</p></div>)}
+          </div>
+          <p className="max-w-3xl mx-auto mt-5 text-center text-sm text-gray-400">{locale === 'pl' ? 'Płatności online są opcjonalne i wymagają aktywacji konta płatniczego. Nadal można ewidencjonować przelewy i gotówkę.' : 'Online payments are optional and require payment account activation. Bank transfers and cash can still be recorded.'}</p>
         </div>
       </section>
 
@@ -180,16 +196,7 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
               })}
             </div>
             <PedigreeVerificationDemo content={t.raw('qrVerification.demo')} />
-            <div className="text-center">
-              <p className="text-gray-400 mb-3">{t('qrVerification.proof')}</p>
-              <a
-                href={`/${locale}/projekty/pokiu`}
-                className="inline-flex items-center gap-2 text-kennelclub-300 font-semibold hover:text-kennelclub-200 transition-colors"
-              >
-                {t('qrVerification.proofCta')}
-                <ArrowRight className="h-4 w-4" />
-              </a>
-            </div>
+
           </div>
         </div>
       </section>
@@ -207,6 +214,30 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
               <ShieldCheck className="h-10 w-10 text-kennelclub-400 mb-4" />
               <h3 className="text-2xl font-bold text-white mb-4">{t('security.title')}</h3>
               <p className="text-gray-300 leading-relaxed">{t('security.description')}</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Customer proof, distinct from the product */}
+      <section id="wdrozenia" className="py-16 bg-black/20 border-y border-white/10">
+        <div className="container mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="max-w-5xl mx-auto">
+            <p className="text-sm font-bold uppercase tracking-widest text-kennelclub-300 mb-3">{locale === 'pl' ? 'Pierwsze wdrożenia' : 'Early adopters'}</p>
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">{locale === 'pl' ? 'Platforma rozwijana w praktyce' : 'A platform shaped by real-world use'}</h2>
+            <div className="grid md:grid-cols-2 overflow-hidden rounded-2xl border border-white/10 bg-white/5">
+              <div className="p-6 md:p-8">
+                <p className="text-xs uppercase tracking-wider text-kennelclub-300 mb-3">{locale === 'pl' ? 'Jeden z pierwszych użytkowników' : 'One of our early adopters'}</p>
+                <h3 className="text-2xl font-bold text-white mb-3">Polska Organizacja Kynologiczna</h3>
+                <p className="text-gray-300 mb-6 leading-relaxed">{locale === 'pl' ? 'POK korzysta z technologii Tovernet do obsługi rejestru psów, dokumentów, wniosków hodowców i rozliczeń. Doświadczenia z tego wdrożenia pomagają rozwijać wspólny silnik Tovernet Związki dla kolejnych organizacji.' : 'POK uses Tovernet technology for its dog registry, documents, breeder requests and financial records. Lessons from this implementation help shape the shared Tovernet Związki engine for other organizations.'}</p>
+                <a href={`/${locale}/projekty/pokiu`} className="inline-flex items-center gap-2 text-kennelclub-300 font-semibold hover:text-white">{t('screenshots.linkLabel')} <ExternalLink className="h-4 w-4" /></a>
+              </div>
+              <div className="flex items-center justify-center bg-slate-950/60 p-8">
+                <div className="w-full max-w-sm rounded-xl border border-white/10 p-5">
+                  <p className="text-sm font-semibold text-white mb-4">POK · Tovernet</p>
+                  { (locale === 'pl' ? ['Księga rodowodowa', 'Panel hodowcy', 'Weryfikacja dokumentów QR', 'Integracja KsięgaI Pay'] : ['Pedigree registry', 'Breeder portal', 'QR document verification', 'KsięgaI Pay integration']).map(item => <div key={item} className="flex items-center gap-2 text-gray-300 text-sm py-2"><ShieldCheck className="h-4 w-4 text-emerald-400" />{item}</div>) }
+                </div>
+              </div>
             </div>
           </div>
         </div>

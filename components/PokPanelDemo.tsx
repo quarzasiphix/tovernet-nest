@@ -81,9 +81,9 @@ const PAGE_META: Record<Page, { title: string; subtitle: string }> = {
 // ---- Psy ----
 type DogRow = { id: string; name: string; kkr: string; breed: string; sex: 'Pies' | 'Suka' };
 const SEED_DOGS: DogRow[] = [
-  { id: 'd1', name: 'Ares Srebrny Las', kkr: 'POK/PKR/0001/2026', breed: 'Owczarek niemiecki', sex: 'Pies' },
-  { id: 'd2', name: 'Luna Srebrny Las', kkr: 'POK/PKR/0002/2026', breed: 'Owczarek niemiecki', sex: 'Suka' },
-  { id: 'd3', name: 'Rex Gold Paw', kkr: 'POK/PKR/0003/2026', breed: 'Labrador retriever', sex: 'Pies' },
+  { id: 'd1', name: 'Ares Srebrny Las', kkr: 'DEMO/PKR/0001/2026', breed: 'Owczarek niemiecki', sex: 'Pies' },
+  { id: 'd2', name: 'Luna Srebrny Las', kkr: 'DEMO/PKR/0002/2026', breed: 'Owczarek niemiecki', sex: 'Suka' },
+  { id: 'd3', name: 'Rex Gold Paw', kkr: 'DEMO/PKR/0003/2026', breed: 'Labrador retriever', sex: 'Pies' },
 ];
 
 // ---- Hodowle ----
@@ -164,7 +164,7 @@ function PsyPage() {
     if (!name.trim()) return;
     const id = 'd' + Date.now();
     const num = String(dogs.length + 1).padStart(4, '0');
-    setDogs((prev) => [...prev, { id, name, breed: breed || 'Rasa nieokreślona', kkr: `POK/PKR/${num}/2026`, sex: 'Pies' }]);
+    setDogs((prev) => [...prev, { id, name, breed: breed || 'Rasa nieokreślona', kkr: `DEMO/PKR/${num}/2026`, sex: 'Pies' }]);
     setSelectedId(id);
     setName('');
     setBreed('');
@@ -421,8 +421,8 @@ function WnioskiPage() {
   );
 }
 
-export default function PokPanelDemo() {
-  const [page, setPage] = useState<Page>('wnioski');
+export default function AssociationPanelDemo() {
+  const [page, setPage] = useState<Page>('start');
 
   return (
     <div className="rounded-2xl overflow-hidden border border-white/10 bg-slate-900">
@@ -431,7 +431,7 @@ export default function PokPanelDemo() {
         <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-green-400/70" />
-        <span className="ml-3 text-xs text-gray-400 font-mono">panel.twojkynolog.pl</span>
+        <span className="ml-3 text-xs text-gray-400 font-mono">Tovernet Związki · Demo</span>
         <span className="ml-auto text-[10px] uppercase tracking-wider text-gray-500">Kliknij, żeby wypróbować</span>
       </div>
 

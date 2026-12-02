@@ -609,19 +609,19 @@
   },
   "kennelClubs": {
     "hero": {
-      "badge": "Dla Związków Kynologicznych",
-      "title": "System Dla Biura Związku Kynologicznego",
-      "subtitle": "Rejestr psów, miotów, rodowodów i członków w jednym audytowalnym systemie — zamiast Excela i papieru.",
+      "badge": "Tovernet Związki · Platforma dla organizacji hodowlanych",
+      "title": "Tovernet Związki",
+      "subtitle": "Jeden system dla biura związku i hodowców. Rejestry zwierząt, rodowody, dokumenty, składki i płatności online — w jednym miejscu.",
       "ctaPrimary": "Omów Wdrożenie",
-      "ctaSecondary": "Zobacz Możliwości"
+      "ctaSecondary": "Zobacz płatności online"
     },
     "problem": {
       "title": "Papier i Excel Nie Skalują Się",
       "description": "Ręczne prowadzenie księgi rodowodowej, kartotek hodowców i rozliczeń rodzi błędy i utrudnia kontrolę nad tym, co się dzieje w biurze. Potrzebny jest system, który trzyma to wszystko w jednym miejscu — z pełną historią każdej zmiany."
     },
     "solution": {
-      "title": "Co Obejmuje System",
-      "subtitle": "Zbudowany i sprawdzony w praktyce jako system CRM, który prowadzimy dla POKIU (Polska Organizacja Kynologiczna International Union).",
+      "title": "Jeden silnik. Wszystkie najważniejsze procesy.",
+      "subtitle": "Wspólna platforma dla niezależnych związków, dopasowana do rejestrów i organizacji pracy każdego biura.",
       "features": [
         {
           "title": "Księga Rodowodowa",
@@ -640,8 +640,8 @@
           "description": "Ewidencja tytułów i osiągnięć przypisanych do konkretnych psów."
         },
         {
-          "title": "Rozliczenia",
-          "description": "Śledzenie płatności powiązanych z konkretnymi osobami i psami."
+          "title": "Finanse i KsięgaI Pay",
+          "description": "Naliczanie opłat, składki, płatności BLIK i kartą, historia wpłat i raporty finansowe."
         },
         {
           "title": "Pełny Audyt",
@@ -650,9 +650,9 @@
       ]
     },
     "screenshots": {
-      "title": "Wypróbuj Prawdziwy Panel Biura",
-      "subtitle": "To nie zrzuty ekranu — to interaktywna rekonstrukcja tego samego panelu wniosków, który dziś prowadzi biuro POKIU. Kliknij wniosek, zatwierdź go albo odrzuć.",
-      "caption": "Ten sam panel (z prawdziwymi danymi zamiast demo) prowadzi dziś biuro:",
+      "title": "Poznaj panel Tovernet Związki",
+      "subtitle": "Przejdź między kartotekami, miotami i wnioskami. Interaktywna demonstracja oparta na interfejsie systemu.",
+      "caption": "Dane przykładowe — zmiany w demonstracji nie trafiają do prawdziwego rejestru.",
       "linkLabel": "Zobacz Case Study POKIU"
     },
     "collaboration": {
@@ -701,7 +701,7 @@
       "proof": "Dokładnie taki system działa dziś dla POKIU (psy.pokiu.pl).",
       "proofCta": "Zobacz Case Study POKIU",
       "demo": {
-        "intro": "Wypróbuj — to nie makieta, to ten sam mechanizm co w prawdziwym systemie POKIU.",
+        "intro": "Wypróbuj mechanizm weryfikacji dokumentu na przykładowych danych.",
         "fields": {
           "breed": "Rasa",
           "sex": "Płeć",
@@ -731,8 +731,8 @@
       "description": "Regularne kopie zapasowe i próby odtworzenia zmian na kopii lokalnej, zanim trafią do systemu produkcyjnego — bo wydane rodowody to dokumenty, które klienci mają już w rękach."
     },
     "ksiegaiBanner": {
-      "title": "Księgowość Waszego Stowarzyszenia? To Też Ogarniamy.",
-      "description": "Związek kynologiczny to zwykle stowarzyszenie z własną księgowością — składki, faktury, KSeF. Prowadzimy taką księgowość w KsięgaI, naszym systemie finansowym — równolegle do systemu rejestru psów, jako jeden dostawca dla obu potrzeb.",
+      "title": "Tovernet Związki + KsięgaI",
+      "description": "Połącz ewidencję opłat z systemem finansowym KsięgaI. Dokumenty, faktury i dane do rozliczeń w jednym ekosystemie.",
       "cta": "Zobacz KsięgaI"
     },
     "cta": {
