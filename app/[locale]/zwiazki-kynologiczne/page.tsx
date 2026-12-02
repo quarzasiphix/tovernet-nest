@@ -6,6 +6,7 @@ import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import AssociationPanelDemo from '@/components/PokPanelDemo';
 import AssociationPaymentsDemo from '@/components/kennelclub/AssociationPaymentsDemo';
+import AssociationPricing from '@/components/kennelclub/AssociationPricing';
 import PedigreeVerificationDemo from '@/components/kennelclub/PedigreeVerificationDemo';
 import { buildMetadata } from '@/lib/seo';
 import { getArticlesByCategory } from '@/lib/poradnik';
@@ -23,8 +24,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
       ? 'Tovernet Związki — System dla związków kynologicznych'
       : 'Tovernet Związki — Kennel club management software',
     description: isPolish
-      ? 'Rejestr psów, rodowody, rozliczenia i pełny audyt w jednym systemie multi-tenant dla biur związków kynologicznych.'
-      : 'Dog registry, pedigrees, payments, and a full audit trail in one multi-tenant system for kennel club offices.',
+      ? 'Tovernet Związki: rejestr psów, rodowody, panel hodowcy i KsięgaI Pay. Abonament od 0 zł, pakiety do 1 mln zwierząt.'
+      : 'Tovernet Związki: dog registry, pedigrees, breeder portal and KsięgaI Pay. Plans from PLN 0, up to 1 million animals.',
     keywords: isPolish
       ? ['system dla związku kynologicznego', 'elektroniczna księga rodowodowa', 'panel hodowcy online', 'weryfikacja rodowodu kodem QR', 'rejestr psów program']
       : ['kennel club software', 'electronic pedigree registry', 'breeder panel for kennel clubs', 'QR pedigree verification'],
@@ -66,10 +67,10 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
                 <ArrowRight className="h-5 w-5" />
               </a>
               <a
-                href="#platnosci"
+                href="#cennik"
                 className="inline-flex items-center justify-center gap-2 bg-white/5 border border-white/10 text-white text-lg px-10 py-4 rounded-xl font-semibold hover:bg-white/10 transition-all"
               >
-                {t('hero.ctaSecondary')}
+                {locale === 'pl' ? 'Zobacz cennik' : 'View pricing'}
               </a>
             </div>
           </div>
@@ -119,7 +120,7 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
             <p className="text-xl text-gray-300 leading-relaxed">{t('screenshots.subtitle')}</p>
           </div>
 
-          <div className="max-w-5xl mx-auto">
+          <div data-agent-exclude className="max-w-5xl mx-auto">
             <AssociationPanelDemo />
           </div>
 
@@ -135,7 +136,7 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
             <h2 className="text-3xl md:text-5xl font-bold text-white mb-5">{locale === 'pl' ? 'Od naliczenia opłaty do rozliczenia' : 'From issuing a charge to reconciliation'}</h2>
             <p className="text-lg text-gray-300 leading-relaxed">{locale === 'pl' ? 'Składki, rodowody i inne opłaty w jednym panelu. Wyślij hodowcy link do zapłaty BLIK-iem lub kartą. Po potwierdzeniu płatności status aktualizuje się w systemie, a dane trafiają do KsięgaI.' : 'Membership dues, pedigrees and other charges in one panel. Send breeders a link to pay by BLIK or card. Once confirmed, the payment status updates in the system and the financial data flows into KsięgaI.'}</p>
           </div>
-          <div className="max-w-6xl mx-auto"><AssociationPaymentsDemo locale={locale} /></div>
+          <div data-agent-exclude className="max-w-6xl mx-auto"><AssociationPaymentsDemo locale={locale} /></div>
           <div className="grid sm:grid-cols-3 gap-4 max-w-6xl mx-auto mt-8">
             {(locale === 'pl' ? [
               ['Bez zmiany banku', 'Stripe obsługuje płatność online i wypłaca środki na konto bankowe związku.'],
@@ -195,7 +196,7 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
                 );
               })}
             </div>
-            <PedigreeVerificationDemo content={t.raw('qrVerification.demo')} />
+            <div data-agent-exclude><PedigreeVerificationDemo content={t.raw('qrVerification.demo')} /></div>
 
           </div>
         </div>
@@ -218,6 +219,8 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
           </div>
         </div>
       </section>
+
+      <AssociationPricing locale={locale} />
 
       {/* Customer proof, distinct from the product */}
       <section id="wdrozenia" className="py-16 bg-black/20 border-y border-white/10">

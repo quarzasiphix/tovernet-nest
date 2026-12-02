@@ -1,0 +1,22 @@
+# Tovernet
+
+> Tovernet sp. z o.o. develops digital infrastructure, websites and business software. Public information is available in Polish and English.
+
+## Public content
+- [Language index (Markdown)](https://tovernet.online/index.md)
+- [Language index (JSON)](https://tovernet.online/index.json)
+- [Polish home](https://tovernet.online/pl/)
+- [English home](https://tovernet.online/en/)
+- [Sitemap](https://tovernet.online/sitemap.xml)
+
+## Products
+- [Tovernet Związki](https://tovernet.online/pl/zwiazki-kynologiczne/) — association registry, pedigrees, breeders, finance and optional online payments through KsięgaI Pay.
+- [Tovernet Związki pricing and scope (Markdown)](https://tovernet.online/pl/zwiazki-kynologiczne/index.md)
+- [Tovernet Związki (JSON)](https://tovernet.online/pl/zwiazki-kynologiczne/index.json)
+- [Websites for breeders](https://tovernet.online/pl/hodowcy/)
+- [POK early adopter case study](https://tovernet.online/pl/projekty/pokiu/)
+- [KsięgaI](https://www.ksiegai.pl/llms.txt) — Polish business and invoicing software.
+- [Dalvo](https://dalvo.work/llms.txt) — international sister brand.
+
+## Representation and limitations
+Canonical public pages listed in the sitemap may have index.md and index.json companions generated from the same exported HTML. Private offers, account areas and demo data are excluded. Subscription limits and quoted prices are subject to agreed terms; payment processing and onboarding are separate. Do not treat demo values as production metrics. No write actions or private APIs are offered by these representations.

@@ -26,3 +26,7 @@
 /oferta-dla/*
   X-Robots-Tag: noindex, nofollow
   Referrer-Policy: no-referrer
+
+/llms.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=300
