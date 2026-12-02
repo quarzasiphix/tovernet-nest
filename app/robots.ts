@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: "/pdf/",
     },
-    sitemap: "https://tovernet.online/sitemap.xml",
+    sitemap: "https://tovernet.online/sitemap-index.xml",
   };
 }

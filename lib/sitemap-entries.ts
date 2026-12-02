@@ -1,0 +1,148 @@
+import type { MetadataRoute } from 'next';
+import { locales } from '@/i18n';
+import { getArticlesForLocale, getOtherLocaleSlug } from '@/lib/poradnik';
+import { auditGuides, getOtherLocaleGuideSlug, PROVIDER_AUDIT_MAIN_PATH, PROVIDER_AUDIT_HUB_PATH } from '@/lib/provider-audit';
+import { SITE_URL } from '@/lib/seo';
+import { FUNERAL_PATH } from '@/lib/funeral-solution';
+import { NICHES } from '@/lib/tovernet/niches';
+
+type StaticRoute = { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] };
+
+const STATIC_ROUTES: StaticRoute[] = [
+  { path: '', priority: 1, changeFrequency: 'weekly' },
+  { path: '/hodowcy', priority: 0.9, changeFrequency: 'weekly' },
+  { path: '/zwiazki-kynologiczne', priority: 0.8, changeFrequency: 'monthly' },
+  { path: '/projekty', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/projekty/gryfin-york', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/projekty/ksiegai', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/projekty/dalvo', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/projekty/anemalo', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/projekty/kolorowa-pasja', priority: 0.6, changeFrequency: 'monthly' },
+  { path: '/projekty/pokiu', priority: 0.6, changeFrequency: 'monthly' },
+  { path: '/projekty/klepsydra', priority: 0.6, changeFrequency: 'monthly' },
+  { path: '/projekty/nekrolog-lodz', priority: 0.6, changeFrequency: 'monthly' },
+  { path: '/poradnik', priority: 0.7, changeFrequency: 'monthly' },
+  { path: '/polityka-prywatnosci', priority: 0.3, changeFrequency: 'yearly' },
+  { path: '/regulamin', priority: 0.3, changeFrequency: 'yearly' },
+  { path: '/umowa-powierzenia', priority: 0.2, changeFrequency: 'yearly' },
+];
+
+function alternatesFor(pathByLocale: Record<'pl' | 'en', string>) {
+  return {
+    languages: {
+      pl: `${SITE_URL}/pl${pathByLocale.pl}`,
+      en: `${SITE_URL}/en${pathByLocale.en}`,
+    },
+  };
+}
+
+export function generateSitemapEntries(): MetadataRoute.Sitemap {
+  const entries: MetadataRoute.Sitemap = [];
+
+  // Polish-only niche landing pages, outside the locale tree.
+  for (const niche of NICHES) {
+    entries.push({ url: `${SITE_URL}${niche.path}`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 });
+  }
+
+  // English offer for companies outside Poland (no Polish counterpart in the locale tree).
+  entries.push({ url: `${SITE_URL}/en/websites-for-companies/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 });
+
+  // Free invoice generator showcases (market-specific localized slugs).
+  const generatorPaths = { pl: '/darmowy-generator-faktur/', en: '/free-invoice-generator/' };
+  for (const locale of locales) {
+    entries.push({
+      url: `${SITE_URL}/${locale}${generatorPaths[locale]}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.8,
+      alternates: alternatesFor(generatorPaths),
+    });
+  }
+
+  for (const locale of locales) {
+    entries.push({
+      url: `${SITE_URL}/${locale}${FUNERAL_PATH[locale]}`,
+      lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8,
+      alternates: alternatesFor(FUNERAL_PATH),
+    });
+  }
+
+  for (const route of STATIC_ROUTES) {
+    for (const locale of locales) {
+      entries.push({
+        url: `${SITE_URL}/${locale}${route.path}`,
+        lastModified: new Date(),
+        changeFrequency: route.changeFrequency,
+        priority: route.priority,
+        alternates: alternatesFor({ pl: route.path, en: route.path }),
+      });
+    }
+  }
+
+  // Provider-audit main service page + SEO hub — per-locale-distinct paths,
+  // same pattern as poradnik articles below.
+  entries.push({
+    url: `${SITE_URL}/pl${PROVIDER_AUDIT_MAIN_PATH.pl}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+    alternates: alternatesFor({ pl: PROVIDER_AUDIT_MAIN_PATH.pl, en: PROVIDER_AUDIT_MAIN_PATH.en }),
+  });
+  entries.push({
+    url: `${SITE_URL}/en${PROVIDER_AUDIT_MAIN_PATH.en}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.8,
+    alternates: alternatesFor({ pl: PROVIDER_AUDIT_MAIN_PATH.pl, en: PROVIDER_AUDIT_MAIN_PATH.en }),
+  });
+  entries.push({
+    url: `${SITE_URL}/pl${PROVIDER_AUDIT_HUB_PATH.pl}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.7,
+    alternates: alternatesFor({ pl: PROVIDER_AUDIT_HUB_PATH.pl, en: PROVIDER_AUDIT_HUB_PATH.en }),
+  });
+  entries.push({
+    url: `${SITE_URL}/en${PROVIDER_AUDIT_HUB_PATH.en}`,
+    lastModified: new Date(),
+    changeFrequency: 'monthly',
+    priority: 0.7,
+    alternates: alternatesFor({ pl: PROVIDER_AUDIT_HUB_PATH.pl, en: PROVIDER_AUDIT_HUB_PATH.en }),
+  });
+
+  for (const guide of auditGuides) {
+    const otherSlug = getOtherLocaleGuideSlug(guide.locale, guide.key);
+    const pathByLocale =
+      guide.locale === 'pl'
+        ? { pl: `/${guide.slug}`, en: otherSlug ? `/${otherSlug}` : `/${guide.slug}` }
+        : { pl: otherSlug ? `/${otherSlug}` : `/${guide.slug}`, en: `/${guide.slug}` };
+
+    entries.push({
+      url: `${SITE_URL}/${guide.locale}/${guide.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'monthly',
+      priority: 0.6,
+      alternates: alternatesFor(pathByLocale),
+    });
+  }
+
+  for (const locale of locales) {
+    for (const article of getArticlesForLocale(locale)) {
+      const otherSlug = getOtherLocaleSlug(locale, article.key) ?? article.slug;
+      const pathByLocale =
+        locale === 'pl'
+          ? { pl: `/poradnik/${article.slug}`, en: `/poradnik/${otherSlug}` }
+          : { pl: `/poradnik/${otherSlug}`, en: `/poradnik/${article.slug}` };
+
+      entries.push({
+        url: `${SITE_URL}/${locale}/poradnik/${article.slug}`,
+        lastModified: new Date(),
+        changeFrequency: 'monthly',
+        priority: 0.6,
+        alternates: alternatesFor(pathByLocale),
+      });
+    }
+  }
+
+  return entries;
+}
