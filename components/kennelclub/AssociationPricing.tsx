@@ -1,4 +1,5 @@
 import { ArrowRight, Check } from 'lucide-react';
+import PackageRecommendation from './PackageRecommendation';
 import { associationPlans } from '@/lib/association-plans';
 
 export default function AssociationPricing({ locale }: { locale: 'pl' | 'en' }) {
@@ -30,6 +31,7 @@ export default function AssociationPricing({ locale }: { locale: 'pl' | 'en' }) 
             t('Pomoc w migracji danych w uzgodnionym zakresie','Data migration assistance within agreed scope')
           ].map(x=><li key={x} className="flex gap-2 items-start"><Check className="h-4 w-4 text-emerald-400 shrink-0"/>{x}</li>)}</ul><p className="text-xs text-gray-400 mt-5">{t('Dodatkowe funkcje, nietypowe integracje, wzory i migracje poza uzgodnionym zakresem wyceniamy osobno. Opłaty transakcyjne nie są wliczone.','Extra features, unusual integrations, templates and migrations beyond the agreed scope are quoted separately. Transaction fees are excluded.')}</p></div>
         </article>
+        <PackageRecommendation locale={locale} />
         <div className="max-w-6xl mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {associationPlans.map(p=><article key={p.code} className={'rounded-2xl p-6 flex flex-col border '+(p.code==='free'?'bg-kennelclub-900/30 border-kennelclub-400/50':'bg-white/5 border-white/10')}>
             <h3 className="text-xl font-bold text-white">{p.name}</h3>

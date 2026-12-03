@@ -30,7 +30,7 @@ type Page = 'start' | 'psy' | 'hodowle' | 'mioty' | 'wnioski';
 const NAV_GROUPS: { label: string; items: { key: Page; label: string }[] }[] = [
   { label: 'KARTOTEKA', items: [
     { key: 'start', label: 'Start' },
-    { key: 'psy', label: 'Psy / Księga KKR' },
+    { key: 'psy', label: 'Zwierzęta' },
     { key: 'hodowle', label: 'Hodowle' },
     { key: 'mioty', label: 'Mioty' },
   ] },
@@ -133,7 +133,7 @@ function StatTile({ label, value }: { label: string; value: string | number }) {
 function StartPage() {
   return (
     <div className="space-y-4">
-      <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-5 gap-3">
         <StatTile label="Psów w księdze" value={128} />
         <StatTile label="Hodowców / członków" value={64} />
         <StatTile label="Mioty w tym roku" value={12} />
@@ -145,7 +145,7 @@ function StartPage() {
         <ul className="space-y-2 text-xs" style={{ color: MUTED }}>
           <li>Anna Kowalska złożyła wniosek o rodowód — Ares Srebrny Las</li>
           <li>Nowy miot zarejestrowany — Gold Paw (5 szczeniąt)</li>
-          <li>Wystawiono rodowód POK/666/0003/I/26</li>
+          <li>Wystawiono rodowód DEMO/0003/I/26</li>
         </ul>
       </Card>
     </div>
@@ -421,8 +421,8 @@ function WnioskiPage() {
   );
 }
 
-export default function AssociationPanelDemo() {
-  const [page, setPage] = useState<Page>('start');
+export default function AssociationPanelDemo({ initialPage = 'start' }: { initialPage?: Page } = {}) {
+  const [page, setPage] = useState<Page>(initialPage);
 
   return (
     <div className="rounded-2xl overflow-hidden border border-white/10 bg-slate-900">
@@ -436,10 +436,10 @@ export default function AssociationPanelDemo() {
       </div>
 
       {/* app surface */}
-      <div className="p-4 sm:p-6" style={{ background: '#151a24' }}>
+      <div className="p-1 sm:p-3" style={{ background: '#151a24' }}>
         <div className="rounded-2xl overflow-hidden flex flex-col lg:flex-row" style={{ background: BG }}>
           {/* sidebar (desktop only) */}
-          <aside className="hidden lg:flex w-60 flex-shrink-0 flex-col gap-5 p-5 border-r" style={{ background: CARD, borderColor: BORDER }}>
+          <aside className="hidden lg:flex w-48 xl:w-56 flex-shrink-0 flex-col gap-5 p-5 border-r" style={{ background: CARD, borderColor: BORDER }}>
             <div className="flex items-center gap-2">
               <div className="h-9 w-9 rounded-xl flex items-center justify-center font-bold text-white text-sm" style={{ background: NAVY }}>
                 ZK

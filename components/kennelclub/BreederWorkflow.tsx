@@ -1,3 +1,4 @@
+import RequestJourney from './RequestJourney';
 import { PawPrint, Users, FileCheck, CreditCard, Layers, CheckCircle, Clock } from 'lucide-react';
 
 export default function BreederWorkflow({ locale }: { locale: 'pl' | 'en' }) {
@@ -16,16 +17,7 @@ export default function BreederWorkflow({ locale }: { locale: 'pl' | 'en' }) {
       <div className="max-w-3xl mx-auto text-center mb-12"><p className="text-sm font-bold uppercase tracking-widest text-kennelclub-300 mb-3">{t('Panel hodowcy','Breeder portal')}</p><h2 className="text-3xl md:text-5xl font-bold text-white mb-5">{t('Od miotu do rodowodu. Bez zbędnych telefonów i przelewów.','From litter to pedigree, without unnecessary calls and bank transfers.')}</h2><p className="text-lg text-gray-300">{t('Hodowca obsługuje sprawy swojej hodowli samodzielnie, a biuro zachowuje kontrolę nad rejestrem i dokumentami.','Breeders manage their kennel workflows while the office retains control of the official registry and documents.')}</p></div>
       <div className="grid lg:grid-cols-[1fr_1.15fr] gap-8 max-w-6xl mx-auto items-start">
         <div className="space-y-5">{steps.map(({icon:Icon,title,body},i)=><article key={title} className="flex items-start gap-4"><div className="shrink-0 rounded-xl bg-kennelclub-900/50 border border-kennelclub-400/30 p-3"><Icon className="h-5 w-5 text-kennelclub-300"/></div><div><h3 className="text-lg font-semibold text-white">{i+1}. {title}</h3><p className="text-sm leading-relaxed text-gray-300 mt-1">{body}</p></div></article>)}</div>
-        <div data-agent-exclude className="rounded-2xl overflow-hidden border border-white/10 bg-slate-100 text-slate-900">
-          <div className="flex justify-between items-center px-4 py-3 bg-[#1e3a6e] text-white"><strong>{t('Panel hodowcy','Breeder portal')}</strong><span className="text-xs">DEMO</span></div>
-          <div className="p-4 sm:p-6 space-y-4">
-            <div className="flex flex-wrap gap-2 text-xs font-semibold">{[t('Moja hodowla','My kennel'),t('Moje zwierzęta','My animals'),t('Moje mioty','My litters'),t('Wnioski','Requests'),t('Opłaty','Payments')].map((x,i)=><span key={x} className={'rounded-md px-2 py-2 '+(i===2?'bg-[#1e3a6e] text-white':'bg-white border border-slate-200')}>{x}</span>)}</div>
-            <div className="bg-white rounded-xl border border-slate-200 p-4"><h3 className="font-bold text-lg">{t('Moje mioty','My litters')}</h3><div className="mt-4 flex justify-between gap-2 items-center"><div><strong>{t('Miot A · Srebrny Las','Litter A · Srebrny Las')}</strong><p className="text-sm text-slate-500">{t('Owczarek niemiecki · 5 szczeniąt','German Shepherd · 5 puppies')}</p></div><span className="text-xs rounded-lg bg-slate-100 px-2 py-1">{t('Zgłoszony','Submitted')}</span></div></div>
-            <div className="bg-white rounded-xl border border-slate-200 p-4"><h3 className="font-bold">{t('Wnioski','Requests')}</h3><div className="mt-3 flex justify-between gap-3 items-center"><div><strong className="text-sm">{t('Wydanie rodowodu','Pedigree issuance')}</strong><p className="text-xs text-slate-500">Ares Srebrny Las</p></div><span className="flex items-center gap-1 text-xs text-amber-800"><Clock className="h-4 w-4"/>{t('Oczekuje','Pending')}</span></div></div>
-            <div className="bg-white rounded-xl border border-slate-200 p-4"><h3 className="font-bold">{t('Opłaty do zapłaty','Outstanding charges')}</h3><div className="mt-3 flex justify-between items-center gap-3"><span className="text-sm">{t('Rodowód','Pedigree')}</span><strong>120,00 zł</strong></div><div className="mt-3 rounded-lg bg-[#1e3a6e] text-white text-center font-semibold text-sm py-3">{t('Zapłać online · BLIK / karta','Pay online · BLIK / card')}</div></div>
-            <p className="text-xs text-slate-500">{t('Podgląd przykładowego przebiegu pracy, na podstawie interfejsu panelu. Kwoty przykładowe.','Illustrative workflow based on the portal interface. Example amounts only.')}</p>
-          </div>
-        </div>
+        <div data-agent-exclude className="min-w-0 lg:sticky lg:top-24"><RequestJourney locale={locale}/></div>
       </div>
     </div>
   </section>;
