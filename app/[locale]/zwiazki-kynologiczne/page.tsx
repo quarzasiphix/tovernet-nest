@@ -87,7 +87,7 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
       <BreederWorkflow locale={locale} />
 
       {/* Integrated finance — interactive, isolated example */}
-      <section id="platnosci" className="py-20 border-b border-white/10">
+      <section id="platnosci" className="scroll-mt-24 py-20 border-b border-white/10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto text-center mb-10">
             <p className="text-sm font-bold uppercase tracking-widest text-emerald-300 mb-4">KsięgaI Pay · Stripe</p>
@@ -99,14 +99,14 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
             {(locale === 'pl' ? [
               ['Bez zmiany banku', 'Stripe obsługuje płatność online i wypłaca środki na konto bankowe związku.'],
               ['Mniej pracy w biurze', 'Status wpłaty, składki, historia transakcji i raporty dostępne w panelu.'],
-              ['Rozliczenia w KsięgaI', 'Dokumenty powiązane z opłatami oraz ewidencja kwot, opłat i wpływów.']
+              ['Rozliczenia w KsięgaI', 'Po skonfigurowaniu integracji dokumenty i dane o opłatach trafiają do KsięgaI.']
             ] : [
               ['Keep your bank', 'Stripe processes the online payment and pays out to the club bank account.'],
               ['Less office work', 'Payment status, membership dues, transaction history and reports in the panel.'],
-              ['Reconciliation in KsięgaI', 'Documents linked to charges and records of amounts, fees and receipts.']
+              ['Reconciliation in KsięgaI', 'Once configured, linked documents and charge data flow into KsięgaI.']
             ]).map(([title, detail]) => <div key={title} className="rounded-xl border border-white/10 bg-white/5 p-5"><h3 className="font-semibold text-white mb-2">{title}</h3><p className="text-sm text-gray-300">{detail}</p></div>)}
           </div>
-          <p className="max-w-3xl mx-auto mt-5 text-center text-sm text-gray-400">{locale === 'pl' ? 'Płatności online są opcjonalne i wymagają aktywacji konta płatniczego. Nadal można ewidencjonować przelewy i gotówkę.' : 'Online payments are optional and require payment account activation. Bank transfers and cash can still be recorded.'}</p>
+          <p className="max-w-3xl mx-auto mt-5 text-center text-sm text-gray-400">{locale === 'pl' ? 'Płatności online są opcjonalne, wymagają aktywacji konta płatniczego i podlegają osobnym opłatom transakcyjnym. Nadal można ewidencjonować przelewy i gotówkę.' : 'Online payments are optional, require payment account activation and carry separate transaction fees. Bank transfers and cash can still be recorded.'}</p>
         </div>
       </section>
 
@@ -164,7 +164,7 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
       </section>
 
       {/* Customer proof, distinct from the product */}
-      <section id="wdrozenia" className="py-16 bg-black/20 border-y border-white/10">
+      <section id="wdrozenia" className="scroll-mt-24 py-16 bg-black/20 border-y border-white/10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-5xl mx-auto">
             <p className="text-sm font-bold uppercase tracking-widest text-kennelclub-300 mb-3">{locale === 'pl' ? 'Pierwsze wdrożenia' : 'Early adopters'}</p>
