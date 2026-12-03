@@ -22,7 +22,7 @@ const SITUATION_ICONS = [Home, Wrench, LayoutDashboard, KeyRound, AlertTriangle,
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: 'pl' | 'en' } }): Promise<Metadata> {
   const isPolish = locale === 'pl';
-  return buildMetadata({
+  const metadata = buildMetadata({
     locale,
     path: '/hodowcy',
     title: isPolish
@@ -35,6 +35,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
       ? ['strona dla hodowcy psów', 'panel administracyjny hodowla psów', 'migracja strony hodowli z WordPressa', 'odzyskanie kontroli nad domeną hodowli', 'system do zarządzania miotem i szczeniętami']
       : ['kennel website builder', 'dog breeder admin panel', 'kennel website migration', 'regain control of kennel domain', 'litter and puppy management system'],
   });
+  return { ...metadata, alternates: { ...metadata.alternates, languages: { ...metadata.alternates?.languages, 'nl-NL': 'https://tovernet.online/nl/websites-voor-fokkers/' } } };
 }
 
 export default async function BreedersPage({ params: { locale } }: { params: { locale: 'pl' | 'en' } }) {
@@ -86,6 +87,7 @@ export default async function BreedersPage({ params: { locale } }: { params: { l
           dog={heroDog}
         />
 
+        <div className="container mx-auto px-4 py-5 text-center"><a href="/nl/websites-voor-fokkers/" lang="nl" className="inline-flex items-center gap-2 text-sm font-semibold text-kennel-navy-700 hover:underline">Nederland · Websites voor hondenfokkers en catteries <ArrowRight className="h-4 w-4" /></a></div>
         {/* Situation cards */}
         <section id="situation" className="py-20">
           <div className="container mx-auto px-4 sm:px-6 lg:px-8">

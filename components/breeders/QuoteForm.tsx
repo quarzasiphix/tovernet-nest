@@ -87,6 +87,8 @@ function buildMailBody(f: FormState, c: QuoteFormContent) {
     f.languages.length ? `${c.step2.languagesLabel}: ${f.languages.join(', ')}` : null,
     f.dogCount ? `${c.step2.dogCountLabel}: ${f.dogCount}` : null,
     '',
+    `${c.step3.contactName}: ${f.contactName}`,
+    `${c.step3.email}: ${f.email}`,
     f.phone ? `${c.step3.phone}: ${f.phone}` : null,
     f.currentProblem ? `${c.step3.currentProblem}: ${f.currentProblem}` : null,
     f.notes ? `${c.step3.notes}: ${f.notes}` : null,
@@ -94,24 +96,29 @@ function buildMailBody(f: FormState, c: QuoteFormContent) {
   return lines.join('\n');
 }
 
-export default function QuoteForm({ content }: { content: QuoteFormContent }) {
+export default function QuoteForm({ content, source = 'tovernet-nest:hodowcy-quote', fallbackMessage }: { content: QuoteFormContent; source?: string; fallbackMessage?: string }) {
   const c = content;
   const [step, setStep] = useState(0);
   const [form, setForm] = useState<FormState>(EMPTY);
   const [sent, setSent] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [fallbackOpened, setFallbackOpened] = useState(false);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => setForm((f) => ({ ...f, [key]: value }));
 
-  const canNext = step === 0 ? form.kennelName.trim().length > 0 && form.breed.trim().length > 0 : true;
+  const canNext = step === 0 ? form.kennelName.trim().length > 0 && form.breed.trim().length > 0 : step === 2 ? /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()) : true;
 
   const submit = async () => {
+    if (submitting || !canNext) return;
+    setSubmitting(true);
+    setFallbackOpened(false);
     try {
       const res = await fetch(`${GATEWAY}/v1/public`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           action: 'tovernetLead.submit',
-          source: 'tovernet-nest:hodowcy-quote',
+          source,
           kennelName: form.kennelName,
           breed: form.breed,
           existingSite: form.existingSite,
@@ -136,8 +143,9 @@ export default function QuoteForm({ content }: { content: QuoteFormContent }) {
       const body = buildMailBody(form, c);
       const mailto = `mailto:contact@tovernet.online?subject=${encodeURIComponent(`${c.emailSubject} — ${form.kennelName}`)}&body=${encodeURIComponent(body)}`;
       window.location.href = mailto;
-      setSent(true);
-    }
+      if (fallbackMessage) setFallbackOpened(true);
+      else setSent(true);
+    } finally { setSubmitting(false); }
   };
 
   if (sent) {
@@ -355,7 +363,7 @@ export default function QuoteForm({ content }: { content: QuoteFormContent }) {
         )}
         <button
           onClick={() => (step < 2 ? setStep((s) => s + 1) : submit())}
-          disabled={!canNext}
+          disabled={!canNext || submitting}
           className="flex-1 inline-flex items-center justify-center gap-2 h-12 rounded-xl text-sm font-bold text-white transition disabled:opacity-40"
           style={{ background: step < 2 ? TEAL : PINK }}
         >
@@ -366,6 +374,7 @@ export default function QuoteForm({ content }: { content: QuoteFormContent }) {
           )}
         </button>
       </div>
+      {fallbackOpened && <p role="status" className="text-sm mt-4" style={{ color: NAVY }}>{fallbackMessage}</p>}
       <p className="text-xs text-center mt-4" style={{ color: MUTED }}>{c.assessmentNote}</p>
     </div>
   );

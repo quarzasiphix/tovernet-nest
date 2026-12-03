@@ -12,7 +12,7 @@ const intlMiddleware = createMiddleware({
 
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (pathname === '/nl/stamboek-software' || pathname === '/nl/stamboek-software/') return NextResponse.next();
+  if (/^\/nl\/(stamboek-software|websites-voor-fokkers)\/?$/.test(pathname)) return NextResponse.next();
 
   // Handle root path - redirect based on country detection
   if (pathname === '/') {

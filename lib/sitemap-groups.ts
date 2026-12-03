@@ -19,7 +19,7 @@ export function groupFor(path: string): Group {
   if (under(local, '/projekty')) return 'projekty';
   if (under(local, '/poradnik')) return 'poradnik';
   if (['/darmowy-generator-faktur','/free-invoice-generator'].includes(local)) return 'narzedzia';
-  if (local.startsWith('/strony-dla-') || ['/websites-for-companies','/hodowcy','/zwiazki-kynologiczne','/system-dla-zakladow-pogrzebowych','/funeral-home-software','/stamboek-software'].includes(local)) return 'branze';
+  if (local.startsWith('/strony-dla-') || ['/websites-for-companies','/hodowcy','/zwiazki-kynologiczne','/system-dla-zakladow-pogrzebowych','/funeral-home-software','/stamboek-software','/websites-voor-fokkers'].includes(local)) return 'branze';
   return 'strony';
 }
 
