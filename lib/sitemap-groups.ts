@@ -54,7 +54,7 @@ export function childSitemap(group: Group): string {
   return check(HEAD + '<urlset xmlns="' + NS + '" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + rows.join('\n') + '\n</urlset>\n', rows.length);
 }
 export function masterSitemap(): string {
-  const nonempty = [...partitionSitemaps()].filter(([, list]) => list.length > 0).map(([group]) => group);
+  const nonempty = Array.from(partitionSitemaps().entries()).filter(([, list]) => list.length > 0).map(([group]) => group);
   const rows = nonempty.map(group => '<sitemap>' + tag('loc', ORIGIN + '/sitemap-' + group + '.xml') + '</sitemap>');
   return check(HEAD + '<sitemapindex xmlns="' + NS + '">\n' + rows.join('\n') + '\n</sitemapindex>\n', rows.length);
 }
