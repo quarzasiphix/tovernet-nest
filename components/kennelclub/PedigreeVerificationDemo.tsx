@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { trackAssociation } from './demo-analytics';
 import { CheckCircle2, Lock, ShieldCheck, Unlock } from 'lucide-react';
 
 // Mirrors the real, live flow in the POK/POKIU system (psy.pokiu.pl):
@@ -41,6 +42,7 @@ export default function PedigreeVerificationDemo({ content }: { content: DemoCon
   const tryUnlock = () => {
     if (code.trim().toUpperCase() === DEMO_CODE) {
       setUnlocked(true);
+      trackAssociation('verification_completed',{module:'qr'});
       setError(false);
     } else {
       setError(true);
@@ -66,7 +68,7 @@ export default function PedigreeVerificationDemo({ content }: { content: DemoCon
             <div className="flex items-start justify-between gap-3 mb-4">
               <div>
                 <p className="text-lg font-bold text-slate-900">Ares Srebrny Las</p>
-                <p className="text-xs text-slate-500">{content.fields.certificateNumber}: POK/PKR/0114/2024</p>
+                <p className="text-xs text-slate-500">{content.fields.certificateNumber}: DEMO/PKR/0114/2024</p>
               </div>
               <span className="inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 flex-shrink-0">
                 <ShieldCheck className="h-3.5 w-3.5" />
