@@ -13,7 +13,7 @@ export default function PackageRecommendation({locale}:{locale:'pl'|'en'}) {
   const fmt=(n:number)=>n.toLocaleString(pl?'pl-PL':'en-GB');
   return <div className="max-w-6xl mx-auto my-10 overflow-hidden rounded-2xl border border-white/15 bg-slate-900">
     <div className="grid lg:grid-cols-[1.2fr_1fr]">
-      <form className="p-5 sm:p-8 min-w-0" onSubmit={e=>{e.preventDefault();if(!result)return;setSubmitted(true);trackAssociation('calculator_used',{locale});trackAssociation('package_recommended',{locale,plan:result.plan?.code??'enterprise'});}}>
+      <form data-ph-no-capture className="p-5 sm:p-8 min-w-0" onSubmit={e=>{e.preventDefault();if(!result)return;setSubmitted(true);trackAssociation('calculator_used',{locale});trackAssociation('package_recommended',{locale,plan:result.plan?.code??'enterprise'});}}>
         <h3 className="text-xl font-semibold text-white">{t('Jaki pakiet pasuje do Waszego związku?','Which plan fits your association?')}</h3>
         <p className="mt-2 text-sm text-slate-300">{t('Podaj szacunkowe zapotrzebowanie. Sprawdzimy wszystkie limity jednocześnie.','Estimate your usage. We check all limits together.')}</p>
         <div className="mt-5 grid sm:grid-cols-2 gap-4">{resourceKeys.map(k=><label key={k} className="min-w-0 text-sm text-slate-200">{labels[k]}<input required type="number" min="0" step="1" value={values[k]} onChange={e=>{setValues(v=>({...v,[k]:e.target.value}));setSubmitted(false);}} className="mt-1.5 block w-full min-w-0 rounded-lg bg-slate-950 border border-slate-600 px-3 py-2.5 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-400"/></label>)}</div>
