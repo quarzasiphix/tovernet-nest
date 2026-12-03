@@ -118,7 +118,7 @@ export function generate(out,origin,{localeRoot=false,strict=true}={}){
     const main=nodes(root,'main')[0]??nodes(root,'body')[0];if(!main)throw Error('Canonical page has no content root: '+p);
     const title=norm(nodes(root,'title')[0]?.children.join('')??'');
     const description=meta(root,'description')[0]??'';
-    const language=/^\/(pl|en)(?:\/|$)/.exec(p)?.[1]??nodes(root,'html')[0]?.a.lang??null;
+    const language=/^\/(pl|en|nl)(?:\/|$)/.exec(p)?.[1]??nodes(root,'html')[0]?.a.lang??null;
     const content=[];blocks(main,canonical,content);
     if(!content.length)throw Error('Canonical page has no public content: '+p);
     const prefix=p==='/'?'/':p+'/';

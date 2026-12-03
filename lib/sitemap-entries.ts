@@ -74,11 +74,12 @@ export function generateSitemapEntries(): MetadataRoute.Sitemap {
         lastModified: new Date(),
         changeFrequency: route.changeFrequency,
         priority: route.priority,
-        alternates: alternatesFor({ pl: route.path, en: route.path }),
+        alternates: route.path === '/zwiazki-kynologiczne' ? { languages: { ...alternatesFor({ pl: route.path, en: route.path }).languages, 'nl-NL': `${SITE_URL}/nl/stamboek-software/` } } : alternatesFor({ pl: route.path, en: route.path }),
       });
     }
   }
 
+  entries.push({ url: `${SITE_URL}/nl/stamboek-software/`, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: { pl: `${SITE_URL}/pl/zwiazki-kynologiczne/`, en: `${SITE_URL}/en/zwiazki-kynologiczne/`, 'nl-NL': `${SITE_URL}/nl/stamboek-software/` } } });
   // Provider-audit main service page + SEO hub — per-locale-distinct paths,
   // same pattern as poradnik articles below.
   entries.push({

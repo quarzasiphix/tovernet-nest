@@ -18,7 +18,7 @@ const QR_ICONS = [QrCode, ScanLine, KeyRound, Lock];
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: 'pl' | 'en' } }): Promise<Metadata> {
   const isPolish = locale === 'pl';
-  return buildMetadata({
+  const metadata = buildMetadata({
     locale,
     path: '/zwiazki-kynologiczne',
     title: isPolish
@@ -32,6 +32,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
       : ['kennel club software', 'electronic pedigree registry', 'breeder panel for kennel clubs', 'QR pedigree verification'],
     
   });
+  return { ...metadata, alternates: { ...metadata.alternates, languages: { ...metadata.alternates?.languages, 'nl-NL': 'https://tovernet.online/nl/stamboek-software/' } } };
 }
 
 export default function KennelClubsPage({ params: { locale } }: { params: { locale: 'pl' | 'en' } }) {
@@ -78,6 +79,9 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
         </div>
       </section>
 
+      <div className="container mx-auto px-4 pb-8 text-center">
+        <a href="/nl/stamboek-software/" lang="nl" className="inline-flex items-center gap-2 text-sm text-kennelclub-300 hover:text-white">Nederland · Stamboeksoftware voor rasverenigingen en kattenclubs <ArrowRight className="h-4 w-4" /></a>
+      </div>
       {/* Problem */}
       <section className="py-16 bg-black/20 backdrop-blur-sm border-y border-white/10">
         <div className="container mx-auto px-4 sm:px-6 lg:px-8">

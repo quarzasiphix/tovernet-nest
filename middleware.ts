@@ -1,5 +1,5 @@
 import createMiddleware from 'next-intl/middleware';
-import { NextRequest } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { locales } from './i18n';
 import type { Locale } from './i18n';
 
@@ -12,6 +12,7 @@ const intlMiddleware = createMiddleware({
 
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (pathname === '/nl/stamboek-software' || pathname === '/nl/stamboek-software/') return NextResponse.next();
 
   // Handle root path - redirect based on country detection
   if (pathname === '/') {
