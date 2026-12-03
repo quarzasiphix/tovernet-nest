@@ -1,4 +1,5 @@
 import { ArrowRight, Check } from 'lucide-react';
+import PackageRecommendation from './PackageRecommendation';
 import { associationPlans } from '@/lib/association-plans';
 
 export default function AssociationPricing({ locale }: { locale: 'pl' | 'en' }) {
