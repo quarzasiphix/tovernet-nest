@@ -12,7 +12,7 @@ const OWN_BRAND_ICONS = [Calculator, PawPrint, Dog, Globe];
 const OWN_BRAND_GLOWS = ['magical-glow', 'magical-glow-green', 'magical-glow-forest', 'magical-glow'];
 const OWN_BRAND_ACCENTS = ['text-ksiegai-400', 'text-globalpet-400', 'text-anemalo-400', 'text-emerald-400'];
 
-const CLIENT_ICONS = [Flower2, Hourglass, PanelsTopLeft, PawPrint, Database];
+const CLIENT_ICONS = [Flower2, Hourglass, PanelsTopLeft, PawPrint, Database, Globe];
 
 export async function generateMetadata({ params: { locale } }: { params: { locale: 'pl' | 'en' } }): Promise<Metadata> {
   const isPolish = locale === 'pl';
@@ -107,7 +107,7 @@ export default function ProjectsPage({ params: { locale } }: { params: { locale:
               <p className="text-lg text-gray-300 max-w-3xl mx-auto">{t('clientProjects.subtitle')}</p>
             </div>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {t.raw('clientProjects.items').map((item: ProjectItem, i: number) => {
+              {[...t.raw('clientProjects.items'), locale === 'pl' ? {"slug":"servis-kamienica","name":"Servis Kamienica","badge":"Firma Budowlana · Klient","description":"Strona dla firmy specjalizującej się w pracach alpinistycznych i obsłudze nieruchomości. Katalog usług, oferta dla administracji i bezpośredni kontakt w sprawie wyceny.","cta":"Zobacz stronę","url":"https://serviskamienica.com"} : {"slug":"servis-kamienica","name":"Servis Kamienica","badge":"Property Services · Client","description":"A website for a rope-access and property maintenance company, with a service catalogue, property-manager offering and direct quotation enquiries.","cta":"Visit website","url":"https://serviskamienica.com"}].map((item: ProjectItem, i: number) => {
                 const Icon = CLIENT_ICONS[i] ?? PanelsTopLeft;
                 return (
                   <div key={i} className="bg-white/5 border border-white/10 rounded-2xl p-6 hover-lift flex flex-col">
