@@ -3,6 +3,7 @@ import { Sparkles } from 'lucide-react';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import AccountLink from '@/components/tovernet/AccountLink';
 import { funeralHref } from '@/lib/funeral-solution';
+import { SELF_SERVICE_SITE } from '@/lib/tovernet/selfService';
 
 export default function SiteNav({ locale }: { locale: string }) {
   const t = useTranslations('nav');
@@ -18,6 +19,10 @@ export default function SiteNav({ locale }: { locale: string }) {
             </span>
           </a>
           <div className="flex items-center gap-4 md:gap-8">
+            {/* Self-service website shop (Polish catalogue): the one link kept on phones, where the others hide. */}
+            {SELF_SERVICE_SITE && (
+              <a href="/cennik/" className="font-semibold text-white hover:text-tovernet-300 transition-colors">{locale === 'pl' ? 'Cennik' : 'Pricing'}</a>
+            )}
             <a href={`/${locale}/hodowcy`} className="hidden md:inline text-gray-300 hover:text-white transition-colors">{t('breeders')}</a>
             <a href={`/${locale}/zwiazki-kynologiczne`} className="hidden md:inline text-gray-300 hover:text-white transition-colors">{t('kennelClubs')}</a>
             <a href={funeralHref(locale)} className="hidden lg:inline text-gray-300 hover:text-white transition-colors">{locale === 'pl' ? 'Zakłady pogrzebowe' : 'Funeral homes'}</a>

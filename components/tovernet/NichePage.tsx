@@ -55,13 +55,13 @@ export default function NichePage({ nicheKey }: { nicheKey: NicheKey }) {
         </div>
       )}
 
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
+      <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-3 px-5 py-5">
         <a href="/pl/" className={s.word}>tovernet</a>
-        <span className="flex items-center gap-5">
+        <span className="flex items-center gap-4 sm:gap-5">
         <AccountLink className="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline" />
         {SELF_SERVICE_SITE && (
           <a href="#cennik" onClick={() => track('cta_clicked', { placement: 'landing_header_prices', page: niche.key })}
-             className="text-sm font-semibold underline-offset-4 hover:underline">Cennik i zamówienie</a>
+             className="text-sm font-semibold underline-offset-4 hover:underline"><span className="sm:hidden">Cennik</span><span className="hidden sm:inline">Cennik i zamówienie</span></a>
         )}
         <a href="#zapytanie" onClick={() => track('cta_clicked', { placement: 'landing_header', page: niche.key })}
            style={{ background: t.accent, color: t.onAccent }} className="px-4 py-2 text-sm font-bold">Zapytaj o wycenę</a>
