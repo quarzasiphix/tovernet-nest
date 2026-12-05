@@ -56,7 +56,7 @@ export default function NichePage({ nicheKey }: { nicheKey: NicheKey }) {
       )}
 
       <header className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-y-3 px-5 py-5">
-        <a href="/pl/" className={s.word}>tovernet</a>
+        <a href="/pl/" className={`${s.word} inline-flex items-center gap-2`}><img src="/brand/tovernet-mark-80.webp" alt="" width={28} height={28} className="h-7 w-7" />tovernet</a>
         <span className="flex items-center gap-4 sm:gap-5">
         <AccountLink className="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline" />
         {SELF_SERVICE_SITE && (
