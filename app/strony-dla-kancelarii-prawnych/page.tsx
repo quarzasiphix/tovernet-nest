@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import NichePage from '@/components/tovernet/NichePage';
 import { NICHE_BY_KEY } from '@/lib/tovernet/niches';
 import { nicheJsonLd } from '@/lib/tovernet/seo';
+import { buildCatalog } from '@/lib/tovernet/selfService';
 
 const niche = NICHE_BY_KEY['kancelarie-prawne'];
 
@@ -13,10 +14,11 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export default function Page() {
+export default async function Page() {
+  const catalog = await buildCatalog(niche.variant);
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(nicheJsonLd(niche)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(nicheJsonLd(niche, catalog)) }} />
       <NichePage nicheKey="kancelarie-prawne" />
     </>
   );

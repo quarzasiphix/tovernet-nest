@@ -5,6 +5,7 @@ import { auditGuides, getOtherLocaleGuideSlug, PROVIDER_AUDIT_MAIN_PATH, PROVIDE
 import { SITE_URL } from '@/lib/seo';
 import { FUNERAL_PATH } from '@/lib/funeral-solution';
 import { NICHES } from '@/lib/tovernet/niches';
+import { SELF_SERVICE_SITE } from '@/lib/tovernet/selfService';
 
 type StaticRoute = { path: string; priority: number; changeFrequency: MetadataRoute.Sitemap[number]['changeFrequency'] };
 
@@ -46,6 +47,7 @@ export function generateSitemapEntries(): MetadataRoute.Sitemap {
   }
 
   // English offer for companies outside Poland (no Polish counterpart in the locale tree).
+  if (SELF_SERVICE_SITE) entries.push({ url: `${SITE_URL}/cennik/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 });
   entries.push({ url: `${SITE_URL}/en/websites-for-companies/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 });
 
   // Free invoice generator showcases (market-specific localized slugs).

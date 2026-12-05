@@ -11,6 +11,9 @@ import { track } from '@/lib/tovernet/analytics';
 import { useEffect } from 'react';
 import OfferLoader, { OFFER_PRELOAD_SCRIPT } from './OfferLoader';
 import { INSTALMENTS_MARKETING, MARKETING_START } from '@/lib/tovernet/payments';
+import { setEntryPoint } from '@/lib/tovernet/analytics';
+import { SELF_SERVICE_SITE } from '@/lib/tovernet/selfService';
+import Shop from './selfservice/Shop';
 
 import { price as zl } from './studio/motion';
 import AccountLink from './AccountLink';
@@ -28,6 +31,13 @@ export default function NichePage({ nicheKey }: { nicheKey: NicheKey }) {
   useEffect(() => {
     if (offer.status === 'missing' || offer.status === 'error') document.documentElement.classList.remove('tv-offer');
   }, [offer.status]);
+  // Generic (indexable) page: an industry-page visit, the first step of the self-service funnel.
+  const generic = offer.status !== 'ready' && offer.status !== 'loading';
+  useEffect(() => {
+    if (!generic) return;
+    setEntryPoint('industry_page', niche.key);
+    track('industry_page_viewed', { niche: niche.key, variant: niche.variant });
+  }, [generic, niche.key, niche.variant]);
   if (offer.status === 'ready' && offer.demo) return <OfferGate demo={offer.demo} track={offer.track} personalLink={offer.personalLink} />;
   if (offer.status === 'loading') return <OfferLoader />;
 
@@ -49,6 +59,10 @@ export default function NichePage({ nicheKey }: { nicheKey: NicheKey }) {
         <a href="/pl/" className={s.word}>tovernet</a>
         <span className="flex items-center gap-5">
         <AccountLink className="inline-flex items-center gap-2 text-sm font-semibold underline-offset-4 hover:underline" />
+        {SELF_SERVICE_SITE && (
+          <a href="#cennik" onClick={() => track('cta_clicked', { placement: 'landing_header_prices', page: niche.key })}
+             className="text-sm font-semibold underline-offset-4 hover:underline">Cennik i zamówienie</a>
+        )}
         <a href="#zapytanie" onClick={() => track('cta_clicked', { placement: 'landing_header', page: niche.key })}
            style={{ background: t.accent, color: t.onAccent }} className="px-4 py-2 text-sm font-bold">Zapytaj o wycenę</a>
         </span>
@@ -83,6 +97,8 @@ export default function NichePage({ nicheKey }: { nicheKey: NicheKey }) {
           ))}
         </div>
       </section>
+
+      {SELF_SERVICE_SITE && <Shop variant={niche.variant} entryPoint="industry_page" sample={niche.sample} />}
 
       <section style={{ background: t.surface }}>
         <div className="mx-auto max-w-3xl px-5 py-16">

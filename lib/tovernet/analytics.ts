@@ -76,3 +76,26 @@ export function identify(session: Session, method: string) {
     // ignore
   }
 }
+
+/**
+ * Self-service purchase (32-self-service-purchase.md § 4.7): every later event carries where the
+ * visitor entered and which industry, so the funnel splits by entry point and niche.
+ */
+export function setEntryPoint(entryPoint: 'personal_offer' | 'industry_page' | 'pricing_page', niche: string | null) {
+  if (!loaded()) return;
+  try {
+    posthog.register({ tovernet_entry_point: entryPoint, ...(niche ? { tovernet_niche: niche } : {}) });
+  } catch {
+    // ignore
+  }
+}
+
+/** The browser's PostHog id, stored on a self-service order so the server's order_paid joins this visitor. */
+export function analyticsId(): string | null {
+  if (!loaded()) return null;
+  try {
+    return posthog.get_distinct_id() ?? null;
+  } catch {
+    return null;
+  }
+}

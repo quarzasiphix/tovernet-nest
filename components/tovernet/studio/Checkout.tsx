@@ -28,6 +28,14 @@ const ERRORS: Record<string, string> = {
   signatory_required: 'Podaj imię i nazwisko osoby zamawiającej i jej funkcję.',
   authority_not_confirmed: 'Potwierdź, że możesz zawrzeć umowę w imieniu firmy.',
   terms_not_accepted: 'Zaakceptuj Regulamin i Umowę powierzenia.',
+  // Self-service purchase (industry pages, /cennik/).
+  sign_in_required: 'Ten adres ma już konto w Tovernet albo KsięgaI. Zaloguj się kodem, który wyślemy na ten adres, i zapłać dalej.',
+  company_not_found: 'Nie znaleźliśmy tej firmy w rejestrze. Sprawdź NIP albo napisz do nas.',
+  company_not_available: 'Tej firmie nie możemy sprzedać strony automatycznie. Napisz do nas, przygotujemy zamówienie.',
+  email_mismatch: 'Adresy e-mail się różnią. Wpisz ten sam adres dwa razy.',
+  invalid_email: 'Sprawdź adres e-mail.',
+  rate_limited: 'Za dużo prób w krótkim czasie. Spróbuj za kilka minut.',
+  instalments_unavailable: 'Raty dla tego pakietu nie są teraz dostępne. Wybierz płatność jednorazową.',
 };
 
 // Outcome of the KRS check (14-legal-operations-audit.md §5.3, 15-legal-drafts-pl.md §2.2).
@@ -46,7 +54,10 @@ const NEXT: [string, string][] = [
 ];
 
 /** Stage 4: focused checkout. Logic as funnel/StageCheckout.tsx: choice carried over, account, company and terms, pay. */
-export default function Checkout({ demo, cart, actions, onChange }: { demo: PublicDemo; cart: Cart; actions: JourneyActions; onChange: () => void }) {
+/** Where the buyer goes after paying. A self-service guest has no session, so not to the panel. */
+export type AfterPayment = (orderId: string) => { returnUrl: string; action: { href: string; label: string }; text: string };
+
+export default function Checkout({ demo, cart, actions, onChange, after }: { demo: PublicDemo; cart: Cart; actions: JourneyActions; onChange: () => void; after?: AfterPayment }) {
   const { track } = actions;
   const company = demo.config.company;
   const name = presentName(company.display_name);
@@ -316,14 +327,14 @@ export default function Checkout({ demo, cart, actions, onChange }: { demo: Publ
           note="Na wyciągu: TOVERNET.ONLINE. Faktura trafi na e-mail, do panelu klienta i do kosztów firmy w KsięgaI."
           clientSecret={payment.clientSecret}
           submitLabel={`Zapłać ${price(payment.amountMinor)}`}
-          returnUrl={`${typeof window !== 'undefined' ? window.location.origin : ''}/panel/?zamowienie=${payment.orderId}`}
+          returnUrl={`${typeof window !== 'undefined' ? window.location.origin : ''}${after ? after(payment.orderId).returnUrl : `/panel/?zamowienie=${payment.orderId}`}`}
           onMethod={(type) => track('payment_method_selected', { method: type, payment_option: payment.paymentOption })}
           email={actions.account ?? actions.inviteEmail}
           confirm={confirm}
           success={{
             title: `Dziękujemy. Zaczynamy pracę nad stroną ${name}.`,
-            text: 'Płatność jest potwierdzona. Faktura jest w panelu klienta i na Twoim e-mailu. W panelu czeka krótka ankieta, od której zaczynamy.',
-            action: { href: `/panel/?zamowienie=${payment.orderId}`, label: 'Wejdź do panelu klienta' },
+            text: after ? after(payment.orderId).text : 'Płatność jest potwierdzona. Faktura jest w panelu klienta i na Twoim e-mailu. W panelu czeka krótka ankieta, od której zaczynamy.',
+            action: after ? after(payment.orderId).action : { href: `/panel/?zamowienie=${payment.orderId}`, label: 'Wejdź do panelu klienta' },
           }}
         />
       )}
