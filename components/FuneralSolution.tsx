@@ -60,8 +60,43 @@ const copy = {
   },
 } as const;
 
+
+const ecosystem = {
+  pl: {
+    eyebrow: 'Kierunek rozwoju · funkcje w przygotowaniu',
+    heading: 'System pogrzebowy, nekrologi online i własna strona internetowa',
+    intro: 'Rozwijamy połączoną infrastrukturę zamiast osobnych programów i ręcznego przepisywania danych. Tovernet może zaprojektować witrynę pod marką zakładu; integracje z kartoteką i publikacją nekrologów są planowane.',
+    items: [
+      ['Katalog cmentarzy i miejsc ceremonii', 'Planowane podpowiedzi po trzech znakach, wyszukiwanie po nazwie i adresie oraz oddzielne miejsca ceremonii i pochówku. Pierwsze dane dotyczą Łodzi.'],
+      ['Klepsydry z brandingiem zakładu', 'Istniejący generator obsługuje edytowalne szablony i eksport. Rozwijamy czytelność druku, dopasowanie tekstu oraz stopkę z adresem witryny.'],
+      ['Nekrologi na stronie zakładu', 'Docelowo zatwierdzony nekrolog będzie można przekazać ze zlecenia na własną stronę zakładu, bez ujawniania prywatnej kartoteki.'],
+      ['Strona internetowa i lokalne SEO', 'Projekt witryny, strony usług i lokalizacji oraz techniczna optymalizacja wyszukiwania. Zakres usługi ustalamy indywidualnie; nie gwarantujemy pozycji w wynikach.'],
+    ],
+    flow: ['Kartoteka pogrzebu', 'Dokumenty i klepsydra', 'Zatwierdzenie publikacji', 'Witryna zakładu'],
+    note: 'Schemat docelowej integracji. Nie wszystkie etapy są dostępne produkcyjnie.',
+    example: 'Zobacz rozwiązanie na stronie Nekrolog Łódź',
+    directory: 'Publiczny katalog cmentarzy w Łodzi',
+  },
+  en: {
+    eyebrow: 'Product roadmap · capabilities in development',
+    heading: 'Funeral management software, online obituaries and a branded website',
+    intro: 'We are building connected infrastructure instead of isolated tools and repeated data entry. Tovernet can design a website under your funeral home’s own brand; integration with case records and obituary publishing is planned.',
+    items: [
+      ['Cemetery and ceremony location directory', 'Planned suggestions after three characters, name and address search, and separate ceremony and burial locations. The initial data covers Łódź, Poland.'],
+      ['Branded printable funeral notices', 'The existing Polish notice generator supports editable templates and export. We are improving print readability, text fitting and the website footer. Local formats need validation.'],
+      ['Obituaries on your own website', 'The planned workflow will allow approved obituary information to be sent from a case to the funeral home website without exposing private records.'],
+      ['Website design and local SEO', 'Branded websites, service and location pages, and technical search optimization. Scope is agreed individually; search ranking is not guaranteed.'],
+    ],
+    flow: ['Funeral case', 'Documents and notice', 'Publication approval', 'Branded website'],
+    note: 'Illustrative target workflow. Not all stages are available in production.',
+    example: 'Explore the Nekrolog Łódź solution (Polish)',
+    directory: 'Public cemetery directory in Łódź (Polish)',
+  },
+} as const;
+
 export default function FuneralSolution({ locale }: { locale: Locale }) {
   const t = copy[locale];
+  const roadmap = ecosystem[locale];
   const product = locale === 'pl' ? 'https://www.ksiegai.pl/dla-zakladu-pogrzebowego/' : 'https://dalvo.work/en/industries/funeral-homes';
   const cta = 'inline-flex items-center justify-center gap-2 rounded-xl bg-tovernet-gradient px-6 py-3.5 font-semibold text-white hover:opacity-90';
   const section = 'mx-auto max-w-6xl px-4 sm:px-6 lg:px-8';
@@ -84,6 +119,14 @@ export default function FuneralSolution({ locale }: { locale: Locale }) {
       <section className="border-y border-white/10 py-16"><div className={section}><div className="max-w-3xl"><h2 className="text-3xl font-bold text-white">{t.whyTitle}</h2><p className="mt-5 text-lg leading-relaxed">{t.why}</p><p className="mt-4 leading-relaxed">{t.why2}</p></div></div></section>
       <section className="py-16"><div className={section}><h2 className="text-3xl font-bold text-white">{t.featuresTitle}</h2><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{t.features.map(([title, detail], i)=>{const Icon=icons[i] ?? FileText;return <article key={title} className="rounded-2xl border border-white/10 bg-white/5 p-6"><Icon className="h-7 w-7 text-blue-300" aria-hidden /><h3 className="mt-4 text-lg font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-relaxed">{detail}</p></article>})}</div><p className="mt-5 text-sm text-gray-400">{t.disclaimer}</p></div></section>
       <section className="border-y border-white/10 bg-white/[0.02] py-16"><div className={section}><h2 className="text-3xl font-bold text-white">{t.flowTitle}</h2><ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{t.steps.map(([title,detail],i)=><li key={title} className="rounded-xl border border-white/10 p-5"><p className="text-sm font-semibold text-blue-300">0{i+1}</p><h3 className="mt-3 font-semibold text-white">{title}</h3><p className="mt-2 text-sm">{detail}</p></li>)}</ol></div></section>
+      <section className="border-y border-white/10 py-16"><div className={section}>
+        <p className="text-sm font-semibold text-blue-300">{roadmap.eyebrow}</p>
+        <h2 className="mt-3 text-3xl font-bold text-white">{roadmap.heading}</h2>
+        <p className="mt-4 max-w-3xl leading-relaxed">{roadmap.intro}</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">{roadmap.items.map(([title, detail])=><article key={title} className="rounded-2xl border border-white/10 bg-white/5 p-6"><h3 className="text-lg font-semibold text-white">{title}</h3><p className="mt-3 text-sm leading-relaxed">{detail}</p></article>)}</div>
+        <div className="mt-8 rounded-2xl border border-blue-500/20 bg-blue-950/30 p-5"><ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{roadmap.flow.map((label,i)=><li key={label} className="rounded-xl border border-white/10 p-4"><span className="text-sm text-blue-300">0{i+1}</span><p className="mt-2 font-semibold text-white">{label}</p></li>)}</ol><p className="mt-4 text-sm text-gray-400">{roadmap.note}</p></div>
+        <div className="mt-6 flex flex-wrap gap-5"><a href="https://nekrolog-lodz.com/system-dla-zakladu-pogrzebowego" hrefLang="pl" className="font-semibold text-blue-300 hover:underline">{roadmap.example}</a><a href="https://nekrolog-lodz.com/cmentarze-lodz" hrefLang="pl" className="font-semibold text-blue-300 hover:underline">{roadmap.directory}</a></div>
+      </div></section>
       <section className="py-16"><div className={section}><div className="grid items-center gap-8 rounded-2xl border border-white/10 bg-white/5 p-6 md:grid-cols-2 md:p-10"><div><p className="text-sm font-semibold text-blue-300">Nekrolog Łódź × Tovernet</p><h2 className="mt-3 text-3xl font-bold text-white">{t.partnerTitle}</h2><p className="mt-4 leading-relaxed">{t.partner}</p><p className="mt-4 text-sm text-gray-400">{t.roles}</p><div className="mt-6 flex flex-wrap gap-x-6 gap-y-3"><a href={`/${locale}/projekty/nekrolog-lodz`} className="font-semibold text-blue-300 hover:underline">{t.caseLink}</a><a href="https://nekrolog-lodz.com/tovernet" hrefLang="pl" className="font-semibold text-blue-300 hover:underline">{t.partnerLink}</a></div></div><a href={`/${locale}/projekty/nekrolog-lodz`} className="overflow-hidden rounded-xl border border-white/10"><img src="/screenshots/clients/nekrolog-lodz.png" alt="Nekrolog Łódź" className="w-full h-auto" loading="lazy" /></a></div></div></section>
       <section className="pb-20"><div className={section}><div className="rounded-2xl border border-blue-500/20 bg-blue-950/30 p-6 md:p-10"><h2 className="text-3xl font-bold text-white">{t.finalTitle}</h2><p className="mt-4 max-w-3xl leading-relaxed">{t.final}</p><div className="mt-7 flex flex-wrap items-center gap-5"><a href={`/${locale}#contact`} className={cta}>{t.primary}<ArrowRight className="h-4 w-4" /></a><a href={product} className="font-semibold text-blue-300 hover:underline">{t.secondary}</a>{locale === 'pl' && <a href="https://dalvo.work/pl/branze/zaklady-pogrzebowe" className="font-semibold text-blue-300 hover:underline">{t.intl}</a>}</div></div></div></section>
     </main>
