@@ -256,3 +256,7 @@ npm run lint         # Lint code
 
 **For system-wide architecture, see `@/ARCHITECTURE_OVERVIEW.md`**  
 **For workspace rules, see `@/RULES.md`**
+
+## Product ecosystem direction (2026-12-10)
+
+See [white-label ecosystem vision](docs/white-label-ecosystem-vision.md) for Tover Breeders, Tover Beauty, shared KsięgaI CMS/booking/Pay, Anemalo and association integration, plus SEO analytics as a service offering. The Nest repo owns marketing and lead generation, not duplicate product backends. Plans are not claims of currently live functionality.
