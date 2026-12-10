@@ -8,8 +8,8 @@ const icons = [ClipboardList, CalendarDays, ShieldCheck, Flower2, Printer, Recei
 const copy = {
   pl: {
     eyebrow: 'Tovernet · Rozwiązania branżowe',
-    title: 'System dla zakładów pogrzebowych. Od pierwszego telefonu do rozliczenia.',
-    lead: 'Stworzyliśmy moduł pogrzebowy w KsięgaI we współpracy z Nekrolog Łódź. Łączy organizację pogrzebów, dokumentację, klepsydry i finanse w jednym miejscu.',
+    title: 'Cały zakład pogrzebowy. Jedno środowisko pracy.',
+    lead: 'KSeF, faktury, zlecenia pogrzebowe, klepsydry, zadania zespołu i finanse w jednym systemie KsięgaI. Rozwiązanie rozwijamy we współpracy z Nekrolog Łódź, z myślą o codziennej pracy całej firmy.',
     primary: 'Porozmawiaj o wdrożeniu', secondary: 'Poznaj moduł KsięgaI',
     whyTitle: 'Dlaczego go zbudowaliśmy?',
     why: 'Obsługa pogrzebu wymaga koordynacji wielu czynności: zebrania danych od rodziny, ustalenia ceremonii, przygotowania dokumentów i klepsydry, zamówienia kwiatów oraz rozliczenia usług. Gdy informacje trafiają do kilku odrębnych narzędzi, łatwo o ponowne przepisywanie danych i przeoczenie kolejnego kroku.',
@@ -34,8 +34,8 @@ const copy = {
   },
   en: {
     eyebrow: 'Tovernet · Industry solutions',
-    title: 'Funeral home software. From the first call to final settlement.',
-    lead: 'We developed the funeral workflow in our KsięgaI platform with Nekrolog Łódź. It connects funeral arrangements, documentation, printable notices and financial records.',
+    title: 'One business workspace for your entire funeral home.',
+    lead: 'Connect funeral arrangements, staff tasks, customer records, documents and invoicing in one environment. Developed first for Polish funeral homes in KsięgaI with Nekrolog Łódź, the workflow is the basis for Dalvo’s international offering.',
     primary: 'Discuss implementation', secondary: 'Explore the international solution',
     whyTitle: 'Why we built it',
     why: 'Funeral arrangements involve gathering family information, planning ceremonies, preparing notices and documents, ordering flowers and reconciling services. When this information is spread across disconnected tools, staff must repeatedly enter data and keep track of the next step manually.',
@@ -116,6 +116,22 @@ export default function FuneralSolution({ locale }: { locale: Locale }) {
           </div>
         </div></div>
       </section>
+      <section className="border-t border-white/10 py-16"><div className={section}>
+        <h2 className="text-3xl font-bold text-white">{locale === 'pl' ? 'Nie tylko obsługa pogrzebów — zarządzanie całą firmą' : 'Beyond funeral cases: manage the whole business'}</h2>
+        <p className="mt-4 max-w-3xl leading-relaxed">{locale === 'pl' ? 'KsięgaI łączy pracę biura, zespołu i osób odpowiedzialnych za finanse we wspólnej przestrzeni firmowej. Tovernet pomaga dobrać moduły i zakres wdrożenia do sposobu pracy zakładu.' : 'The shared platform brings operations, staff and finance into one business environment. Tovernet helps tailor the implementation to the funeral home. Dalvo extends the platform internationally, with local availability confirmed before rollout.'}</p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{(locale === 'pl' ? [
+          ['KSeF i faktury','Wystawianie, wysyłanie i odbieranie faktur w KSeF po skonfigurowaniu dostępu; podstawowy zakres faktur i KSeF jest bezpłatny.'],
+          ['Organizacja pogrzebów','Zlecenia, terminy, klepsydry, dokumenty, kwiaty i rozliczenia spraw.'],
+          ['Zadania i współpraca','Zadania zespołu i obowiązki całej firmy w jednej przestrzeni; zakres przypisywania pracy i uprawnień potwierdzamy przy wdrożeniu.'],
+          ['Finanse i kontrahenci','Wspólna kartoteka kontrahentów, faktury i wpłaty, nie tylko rozliczenia poszczególnych pogrzebów.'],
+        ] : [
+          ['Invoicing and finance','Business invoices, payment records and reconciliation, with local financial features subject to implementation. Poland-specific KSeF is part of KsięgaI.'],
+          ['Funeral operations','Case records, ceremony planning, printable notices, documents and flower orders.'],
+          ['Team tasks and collaboration','A shared environment for company obligations and team tasks, with assignment and access options confirmed during implementation.'],
+          ['Customer records','Connect customer and supplier records with service administration and business finances.'],
+        ]).map(([title,detail])=><article key={title} className="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 className="font-semibold text-white">{title}</h3><p className="mt-3 text-sm leading-relaxed">{detail}</p></article>)}</div>
+        <div className="mt-6 flex flex-wrap gap-5"><a href={product} className="font-semibold text-blue-300 hover:underline">{t.secondary}</a>{locale === 'pl' && <a href="https://www.ksiegai.pl/ksef/" className="font-semibold text-blue-300 hover:underline">Obsługa KSeF w KsięgaI</a>}</div>
+      </div></section>
       <section className="border-y border-white/10 py-16"><div className={section}><div className="max-w-3xl"><h2 className="text-3xl font-bold text-white">{t.whyTitle}</h2><p className="mt-5 text-lg leading-relaxed">{t.why}</p><p className="mt-4 leading-relaxed">{t.why2}</p></div></div></section>
       <section className="py-16"><div className={section}><h2 className="text-3xl font-bold text-white">{t.featuresTitle}</h2><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{t.features.map(([title, detail], i)=>{const Icon=icons[i] ?? FileText;return <article key={title} className="rounded-2xl border border-white/10 bg-white/5 p-6"><Icon className="h-7 w-7 text-blue-300" aria-hidden /><h3 className="mt-4 text-lg font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-relaxed">{detail}</p></article>})}</div><p className="mt-5 text-sm text-gray-400">{t.disclaimer}</p></div></section>
       <section className="border-y border-white/10 bg-white/[0.02] py-16"><div className={section}><h2 className="text-3xl font-bold text-white">{t.flowTitle}</h2><ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{t.steps.map(([title,detail],i)=><li key={title} className="rounded-xl border border-white/10 p-5"><p className="text-sm font-semibold text-blue-300">0{i+1}</p><h3 className="mt-3 font-semibold text-white">{title}</h3><p className="mt-2 text-sm">{detail}</p></li>)}</ol></div></section>
