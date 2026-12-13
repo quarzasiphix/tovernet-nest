@@ -1,3 +1,4 @@
+import { kennelClubHref } from '@/lib/kennel-club-paths';
 import { useTranslations } from 'next-intl';
 import LanguageSwitcher from '@/components/LanguageSwitcher';
 import AccountLink from '@/components/tovernet/AccountLink';
@@ -24,7 +25,7 @@ export default function SiteNav({ locale }: { locale: string }) {
   const items: NavItem[] = [
     ...(SELF_SERVICE_SITE ? [{ href: '/cennik/', label: pl ? 'Cennik' : 'Pricing', primary: true }] : []),
     { href: `/${locale}/hodowcy`, label: t('breeders') },
-    { href: `/${locale}/zwiazki-kynologiczne`, label: t('kennelClubs') },
+    { href: kennelClubHref(locale), label: t('kennelClubs') },
     { href: funeralHref(locale), label: pl ? 'Zakłady pogrzebowe' : 'Funeral homes' },
     { href: `/${locale}/projekty`, label: t('projects') },
     { href: `/${locale}/poradnik`, label: t('poradnik') },

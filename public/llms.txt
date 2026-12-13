@@ -11,6 +11,7 @@
 
 ## Products
 - [Tovernet Związki](https://tovernet.online/pl/zwiazki-kynologiczne/) — association registry, pedigrees, breeders, finance and optional online payments through KsięgaI Pay.
+- [Kennel club software (English)](https://tovernet.online/en/kennel-club-software/) — English product overview.
 - [Tovernet Związki pricing and scope (Markdown)](https://tovernet.online/pl/zwiazki-kynologiczne/index.md)
 - [Tovernet Związki (JSON)](https://tovernet.online/pl/zwiazki-kynologiczne/index.json)
 - [Websites for breeders](https://tovernet.online/pl/hodowcy/)

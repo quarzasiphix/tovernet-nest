@@ -12,6 +12,11 @@ const intlMiddleware = createMiddleware({
 
 export default function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
+  if (/^\/en\/zwiazki-kynologiczne\/?$/.test(pathname)) {
+    const target = request.nextUrl.clone();
+    target.pathname = '/en/kennel-club-software/';
+    return NextResponse.redirect(target, 301);
+  }
   if (/^\/nl\/(stamboek-software|websites-voor-fokkers)\/?$/.test(pathname)) return NextResponse.next();
 
   // Handle root path - redirect based on country detection

@@ -1,3 +1,4 @@
+import { kennelClubHref } from '@/lib/kennel-club-paths';
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { unstable_setRequestLocale } from 'next-intl/server';
@@ -247,7 +248,7 @@ export default function PokiuCaseStudy({ params: { locale } }: { params: { local
             <ArrowUpRight className="h-5 w-5" />
           </a>
           <div className="mt-6">
-            <a href={`/${locale}/zwiazki-kynologiczne`} className="inline-flex items-center gap-2 text-sm opacity-70 hover:opacity-100 transition-opacity">
+            <a href={kennelClubHref(locale)} className="inline-flex items-center gap-2 text-sm opacity-70 hover:opacity-100 transition-opacity">
               {isPolish ? 'Prowadzisz związek kynologiczny? Zobacz naszą ofertę' : 'Run a kennel club? See our offer'}
               <ArrowRight className="h-4 w-4" />
             </a>

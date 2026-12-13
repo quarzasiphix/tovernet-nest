@@ -1,3 +1,4 @@
+import { kennelClubHref } from '@/lib/kennel-club-paths';
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { unstable_setRequestLocale } from 'next-intl/server';
@@ -94,7 +95,7 @@ export default function Home({ params: { locale } }: { params: { locale: string 
               />
 
               <a
-                href={`/${locale}/zwiazki-kynologiczne`}
+                href={kennelClubHref(locale)}
                 className="group relative bg-gradient-to-br from-kennelclub-900/30 to-blue-900/20 border border-kennelclub-500/20 rounded-2xl p-8 hover-lift magical-glow-blue overflow-hidden block"
               >
                 <Building2 className="h-10 w-10 text-kennelclub-400 mb-4" />

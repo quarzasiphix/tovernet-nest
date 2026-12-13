@@ -4,6 +4,7 @@ import { getArticlesForLocale, getOtherLocaleSlug } from '@/lib/poradnik';
 import { auditGuides, getOtherLocaleGuideSlug, PROVIDER_AUDIT_MAIN_PATH, PROVIDER_AUDIT_HUB_PATH } from '@/lib/provider-audit';
 import { SITE_URL } from '@/lib/seo';
 import { FUNERAL_PATH } from '@/lib/funeral-solution';
+import { KENNEL_CLUB_PATH, KENNEL_CLUB_NL_PATH } from '@/lib/kennel-club-paths';
 import { NICHES } from '@/lib/tovernet/niches';
 import { SELF_SERVICE_SITE } from '@/lib/tovernet/selfService';
 
@@ -12,7 +13,6 @@ type StaticRoute = { path: string; priority: number; changeFrequency: MetadataRo
 const STATIC_ROUTES: StaticRoute[] = [
   { path: '', priority: 1, changeFrequency: 'weekly' },
   { path: '/hodowcy', priority: 0.9, changeFrequency: 'weekly' },
-  { path: '/zwiazki-kynologiczne', priority: 0.8, changeFrequency: 'monthly' },
   { path: '/projekty', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/projekty/gryfin-york', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/projekty/ksiegai', priority: 0.7, changeFrequency: 'monthly' },
@@ -77,12 +77,16 @@ export function generateSitemapEntries(): MetadataRoute.Sitemap {
         lastModified: new Date(),
         changeFrequency: route.changeFrequency,
         priority: route.priority,
-        alternates: ['/zwiazki-kynologiczne','/hodowcy'].includes(route.path) ? { languages: { ...alternatesFor({ pl: route.path, en: route.path }).languages, 'nl-NL': `${SITE_URL}/nl/${route.path === '/hodowcy' ? 'websites-voor-fokkers' : 'stamboek-software'}/` } } : alternatesFor({ pl: route.path, en: route.path }),
+        alternates: route.path === '/hodowcy' ? { languages: { ...alternatesFor({ pl: route.path, en: route.path }).languages, 'nl-NL': `${SITE_URL}/nl/websites-voor-fokkers/` } } : alternatesFor({ pl: route.path, en: route.path }),
       });
     }
   }
 
-  entries.push({ url: `${SITE_URL}/nl/stamboek-software/`, changeFrequency: 'monthly', priority: 0.8, alternates: { languages: { pl: `${SITE_URL}/pl/zwiazki-kynologiczne/`, en: `${SITE_URL}/en/zwiazki-kynologiczne/`, 'nl-NL': `${SITE_URL}/nl/stamboek-software/` } } });
+  const kennelAlternates = { languages: { ...alternatesFor(KENNEL_CLUB_PATH).languages, 'nl-NL': `${SITE_URL}${KENNEL_CLUB_NL_PATH}` } };
+  for (const locale of locales) {
+    entries.push({ url: `${SITE_URL}/${locale}${KENNEL_CLUB_PATH[locale]}`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8, alternates: kennelAlternates });
+  }
+  entries.push({ url: `${SITE_URL}${KENNEL_CLUB_NL_PATH}`, changeFrequency: 'monthly', priority: 0.8, alternates: kennelAlternates });
   entries.push({ url: `${SITE_URL}/nl/websites-voor-fokkers/`, changeFrequency: 'monthly', priority: 0.9, alternates: { languages: { pl: `${SITE_URL}/pl/hodowcy`, en: `${SITE_URL}/en/hodowcy`, 'nl-NL': `${SITE_URL}/nl/websites-voor-fokkers/` } } });
   // Provider-audit main service page + SEO hub — per-locale-distinct paths,
   // same pattern as poradnik articles below.

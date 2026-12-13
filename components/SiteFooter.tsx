@@ -1,3 +1,4 @@
+import { kennelClubHref } from '@/lib/kennel-club-paths';
 import { useTranslations } from 'next-intl';
 import { Sparkles } from 'lucide-react';
 import PhoneCTA from './PhoneCTA';
@@ -34,7 +35,7 @@ export default function SiteFooter({ locale }: { locale: string }) {
                   </a>
                 </li>
                 <li>
-                  <a href={`/${locale}/zwiazki-kynologiczne`} className="hover:text-kennelclub-400 transition-colors">
+                  <a href={kennelClubHref(locale)} className="hover:text-kennelclub-400 transition-colors">
                     {tn('kennelClubs')}
                   </a>
                 </li>

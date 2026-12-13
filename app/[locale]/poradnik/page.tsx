@@ -6,6 +6,7 @@ import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
 import { getArticlesByCategory, poradnikCategories, type PoradnikCategory } from '@/lib/poradnik';
 import { buildMetadata } from '@/lib/seo';
+import { kennelClubHref } from '@/lib/kennel-club-paths';
 
 const CATEGORY_ORDER: PoradnikCategory[] = ['breeders', 'kennel-clubs', 'animal-industry', 'finance'];
 
@@ -76,7 +77,7 @@ export default function PoradnikIndexPage({ params: { locale } }: { params: { lo
                         <p className="text-kennel-navy-600 max-w-xl">{meta.description[locale]}</p>
                       </div>
                       <a
-                        href={meta.offerExternal ? meta.offerPath : `/${locale}${meta.offerPath}`}
+                        href={meta.offerExternal ? meta.offerPath : meta.offerPath === '/zwiazki-kynologiczne' ? kennelClubHref(locale) : `/${locale}${meta.offerPath}`}
                         target={meta.offerExternal ? '_blank' : undefined}
                         rel={meta.offerExternal ? 'noopener noreferrer' : undefined}
                         className={`inline-flex items-center gap-2 text-sm font-semibold ${styles.linkText} hover:opacity-80 transition-opacity flex-shrink-0`}
