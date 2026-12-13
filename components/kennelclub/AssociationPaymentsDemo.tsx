@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { associationBrand } from '@/lib/kennel-club-paths';
 import { ArrowRight, Check, CreditCard, Link2, Lock, Receipt, RotateCcw, Wallet } from 'lucide-react';
 
 // Public, offline adaptation of packages/office/src/features/payments/finance/views.tsx,
@@ -23,7 +24,7 @@ export default function AssociationPaymentsDemo({ locale }: { locale: 'pl' | 'en
   return (
     <div className="rounded-2xl overflow-hidden border border-white/10 bg-slate-900">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-white/5 px-4 py-3">
-        <span className="flex items-center gap-2 text-sm font-semibold text-white"><Wallet className="h-4 w-4 text-emerald-400" /> Tovernet Związki · KsięgaI Pay</span>
+        <span className="flex items-center gap-2 text-sm font-semibold text-white"><Wallet className="h-4 w-4 text-emerald-400" /> {associationBrand(locale)} · KsięgaI Pay</span>
         <span className="text-xs text-slate-300">{t('Interaktywne demo · bez prawdziwych płatności', 'Interactive demo · no real payments')}</span>
       </div>
       <div className="bg-[#f0f2f4] text-slate-900 p-3 sm:p-5">

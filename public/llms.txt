@@ -10,8 +10,10 @@
 - [Sitemap](https://tovernet.online/sitemap.xml)
 
 ## Products
-- [Tovernet Związki](https://tovernet.online/pl/zwiazki-kynologiczne/) — association registry, pedigrees, breeders, finance and optional online payments through KsięgaI Pay.
-- [Kennel club software (English)](https://tovernet.online/en/kennel-club-software/) — English product overview.
+- [Tovernet Związki (Polish)](https://tovernet.online/pl/zwiazki-kynologiczne/) — association registry, pedigrees, breeders, finance and optional online payments through KsięgaI Pay.
+- [Tovernet Associations](https://tovernet.online/en/association-management-software/) — membership organization software and assisted implementation; workflows beyond kennel clubs are scoped individually.
+- [Tovernet Associations (Kennel clubs)](https://tovernet.online/en/kennel-club-software/) — specialized kennel club solution.
+- [Tovernet Associations (Dutch)](https://tovernet.online/nl/stamboek-software/) — stamboeksoftware voor rasverenigingen en kattenclubs.
 - [Tovernet Związki pricing and scope (Markdown)](https://tovernet.online/pl/zwiazki-kynologiczne/index.md)
 - [Tovernet Związki (JSON)](https://tovernet.online/pl/zwiazki-kynologiczne/index.json)
 - [Websites for breeders](https://tovernet.online/pl/hodowcy/)

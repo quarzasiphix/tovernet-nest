@@ -25,10 +25,10 @@ export function kennelClubMetadata(locale: 'pl' | 'en'): Metadata {
     otherLocalePath: KENNEL_CLUB_PATH[locale === 'pl' ? 'en' : 'pl'],
     title: isPolish
       ? 'Tovernet Związki — System dla związków kynologicznych'
-      : 'Tovernet Związki — Kennel club management software',
+      : 'Tovernet Associations — Kennel club management software',
     description: isPolish
       ? 'Tovernet Związki: rejestr psów, rodowody, panel hodowcy i KsięgaI Pay. Abonament od 0 zł, pakiety do 1 mln zwierząt.'
-      : 'Tovernet Związki: dog registry, pedigrees, breeder portal and KsięgaI Pay. Plans from PLN 0, up to 1 million animals.',
+      : 'Tovernet Associations: dog registry, pedigrees, breeder portal and KsięgaI Pay. Plans from PLN 0, up to 1 million animals.',
     keywords: isPolish
       ? ['system dla związku kynologicznego', 'elektroniczna księga rodowodowa', 'panel hodowcy online', 'weryfikacja rodowodu kodem QR', 'rejestr psów program']
       : ['kennel club software', 'electronic pedigree registry', 'breeder panel for kennel clubs', 'QR pedigree verification'],
@@ -128,7 +128,7 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
           </div>
 
           <div data-agent-exclude className="max-w-5xl mx-auto">
-            <AssociationPanelDemo />
+            <AssociationPanelDemo locale={locale} />
           </div>
 
           <p className="mt-6 text-center text-sm text-gray-400">{t('screenshots.caption')}</p>
@@ -218,7 +218,7 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
               <div className="p-6 md:p-8">
                 <p className="text-xs uppercase tracking-wider text-kennelclub-300 mb-3">{locale === 'pl' ? 'Jeden z pierwszych użytkowników' : 'One of our early adopters'}</p>
                 <h3 className="text-2xl font-bold text-white mb-3">Polska Organizacja Kynologiczna</h3>
-                <p className="text-gray-300 mb-6 leading-relaxed">{locale === 'pl' ? 'POK korzysta z technologii Tovernet do obsługi rejestru psów, dokumentów, wniosków hodowców i rozliczeń. Doświadczenia z tego wdrożenia pomagają rozwijać wspólny silnik Tovernet Związki dla kolejnych organizacji.' : 'POK uses Tovernet technology for its dog registry, documents, breeder requests and financial records. Lessons from this implementation help shape the shared Tovernet Związki engine for other organizations.'}</p>
+                <p className="text-gray-300 mb-6 leading-relaxed">{locale === 'pl' ? 'POK korzysta z technologii Tovernet do obsługi rejestru psów, dokumentów, wniosków hodowców i rozliczeń. Doświadczenia z tego wdrożenia pomagają rozwijać wspólny silnik Tovernet Związki dla kolejnych organizacji.' : 'POK uses Tovernet technology for its dog registry, documents, breeder requests and financial records. Lessons from this implementation help shape the shared Tovernet Associations engine for other organizations.'}</p>
                 <a href={`/${locale}/projekty/pokiu`} className="inline-flex items-center gap-2 text-kennelclub-300 font-semibold hover:text-white">{t('screenshots.linkLabel')} <ExternalLink className="h-4 w-4" /></a>
               </div>
               <div className="flex items-center justify-center bg-slate-950/60 p-8">
@@ -275,6 +275,15 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
           </div>
         </div>
       </section>
+
+      {locale === 'en' && <section className="py-16 border-y border-white/10 bg-white/5">
+        <div className="container mx-auto px-4 max-w-5xl">
+          <p className="text-sm font-bold uppercase tracking-widest text-kennelclub-300 mb-3">Beyond kennel clubs</p>
+          <h2 className="text-3xl font-bold text-white mb-4">One platform, many types of associations</h2>
+          <p className="text-gray-300 leading-relaxed max-w-3xl">Kennel clubs are our first specialized solution. We also welcome membership organizations that need member administration, dues, documents and payment workflows adapted to their own processes. We agree the scope and any additional development before implementation.</p>
+          <a href="/en/association-management-software/" className="mt-6 inline-flex items-center gap-2 text-kennelclub-300 font-semibold">Explore association management <ArrowRight className="h-4 w-4" /></a>
+        </div>
+      </section>}
 
       {/* CTA */}
       <section className="py-20">

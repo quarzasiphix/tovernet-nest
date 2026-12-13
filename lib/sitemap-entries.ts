@@ -50,6 +50,8 @@ export function generateSitemapEntries(): MetadataRoute.Sitemap {
   if (SELF_SERVICE_SITE) entries.push({ url: `${SITE_URL}/cennik/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 });
   entries.push({ url: `${SITE_URL}/en/websites-for-companies/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 });
 
+  entries.push({ url: `${SITE_URL}/en/association-management-software/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 });
+
   // Free invoice generator showcases (market-specific localized slugs).
   const generatorPaths = { pl: '/darmowy-generator-faktur/', en: '/free-invoice-generator/' };
   for (const locale of locales) {

@@ -5,3 +5,7 @@ export function kennelClubHref(locale: string) {
   const lang = locale === 'en' ? 'en' : 'pl';
   return `/${lang}${KENNEL_CLUB_PATH[lang]}`;
 }
+
+export function associationBrand(locale: string) {
+  return locale === 'pl' ? 'Tovernet Związki' : 'Tovernet Associations';
+}

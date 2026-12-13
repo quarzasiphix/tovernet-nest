@@ -1,5 +1,6 @@
 import { ArrowRight, Check } from 'lucide-react';
 import { associationPlans } from '@/lib/association-plans';
+import { associationBrand, kennelClubHref } from '@/lib/kennel-club-paths';
 
 export default function AssociationPricing({ locale }: { locale: 'pl' | 'en' }) {
   const pl = locale === 'pl';
@@ -7,8 +8,8 @@ export default function AssociationPricing({ locale }: { locale: 'pl' | 'en' }) 
   const n = (v: number) => v.toLocaleString(pl ? 'pl-PL' : 'en-GB');
   const storage = (v: number) => v < 1024**3 ? n(v/1024**2)+' MB' : n(v/1024**3)+' GB';
   const contact = '/'+locale+'#contact';
-  const url = 'https://tovernet.online/'+locale+'/zwiazki-kynologiczne/';
-  const schema = {'@context':'https://schema.org','@type':'SoftwareApplication',name:'Tovernet Związki',applicationCategory:'BusinessApplication',operatingSystem:'Web',url,provider:{'@type':'Organization',name:'Tovernet sp. z o.o.',url:'https://tovernet.online'},offers:associationPlans.map(p=>({'@type':'Offer',name:p.name,price:p.monthly,priceCurrency:'PLN',description:t('Abonament miesięczny. Limit zwierząt: ','Monthly subscription. Registered animals: ')+n(p.animals)+(p.review?t('. Pojemność po potwierdzeniu gotowości infrastruktury.','. Subject to infrastructure readiness confirmation.') : ''),priceSpecification:{'@type':'UnitPriceSpecification',price:p.monthly,priceCurrency:'PLN',unitText:'MONTH'},url:url+'#cennik'}))};
+  const url = 'https://tovernet.online'+kennelClubHref(locale);
+  const schema = {'@context':'https://schema.org','@type':'SoftwareApplication',name:associationBrand(locale),applicationCategory:'BusinessApplication',operatingSystem:'Web',url,provider:{'@type':'Organization',name:'Tovernet sp. z o.o.',url:'https://tovernet.online'},offers:associationPlans.map(p=>({'@type':'Offer',name:p.name,price:p.monthly,priceCurrency:'PLN',description:t('Abonament miesięczny. Limit zwierząt: ','Monthly subscription. Registered animals: ')+n(p.animals)+(p.review?t('. Pojemność po potwierdzeniu gotowości infrastruktury.','. Subject to infrastructure readiness confirmation.') : ''),priceSpecification:{'@type':'UnitPriceSpecification',price:p.monthly,priceCurrency:'PLN',unitText:'MONTH'},url:url+'#cennik'}))};
   return (
     <section id="cennik" className="py-20 border-y border-white/10 bg-black/20 scroll-mt-8">
       <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema)}} />

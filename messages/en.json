@@ -29,7 +29,7 @@
       "cta": "See the Breeder Offer"
     },
     "kennelClubs": {
-      "title": "Tovernet Związki · Platform for breeding organizations",
+      "title": "Tovernet Associations · Platform for breeding organizations",
       "description": "Registries of people, dogs, and litters, pedigrees, registration cards, document numbering, public QR verification, a change history, and an office-to-breeder collaboration portal.",
       "cta": "See the Kennel Club Offer"
     },
@@ -610,7 +610,7 @@
   "kennelClubs": {
     "hero": {
       "badge": "For Kennel Clubs",
-      "title": "Tovernet Związki",
+      "title": "Tovernet Associations",
       "subtitle": "One system for club offices and breeders. Animal registries, pedigrees, documents, membership dues and online payments — in one place.",
       "ctaPrimary": "Discuss an Implementation",
       "ctaSecondary": "Explore online payments"
@@ -650,7 +650,7 @@
       ]
     },
     "screenshots": {
-      "title": "Explore the Tovernet Związki office panel",
+      "title": "Explore the Tovernet Associations office panel",
       "subtitle": "Switch between registries, litters and requests. An interactive demonstration based on the actual system interface.",
       "caption": "Example data only — changes in this demo do not affect a real registry.",
       "linkLabel": "See the POKIU Case Study"
@@ -731,7 +731,7 @@
       "description": "Regular backups and rehearsed changes against a local copy before anything touches production — because issued pedigrees are documents your clients already hold in their hands."
     },
     "ksiegaiBanner": {
-      "title": "Tovernet Związki + KsięgaI",
+      "title": "Tovernet Associations + KsięgaI",
       "description": "Connect your charge records with KsięgaI financial software. Documents, invoices and reconciliation data in one ecosystem.",
       "cta": "Visit KsięgaI"
     },

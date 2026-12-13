@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { associationBrand } from '@/lib/kennel-club-paths';
 import { Home, Dog, Baby, FileText, ClipboardCheck, Check, X, Plus, ArrowRight, Search, Trophy, Users, Wallet, Settings, Trash2, Download, UserCog, History, Lock } from 'lucide-react';
 
 // Colors and labels lifted directly from /p/pok (the real system we built and
@@ -421,7 +422,7 @@ function WnioskiPage() {
   );
 }
 
-export default function AssociationPanelDemo() {
+export default function AssociationPanelDemo({ locale = 'pl' }: { locale?: 'pl' | 'en' } = {}) {
   const [page, setPage] = useState<Page>('start');
 
   return (
@@ -431,7 +432,7 @@ export default function AssociationPanelDemo() {
         <span className="h-2.5 w-2.5 rounded-full bg-red-400/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-yellow-400/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-green-400/70" />
-        <span className="ml-3 text-xs text-gray-400 font-mono">Tovernet Związki · Demo</span>
+        <span className="ml-3 text-xs text-gray-400 font-mono">{associationBrand(locale)} · Demo</span>
         <span className="ml-auto text-[10px] uppercase tracking-wider text-gray-500">Kliknij, żeby wypróbować</span>
       </div>
 
