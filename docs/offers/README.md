@@ -69,3 +69,13 @@ compares the files byte for byte.
 
 `next dev`, then `/oferta-indywidualna/?podglad=wzhz` renders the WZHZ instance locally with
 acceptance and analytics off.
+
+## Other markets (planned, not built)
+
+Planning for non-Polish markets lives in the private Tovernet planning repository and in ksiegai
+`docs/plans/tovernet/33-international-sales-terminal.md`. Technical constraints for this site:
+- PL behaviour and URLs stay unchanged: money, catalogue and checkout keep Polish defaults.
+- Private pages (offers, checkout, order status, staff tools) must be listed in one shared
+  private-path list used by `public/_headers`, `functions/_middleware.ts` and
+  `scripts/public-content-companions.mjs`, and set `robots: noindex`.
+- Existing Dutch URLs `/nl/websites-voor-fokkers/` and `/nl/stamboek-software/` keep their paths.
