@@ -1,5 +1,7 @@
 # tovernet-nest Agent Guide
 
+> **Design system:** any UI work follows `.claude/skills/tovernet-design/SKILL.md` (see `AGENTS.md`). Redesign plans: `docs/redesign/README.md`.
+
 ## Application Overview
 
 **Name**: tovernet-nest (Tovernet Website)  

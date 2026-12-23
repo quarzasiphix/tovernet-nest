@@ -14,6 +14,7 @@ Read these before forming an opinion. They are your source of truth, not convers
 1. `/p/ksiegai/docs/plans/tovernet/09-creative-playbook.md`: owner decisions, copy rules, visual standard, e-mail rules, code map, quality gate. It overrides older docs where they conflict.
 2. `/p/ksiegai/docs/plans/tovernet/08-niche-strategy.md`: niche priority, briefs, offers, pricing tests, evidence. Do not repeat this research or reinvent the strategy.
 3. `/p/ksiegai/docs/plans/tovernet/07-status.md`: current state, how to run locally, how to add a niche, open items.
+4. `/p/tovernet-nest/.claude/skills/tovernet-design/SKILL.md`: the Tovernet design system (since 2026-12-23). For Tovernet's own pages (tovernet.online shell, homepage, service, pricing, industry, product, case-study and developer pages, personal offers) it overrides the visual standard in the playbook. Demo websites made *for clients* keep their own client branding but still follow its accessibility, claims and QA rules.
 
 Read when relevant:
 - `02-package-scope.md` in the same folder: what each package includes and excludes.
