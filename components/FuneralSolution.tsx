@@ -8,8 +8,8 @@ const icons = [ClipboardList, CalendarDays, ShieldCheck, Flower2, Printer, Recei
 const copy = {
   pl: {
     eyebrow: 'Tovernet · Rozwiązania branżowe',
-    title: 'System dla zakładów pogrzebowych. Od pierwszego telefonu do rozliczenia.',
-    lead: 'Stworzyliśmy moduł pogrzebowy w KsięgaI we współpracy z Nekrolog Łódź. Łączy organizację pogrzebów, dokumentację, klepsydry i finanse w jednym miejscu.',
+    title: 'Cały zakład pogrzebowy. Jedno środowisko pracy.',
+    lead: 'KSeF, faktury, zlecenia pogrzebowe, klepsydry, zadania zespołu i finanse w jednym systemie KsięgaI. Rozwiązanie rozwijamy we współpracy z Nekrolog Łódź, z myślą o codziennej pracy całej firmy.',
     primary: 'Porozmawiaj o wdrożeniu', secondary: 'Poznaj moduł KsięgaI',
     whyTitle: 'Dlaczego go zbudowaliśmy?',
     why: 'Obsługa pogrzebu wymaga koordynacji wielu czynności: zebrania danych od rodziny, ustalenia ceremonii, przygotowania dokumentów i klepsydry, zamówienia kwiatów oraz rozliczenia usług. Gdy informacje trafiają do kilku odrębnych narzędzi, łatwo o ponowne przepisywanie danych i przeoczenie kolejnego kroku.',
@@ -34,8 +34,8 @@ const copy = {
   },
   en: {
     eyebrow: 'Tovernet · Industry solutions',
-    title: 'Funeral home software. From the first call to final settlement.',
-    lead: 'We developed the funeral workflow in our KsięgaI platform with Nekrolog Łódź. It connects funeral arrangements, documentation, printable notices and financial records.',
+    title: 'One business workspace for your entire funeral home.',
+    lead: 'Connect funeral arrangements, staff tasks, customer records, documents and invoicing in one environment. Developed first for Polish funeral homes in KsięgaI with Nekrolog Łódź, the workflow is the basis for Dalvo’s international offering.',
     primary: 'Discuss implementation', secondary: 'Explore the international solution',
     whyTitle: 'Why we built it',
     why: 'Funeral arrangements involve gathering family information, planning ceremonies, preparing notices and documents, ordering flowers and reconciling services. When this information is spread across disconnected tools, staff must repeatedly enter data and keep track of the next step manually.',
@@ -60,8 +60,43 @@ const copy = {
   },
 } as const;
 
+
+const ecosystem = {
+  pl: {
+    eyebrow: 'Kierunek rozwoju · funkcje w przygotowaniu',
+    heading: 'System pogrzebowy, nekrologi online i własna strona internetowa',
+    intro: 'Rozwijamy połączoną infrastrukturę zamiast osobnych programów i ręcznego przepisywania danych. Tovernet może zaprojektować witrynę pod marką zakładu; integracje z kartoteką i publikacją nekrologów są planowane.',
+    items: [
+      ['Katalog cmentarzy i miejsc ceremonii', 'Planowane podpowiedzi po trzech znakach, wyszukiwanie po nazwie i adresie oraz oddzielne miejsca ceremonii i pochówku. Pierwsze dane dotyczą Łodzi.'],
+      ['Klepsydry z brandingiem zakładu', 'Istniejący generator obsługuje edytowalne szablony i eksport. Rozwijamy czytelność druku, dopasowanie tekstu oraz stopkę z adresem witryny.'],
+      ['Nekrologi na stronie zakładu', 'Docelowo zatwierdzony nekrolog będzie można przekazać ze zlecenia na własną stronę zakładu, bez ujawniania prywatnej kartoteki.'],
+      ['Strona internetowa i lokalne SEO', 'Projekt witryny, strony usług i lokalizacji oraz techniczna optymalizacja wyszukiwania. Zakres usługi ustalamy indywidualnie; nie gwarantujemy pozycji w wynikach.'],
+    ],
+    flow: ['Kartoteka pogrzebu', 'Dokumenty i klepsydra', 'Zatwierdzenie publikacji', 'Witryna zakładu'],
+    note: 'Schemat docelowej integracji. Nie wszystkie etapy są dostępne produkcyjnie.',
+    example: 'Zobacz rozwiązanie na stronie Nekrolog Łódź',
+    directory: 'Publiczny katalog cmentarzy w Łodzi',
+  },
+  en: {
+    eyebrow: 'Product roadmap · capabilities in development',
+    heading: 'Funeral management software, online obituaries and a branded website',
+    intro: 'We are building connected infrastructure instead of isolated tools and repeated data entry. Tovernet can design a website under your funeral home’s own brand; integration with case records and obituary publishing is planned.',
+    items: [
+      ['Cemetery and ceremony location directory', 'Planned suggestions after three characters, name and address search, and separate ceremony and burial locations. The initial data covers Łódź, Poland.'],
+      ['Branded printable funeral notices', 'The existing Polish notice generator supports editable templates and export. We are improving print readability, text fitting and the website footer. Local formats need validation.'],
+      ['Obituaries on your own website', 'The planned workflow will allow approved obituary information to be sent from a case to the funeral home website without exposing private records.'],
+      ['Website design and local SEO', 'Branded websites, service and location pages, and technical search optimization. Scope is agreed individually; search ranking is not guaranteed.'],
+    ],
+    flow: ['Funeral case', 'Documents and notice', 'Publication approval', 'Branded website'],
+    note: 'Illustrative target workflow. Not all stages are available in production.',
+    example: 'Explore the Nekrolog Łódź solution (Polish)',
+    directory: 'Public cemetery directory in Łódź (Polish)',
+  },
+} as const;
+
 export default function FuneralSolution({ locale }: { locale: Locale }) {
   const t = copy[locale];
+  const roadmap = ecosystem[locale];
   const product = locale === 'pl' ? 'https://www.ksiegai.pl/dla-zakladu-pogrzebowego/' : 'https://dalvo.work/en/industries/funeral-homes';
   const cta = 'inline-flex items-center justify-center gap-2 rounded-xl bg-tovernet-gradient px-6 py-3.5 font-semibold text-white hover:opacity-90';
   const section = 'mx-auto max-w-6xl px-4 sm:px-6 lg:px-8';
@@ -81,9 +116,33 @@ export default function FuneralSolution({ locale }: { locale: Locale }) {
           </div>
         </div></div>
       </section>
+      <section className="border-t border-white/10 py-16"><div className={section}>
+        <h2 className="text-3xl font-bold text-white">{locale === 'pl' ? 'Nie tylko obsługa pogrzebów — zarządzanie całą firmą' : 'Beyond funeral cases: manage the whole business'}</h2>
+        <p className="mt-4 max-w-3xl leading-relaxed">{locale === 'pl' ? 'KsięgaI łączy pracę biura, zespołu i osób odpowiedzialnych za finanse we wspólnej przestrzeni firmowej. Tovernet pomaga dobrać moduły i zakres wdrożenia do sposobu pracy zakładu.' : 'The shared platform brings operations, staff and finance into one business environment. Tovernet helps tailor the implementation to the funeral home. Dalvo extends the platform internationally, with local availability confirmed before rollout.'}</p>
+        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{(locale === 'pl' ? [
+          ['KSeF i faktury','Wystawianie, wysyłanie i odbieranie faktur w KSeF po skonfigurowaniu dostępu; podstawowy zakres faktur i KSeF jest bezpłatny.'],
+          ['Organizacja pogrzebów','Zlecenia, terminy, klepsydry, dokumenty, kwiaty i rozliczenia spraw.'],
+          ['Zadania i współpraca','Zadania zespołu i obowiązki całej firmy w jednej przestrzeni; zakres przypisywania pracy i uprawnień potwierdzamy przy wdrożeniu.'],
+          ['Finanse i kontrahenci','Wspólna kartoteka kontrahentów, faktury i wpłaty, nie tylko rozliczenia poszczególnych pogrzebów.'],
+        ] : [
+          ['Invoicing and finance','Business invoices, payment records and reconciliation, with local financial features subject to implementation. Poland-specific KSeF is part of KsięgaI.'],
+          ['Funeral operations','Case records, ceremony planning, printable notices, documents and flower orders.'],
+          ['Team tasks and collaboration','A shared environment for company obligations and team tasks, with assignment and access options confirmed during implementation.'],
+          ['Customer records','Connect customer and supplier records with service administration and business finances.'],
+        ]).map(([title,detail])=><article key={title} className="rounded-2xl border border-white/10 bg-white/5 p-5"><h3 className="font-semibold text-white">{title}</h3><p className="mt-3 text-sm leading-relaxed">{detail}</p></article>)}</div>
+        <div className="mt-6 flex flex-wrap gap-5"><a href={product} className="font-semibold text-blue-300 hover:underline">{t.secondary}</a>{locale === 'pl' && <a href="https://www.ksiegai.pl/ksef/" className="font-semibold text-blue-300 hover:underline">Obsługa KSeF w KsięgaI</a>}</div>
+      </div></section>
       <section className="border-y border-white/10 py-16"><div className={section}><div className="max-w-3xl"><h2 className="text-3xl font-bold text-white">{t.whyTitle}</h2><p className="mt-5 text-lg leading-relaxed">{t.why}</p><p className="mt-4 leading-relaxed">{t.why2}</p></div></div></section>
       <section className="py-16"><div className={section}><h2 className="text-3xl font-bold text-white">{t.featuresTitle}</h2><div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{t.features.map(([title, detail], i)=>{const Icon=icons[i] ?? FileText;return <article key={title} className="rounded-2xl border border-white/10 bg-white/5 p-6"><Icon className="h-7 w-7 text-blue-300" aria-hidden /><h3 className="mt-4 text-lg font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-relaxed">{detail}</p></article>})}</div><p className="mt-5 text-sm text-gray-400">{t.disclaimer}</p></div></section>
       <section className="border-y border-white/10 bg-white/[0.02] py-16"><div className={section}><h2 className="text-3xl font-bold text-white">{t.flowTitle}</h2><ol className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">{t.steps.map(([title,detail],i)=><li key={title} className="rounded-xl border border-white/10 p-5"><p className="text-sm font-semibold text-blue-300">0{i+1}</p><h3 className="mt-3 font-semibold text-white">{title}</h3><p className="mt-2 text-sm">{detail}</p></li>)}</ol></div></section>
+      <section className="border-y border-white/10 py-16"><div className={section}>
+        <p className="text-sm font-semibold text-blue-300">{roadmap.eyebrow}</p>
+        <h2 className="mt-3 text-3xl font-bold text-white">{roadmap.heading}</h2>
+        <p className="mt-4 max-w-3xl leading-relaxed">{roadmap.intro}</p>
+        <div className="mt-8 grid gap-4 md:grid-cols-2">{roadmap.items.map(([title, detail])=><article key={title} className="rounded-2xl border border-white/10 bg-white/5 p-6"><h3 className="text-lg font-semibold text-white">{title}</h3><p className="mt-3 text-sm leading-relaxed">{detail}</p></article>)}</div>
+        <div className="mt-8 rounded-2xl border border-blue-500/20 bg-blue-950/30 p-5"><ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">{roadmap.flow.map((label,i)=><li key={label} className="rounded-xl border border-white/10 p-4"><span className="text-sm text-blue-300">0{i+1}</span><p className="mt-2 font-semibold text-white">{label}</p></li>)}</ol><p className="mt-4 text-sm text-gray-400">{roadmap.note}</p></div>
+        <div className="mt-6 flex flex-wrap gap-5"><a href="https://nekrolog-lodz.com/system-dla-zakladu-pogrzebowego" hrefLang="pl" className="font-semibold text-blue-300 hover:underline">{roadmap.example}</a><a href="https://nekrolog-lodz.com/cmentarze-lodz" hrefLang="pl" className="font-semibold text-blue-300 hover:underline">{roadmap.directory}</a></div>
+      </div></section>
       <section className="py-16"><div className={section}><div className="grid items-center gap-8 rounded-2xl border border-white/10 bg-white/5 p-6 md:grid-cols-2 md:p-10"><div><p className="text-sm font-semibold text-blue-300">Nekrolog Łódź × Tovernet</p><h2 className="mt-3 text-3xl font-bold text-white">{t.partnerTitle}</h2><p className="mt-4 leading-relaxed">{t.partner}</p><p className="mt-4 text-sm text-gray-400">{t.roles}</p><div className="mt-6 flex flex-wrap gap-x-6 gap-y-3"><a href={`/${locale}/projekty/nekrolog-lodz`} className="font-semibold text-blue-300 hover:underline">{t.caseLink}</a><a href="https://nekrolog-lodz.com/tovernet" hrefLang="pl" className="font-semibold text-blue-300 hover:underline">{t.partnerLink}</a></div></div><a href={`/${locale}/projekty/nekrolog-lodz`} className="overflow-hidden rounded-xl border border-white/10"><img src="/screenshots/clients/nekrolog-lodz.png" alt="Nekrolog Łódź" className="w-full h-auto" loading="lazy" /></a></div></div></section>
       <section className="pb-20"><div className={section}><div className="rounded-2xl border border-blue-500/20 bg-blue-950/30 p-6 md:p-10"><h2 className="text-3xl font-bold text-white">{t.finalTitle}</h2><p className="mt-4 max-w-3xl leading-relaxed">{t.final}</p><div className="mt-7 flex flex-wrap items-center gap-5"><a href={`/${locale}#contact`} className={cta}>{t.primary}<ArrowRight className="h-4 w-4" /></a><a href={product} className="font-semibold text-blue-300 hover:underline">{t.secondary}</a>{locale === 'pl' && <a href="https://dalvo.work/pl/branze/zaklady-pogrzebowe" className="font-semibold text-blue-300 hover:underline">{t.intl}</a>}</div></div></div></section>
     </main>
