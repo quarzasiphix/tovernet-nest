@@ -18,7 +18,7 @@
     "description": "",
     "ctaPrimary": "See Our Solutions",
     "ctaSecondary": "Talk About Your Project",
-    "tagline": "Government compliance (KSeF) • payments & billing • audit-ready systems • kennels & kennel clubs • licensed animal transport • zoos & exotic-animal orgs • anything else you bring us"
+    "tagline": "Government compliance (KSeF) • payments & billing • audit-ready systems • kennels & kennel clubs • zoos & exotic-animal orgs • anything else you bring us"
   },
   "paths": {
     "title": "Solutions For Your Industry",
@@ -66,8 +66,8 @@
         "description": "When a funeral-home client needed technical documentation for a legal dispute with a previous vendor, we provided it — contract-level audits, delivery verification, asset recovery. Not typical web-dev territory, but we handled it."
       },
       {
-        "title": "Animal Industry & Licensed Logistics",
-        "description": "Pedigree documentation, kennel-club registries, and our own licensed EU animal transport operation. Real operational experience, not a requirements doc."
+        "title": "Animal Industry & Kennel Clubs",
+        "description": "Pedigree documentation, kennel-club registries, and software for breeders. Real implementation experience, not just a requirements document."
       }
     ]
   },
