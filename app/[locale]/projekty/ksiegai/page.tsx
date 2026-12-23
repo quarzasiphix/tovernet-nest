@@ -17,6 +17,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   return buildMetadata({
     locale,
     path: '/projekty/ksiegai',
+    otherLocalePath: '/produkty/ksiegai/',
     title: isPolish
       ? 'KsięgaI — Architektura Systemu | TOVERNET'
       : "KsięgaI — System Architecture | TOVERNET",
@@ -28,6 +29,11 @@ export async function generateMetadata({ params: { locale } }: { params: { local
       : ['KSeF invoicing software', 'small business accounting system', 'invoicing automation software', 'KSeF integration architecture', 'MCP accounting AI agent'],
     type: 'article',
   });
+}
+
+// Polish version moved to /pl/produkty/… (301 in public/_redirects); only English is exported here.
+export function generateStaticParams() {
+  return [{ locale: 'en' }];
 }
 
 export default function KsiegaiCaseStudy({ params: { locale } }: { params: { locale: 'pl' | 'en' } }) {

@@ -17,10 +17,12 @@ type PageSeoInput = {
   keywords?: string[];
   ogImage?: string;
   type?: 'website' | 'article';
+  /** The page exists in this locale only: no hreflang alternate for the other locale. */
+  singleLocale?: boolean;
 };
 
 export function buildMetadata(input: PageSeoInput): Metadata {
-  const { locale, path, otherLocalePath, title, description, keywords, ogImage, type = 'website' } = input;
+  const { locale, path, otherLocalePath, title, description, keywords, ogImage, type = 'website', singleLocale } = input;
   const otherLocale: Locale = locale === 'pl' ? 'en' : 'pl';
   const otherPath = otherLocalePath ?? path;
   const currentUrl = `${SITE_URL}/${locale}${path}`;
@@ -29,11 +31,13 @@ export function buildMetadata(input: PageSeoInput): Metadata {
   const image = ogImage ?? DEFAULT_OG_IMAGE;
   const absoluteImage = image.startsWith('http') ? image : `${SITE_URL}${image}`;
 
-  const languages: Record<string, string> = {
-    'x-default': `${SITE_URL}/pl${defaultLocalePath}`,
-    [locale]: currentUrl,
-    [otherLocale]: otherUrl,
-  };
+  const languages: Record<string, string> = singleLocale
+    ? { [locale]: currentUrl, 'x-default': currentUrl }
+    : {
+        'x-default': `${SITE_URL}/pl${defaultLocalePath}`,
+        [locale]: currentUrl,
+        [otherLocale]: otherUrl,
+      };
 
   return {
     title,

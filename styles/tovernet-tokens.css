@@ -1,0 +1,195 @@
+/*
+ * Tovernet design tokens — the single machine-readable source of the Tovernet design system.
+ * Rules, rationale and sources: .claude/skills/tovernet-design/ (SKILL.md + references/).
+ * Change a value here and in the matching reference table in the same commit.
+ *
+ * Status: v0.1 proposal (2026-12-23). Used by the homepage/service concepts in
+ * docs/redesign/concepts/. Not yet imported by app/globals.css: that happens after the
+ * founder approves a direction (docs/redesign/CORPORATE_REDESIGN_TODO.md).
+ */
+
+:root {
+  /* ---- Colour: primitives (never use directly in components; use the semantic tokens below) ---- */
+  --tn-midnight-950: #0b1220;
+  --tn-midnight-900: #101828;
+  --tn-slate-800: #1d2939;
+  --tn-slate-700: #344054;
+  --tn-slate-600: #475467;
+  --tn-slate-500: #667085;
+  --tn-slate-450: #8a94a6;
+  --tn-slate-400: #98a2b3;
+  --tn-slate-300: #d0d5dd;
+  --tn-slate-200: #e4e7ec;
+  --tn-slate-100: #f2f4f7;
+  --tn-slate-50: #f5f7fa;
+  --tn-white: #ffffff;
+  --tn-indigo-700: #3442b8;
+  --tn-indigo-600: #4355d9;
+  --tn-indigo-300: #a4b0ff;
+  --tn-indigo-50: #eef0fc;
+  --tn-green-700: #067647;
+  --tn-green-50: #ecfdf3;
+  --tn-amber-700: #b54708;
+  --tn-amber-50: #fffaeb;
+  --tn-red-700: #b42318;
+  --tn-red-50: #fef3f2;
+
+  /* ---- Colour: semantic (contrast on --tn-bg-page / --tn-bg-surface measured in the reference) ---- */
+  --tn-bg-page: var(--tn-white);
+  --tn-bg-subtle: var(--tn-slate-50);        /* alternating sections, table headers */
+  --tn-bg-surface: var(--tn-white);          /* cards, panels */
+  --tn-bg-inverse: var(--tn-midnight-900);   /* the one dark band per page, footer */
+  --tn-text-primary: var(--tn-midnight-900); /* 17.75:1 on white */
+  --tn-text-secondary: var(--tn-slate-600);  /* 7.69:1 on white, 7.16:1 on subtle */
+  --tn-text-tertiary: var(--tn-slate-500);   /* 4.97:1 on white, 4.64:1 on subtle: meta text only */
+  --tn-text-inverse: var(--tn-slate-100);    /* 16.11:1 on midnight */
+  --tn-text-inverse-secondary: var(--tn-slate-400); /* 6.89:1 on midnight */
+  --tn-text-link: var(--tn-indigo-600);      /* 5.93:1 on white */
+  --tn-text-link-inverse: var(--tn-indigo-300); /* 8.65:1 on midnight */
+  --tn-border-subtle: var(--tn-slate-200);   /* decorative dividers only (1.24:1) */
+  --tn-border-default: var(--tn-slate-300);  /* card outlines, decorative (1.47:1) */
+  --tn-border-control: var(--tn-slate-450);  /* inputs, checkboxes: WCAG 1.4.11 needs >= 3:1 (3.06:1) */
+  --tn-border-inverse: var(--tn-slate-800);
+  --tn-action-primary: var(--tn-indigo-600); /* white label 5.93:1 */
+  --tn-action-primary-hover: var(--tn-indigo-700);
+  --tn-action-secondary-bg: var(--tn-white);
+  --tn-action-secondary-border: var(--tn-slate-300);
+  --tn-accent-subtle: var(--tn-indigo-50);
+  --tn-focus-ring: var(--tn-indigo-600);
+  --tn-status-success: var(--tn-green-700);
+  --tn-status-success-bg: var(--tn-green-50);
+  --tn-status-warning: var(--tn-amber-700);
+  --tn-status-warning-bg: var(--tn-amber-50);
+  --tn-status-danger: var(--tn-red-700);
+  --tn-status-danger-bg: var(--tn-red-50);
+
+  /* ---- Typography ---- */
+  --tn-font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --tn-font-mono: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  /* Fluid sizes: min at 360px viewport, max at 1280px viewport. Line heights land on the 4px grid. */
+  --tn-type-display: clamp(2.25rem, 1.467rem + 3.478vw, 3.5rem);   /* 36 -> 56 */
+  --tn-lh-display: 1.1;
+  --tn-type-h1: clamp(2rem, 1.509rem + 2.174vw, 2.75rem);           /* 32 -> 44 */
+  --tn-lh-h1: 1.15;
+  --tn-type-h2: clamp(1.625rem, 1.38rem + 1.087vw, 2rem);           /* 26 -> 32 */
+  --tn-lh-h2: 1.25;
+  --tn-type-h3: clamp(1.25rem, 1.168rem + 0.362vw, 1.375rem);       /* 20 -> 22 */
+  --tn-lh-h3: 1.3;
+  --tn-type-h4: 1.125rem;  /* 18 */
+  --tn-lh-h4: 1.45;
+  --tn-type-lead: clamp(1.0625rem, 1.022rem + 0.181vw, 1.125rem);   /* 17 -> 18 */
+  --tn-lh-lead: 1.6;
+  --tn-type-body: 1rem;    /* 16: never smaller for running text */
+  --tn-lh-body: 1.5;
+  --tn-type-small: 0.875rem; /* 14: meta, captions, table cells */
+  --tn-lh-small: 1.43;
+  --tn-type-micro: 0.75rem;  /* 12: legal fine print and code labels only */
+  --tn-lh-micro: 1.33;
+  --tn-weight-regular: 400;
+  --tn-weight-medium: 500;
+  --tn-weight-semibold: 600;
+  --tn-tracking-display: -0.022em;
+  --tn-tracking-heading: -0.012em;
+  --tn-measure: 68ch;       /* max line length for running text */
+  --tn-measure-narrow: 52ch;
+
+  /* ---- Spacing: 4px base. Inside components use 1-5; between components 5-8; between sections 9-12 ---- */
+  --tn-space-0: 0;
+  --tn-space-1: 0.25rem;  /* 4 */
+  --tn-space-2: 0.5rem;   /* 8 */
+  --tn-space-3: 0.75rem;  /* 12 */
+  --tn-space-4: 1rem;     /* 16 */
+  --tn-space-5: 1.5rem;   /* 24 */
+  --tn-space-6: 2rem;     /* 32 */
+  --tn-space-7: 2.5rem;   /* 40 */
+  --tn-space-8: 3rem;     /* 48 */
+  --tn-space-9: 4rem;     /* 64 */
+  --tn-space-10: 5rem;    /* 80 */
+  --tn-space-11: 6rem;    /* 96 */
+  --tn-space-12: 8rem;    /* 128 */
+  /* Section rhythm: one value per breakpoint, never improvised per section. */
+  --tn-section-y: var(--tn-space-9);   /* 64 on compact */
+
+  /* ---- Layout ---- */
+  --tn-container-max: 80rem;           /* 1280 content width */
+  --tn-container-text: 45rem;          /* 720 article column */
+  --tn-margin: 1rem;                   /* 16 page margin on compact */
+  --tn-gutter: 1rem;                   /* 16 column gap on compact */
+  --tn-columns: 4;
+  --tn-header-h: 3.5rem;               /* 56 compact, 64 from md */
+
+  /* ---- Shape ---- */
+  --tn-radius-sm: 4px;   /* tags, inline code, checkboxes */
+  --tn-radius-md: 6px;   /* buttons, inputs */
+  --tn-radius-lg: 8px;   /* cards, panels, menus */
+  --tn-radius-xl: 12px;  /* media frames (screenshots) only */
+  --tn-radius-full: 999px; /* avatars and status dots only, never buttons */
+
+  /* ---- Elevation: borders first; shadow only for things that float above the page ---- */
+  --tn-shadow-0: none;
+  --tn-shadow-1: 0 1px 2px rgba(16, 24, 40, 0.06);                 /* sticky header after scroll */
+  --tn-shadow-2: 0 8px 24px -4px rgba(16, 24, 40, 0.14), 0 2px 6px rgba(16, 24, 40, 0.06); /* menus, popovers, dialogs */
+  --tn-shadow-media: 0 1px 2px rgba(16, 24, 40, 0.05), 0 12px 32px -12px rgba(16, 24, 40, 0.18); /* product screenshots */
+
+  /* ---- Component sizes ---- */
+  --tn-control-sm: 2rem;    /* 32: dense tables/admin only, never as a touch target */
+  --tn-control-md: 2.5rem;  /* 40: default on pointer devices */
+  --tn-control-lg: 3rem;    /* 48: primary actions; all controls on compact */
+  --tn-target-min: 2.75rem; /* 44: minimum interactive hit area anywhere */
+  --tn-icon-sm: 16px;
+  --tn-icon-md: 20px;
+  --tn-icon-lg: 24px;
+  --tn-icon-stroke: 1.75;
+
+  /* ---- Motion ---- */
+  --tn-duration-instant: 100ms; /* press, toggle */
+  --tn-duration-fast: 150ms;    /* hover, colour changes */
+  --tn-duration-base: 240ms;    /* menus, accordions, drawers */
+  --tn-duration-slow: 360ms;    /* dialogs, page-level panels: the maximum */
+  --tn-ease-standard: cubic-bezier(0.2, 0, 0.2, 1);
+  --tn-ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --tn-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+
+  /* ---- Z-index ---- */
+  --tn-z-header: 40;
+  --tn-z-menu: 50;
+  --tn-z-dialog: 60;
+  --tn-z-toast: 70;
+}
+
+/* md: 600px (Material/Android compact/medium boundary) */
+@media (min-width: 600px) {
+  :root {
+    --tn-margin: 2rem;      /* 32 */
+    --tn-gutter: 1.5rem;    /* 24 */
+    --tn-columns: 8;
+    --tn-section-y: var(--tn-space-10); /* 80 */
+    --tn-header-h: 4rem;    /* 64 */
+  }
+}
+
+/* lg: 1024px (tablet landscape / small laptop) */
+@media (min-width: 1024px) {
+  :root {
+    --tn-margin: 3rem;      /* 48 */
+    --tn-gutter: 1.5rem;    /* 24 */
+    --tn-columns: 12;
+    --tn-section-y: var(--tn-space-11); /* 96 */
+  }
+}
+
+/* xl: 1440px: margins grow, content stays at --tn-container-max */
+@media (min-width: 1440px) {
+  :root {
+    --tn-margin: 4rem;      /* 64 */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --tn-duration-instant: 0ms;
+    --tn-duration-fast: 0ms;
+    --tn-duration-base: 0ms;
+    --tn-duration-slow: 0ms;
+  }
+}

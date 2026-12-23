@@ -1,8 +1,10 @@
 # Tovernet Websites — shared self-checkout and assisted mobile sales
 
 Date: 2026-12-20 · Status: proposed plan
-Canonical engine spec: [KsięgaI mobile website sales plan](https://github.com/quarzasiphix/ksef-ai/blob/main/docs/sales/MOBILE_WEBSITE_SALES_PLAN.md)
+Canonical engine spec: KsięgaI mobile website sales plan — formerly in the retired ksef-ai repo; canonical location in quarzasiphix/ksiegai to be confirmed (do not open ksef-ai)
 KsięgaI task: 87d2f228-ab03-4e20-95e6-99117ae3de45
+
+Related marketing redesign and execution backlog: [corporate redesign](../redesign/CORPORATE_REDESIGN.md) and [implementation TODO](../redesign/CORPORATE_REDESIGN_TODO.md). The redesign must preserve the shared catalog, assisted/self-service flow and existing contracts; the sales rollout is not blocked on the complete redesign. Website-side requirements for in-person selling: [IN_PERSON_SALES.md](IN_PERSON_SALES.md); booking acquisition path: [BOOKING_SDK_SALES_PATH.md](BOOKING_SDK_SALES_PATH.md).
 
 ## Commercial model
 Tovernet Websites should have one product catalog and two distribution channels: customer self-service on the website, and assisted selling from the founder's Galaxy S23 Ultra. A Dutch business owner should be able to start on either channel and finish on the other. The website is the acquisition and presentation layer, not a second accounting/payment system. KsięgaI/Dalvo owns the quote, contract, invoice and payment records.
@@ -24,7 +26,7 @@ Agent uses the same package catalog and demo links, starts or resumes authorized
 
 ## Architecture / responsibilities
 - `tovernet-nest`: localized presentation, package comparison, lead acquisition, public quote/configurator UI, opaque resume link, hosted payment redirect and confirmation page. The current package.json confirms Next 14, next-intl, Stripe JS and PostHog dependencies and an exported-site build companion; verify actual route layout before naming routes. Keep static-compatible frontend and use supported backend endpoints rather than introducing server-only Next handlers that break static export.
-- `ksef-ai` / Dalvo: authoritative versioned catalog, quotes/orders, tenant/auth, price calculation, VAT validation, agreement and evidence, invoicing, provider-neutral payment and delivery/CRM. Use public scoped endpoints for customer operations and authenticated workspace gateway for staff. Never embed privileged credentials in website bundle.
+- KsięgaI monorepo (quarzasiphix/ksiegai; ksef-ai is retired) / Dalvo: authoritative versioned catalog, quotes/orders, tenant/auth, price calculation, VAT validation, agreement and evidence, invoicing, provider-neutral payment and delivery/CRM. Use public scoped endpoints for customer operations and authenticated workspace gateway for staff. Never embed privileged credentials in website bundle.
 - Existing invoice checkout/Terminal integrations: payment provider chooses supported channel; authoritative state is backend-confirmed allocation. Distinguish deposits, balances and recurring maintenance.
 - Proposed integration contract: published catalog query (market/locale/currency), create quote (package version + allowed extras), quote read/accept via scoped token, create payment session (quote/order and approved invoice reference), read redacted order status. Names and shapes must be aligned with actual API conventions before coding. Server validates every price and business ID; browser input is never authoritative.
 - Public checkout and mobile UI share package IDs, quote snapshots, order ID, acceptance evidence and receipt references. Avoid duplicate checkout/payment creation on retries and cross-channel resume.

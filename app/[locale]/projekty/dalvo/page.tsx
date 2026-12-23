@@ -58,11 +58,17 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
   return buildMetadata({
     locale,
     path: '/projekty/dalvo',
+    otherLocalePath: '/produkty/dalvo/',
     title: locale === 'pl' ? 'Dalvo — Międzynarodowa marka KsięgaI | TOVERNET' : 'Dalvo — International KsięgaI Platform | TOVERNET',
     description: copy[locale].intro,
     keywords: locale === 'pl' ? ['Dalvo', 'KsięgaI', 'międzynarodowy system biznesowy', 'KSeF dla obcokrajowców'] : ['Dalvo', 'KsięgaI', 'international business software', 'KSeF for foreigners'],
     type: 'article',
   });
+}
+
+// Polish version moved to /pl/produkty/… (301 in public/_redirects); only English is exported here.
+export function generateStaticParams() {
+  return [{ locale: 'en' }];
 }
 
 export default function DalvoCaseStudy({ params: { locale } }: Props) {

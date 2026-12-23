@@ -1,4 +1,5 @@
 import { poradnikCtas, type PoradnikArticle } from '@/lib/poradnik';
+import { localePath } from '@/lib/site/paths';
 
 type Props = {
   locale: 'pl' | 'en';
@@ -115,7 +116,7 @@ export default function PoradnikArticleView({ locale, article, otherSlug }: Prop
                 <div className="mt-14 rounded-2xl bg-tovernet-gradient p-8 text-center">
                   <p className="text-white text-lg font-semibold mb-4">{cta.message[locale]}</p>
                   <a
-                    href={`/${locale}${cta.offerPath}`}
+                    href={localePath(locale, cta.offerPath)}
                     className="inline-flex items-center gap-2 bg-white text-tovernet-700 px-6 py-3 rounded-xl font-semibold hover:opacity-90 transition-opacity"
                   >
                     {cta.label[locale]}

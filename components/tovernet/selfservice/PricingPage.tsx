@@ -9,8 +9,8 @@ import { setEntryPoint, track } from '@/lib/tovernet/analytics';
 import { brandFonts, TOVERNET_PHONE } from '@/lib/tovernet/brand';
 import InquiryForm from '../InquiryForm';
 import Shop from './Shop';
-import b from '../brand.module.css';
-import x from './shop.module.css';
+import Header from '@/components/site/Header';
+import Footer from '@/components/site/Footer';
 
 const GENERAL = NICHES.find((n) => n.variant === 'business') ?? NICHES[0];
 
@@ -24,42 +24,47 @@ export default function PricingPage() {
   useEffect(() => { track('pricing_page_viewed', {}); }, []);
 
   return (
-    <main lang="pl" className={`${brandFonts} ${b.tv}`}>
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5">
-        <a href="/pl/" className={b.word}>tovernet</a>
-        <a href="#zapytanie" className="px-4 py-2 text-sm font-bold" style={{ background: '#15161A', color: '#FAFAF7' }}>Zapytaj o wycenę</a>
-      </header>
-      <section className="mx-auto max-w-6xl px-5 pb-8 pt-6">
-        <h1 className={b.h2}>Cennik stron internetowych</h1>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed" style={{ color: '#5A5C60' }}>
-          Te same pakiety dla każdej branży. Wybierz swoją, żeby strona od początku miała właściwy układ i treści. Zamówisz online albo zapytasz o wycenę.
-        </p>
-        <label className="mt-6 block max-w-md text-sm font-semibold">
-          Twoja branża
-          <select className="mt-2 block w-full border px-3 py-2 text-base font-normal" value={key}
-                  onChange={(e) => { setKey(e.target.value); track('pricing_niche_selected', { niche: e.target.value }); }}>
-            {NICHES.map((n) => <option key={n.key} value={n.key}>{n.label}</option>)}
-          </select>
-        </label>
-        <p className="mt-3 text-sm"><a className="underline" href={niche.path}>Zobacz przykładową stronę: {niche.label}</a></p>
-      </section>
+    <div lang="pl" className={`tn ${brandFonts}`}>
+      <a href="#tresc" className="tn-skip">Przejdź do treści</a>
+      <Header locale="pl" current="pricing" />
+      <main id="tresc">
+        <section className="tn-section" aria-labelledby="price-h" style={{ paddingBottom: 'var(--tn-space-8)' }}>
+          <div className="tn-container"><div className="tn-stack-5" style={{ maxWidth: '48rem' }}>
+            <h1 id="price-h" className="tn-h1">Cennik stron internetowych</h1>
+            <p className="tn-lead">Te same pakiety dla każdej branży. Wybierz swoją, żeby strona od początku miała właściwy układ i treści. Zamówisz online albo zapytasz o wycenę.</p>
+            <div className="tn-field" style={{ maxWidth: '28rem' }}>
+              <label htmlFor="niche-select">Twoja branża</label>
+              <select id="niche-select" className="tn-input" value={key}
+                      onChange={(e) => { setKey(e.target.value); track('pricing_niche_selected', { niche: e.target.value }); }}>
+                {NICHES.map((n) => <option key={n.key} value={n.key}>{n.label}</option>)}
+              </select>
+            </div>
+            <p className="tn-small"><a href={niche.path}>Zobacz przykładową stronę: {niche.label}</a></p>
+            <p className="tn-meta">Modernizację istniejącej strony, przejęcie obsługi i systemy na zamówienie wyceniamy indywidualnie: <a href="/pl/modernizacja-strony-internetowej/">modernizacja</a>, <a href="/pl/przejecie-obslugi-strony/">przejęcie obsługi</a>, <a href="/pl/oprogramowanie-na-zamowienie/">oprogramowanie</a>.</p>
+          </div></div>
+        </section>
 
-      <Shop variant={niche.variant} entryPoint="pricing_page" sample={niche.sample} heading={`Pakiety: ${niche.label}`} />
+        <Shop variant={niche.variant} entryPoint="pricing_page" sample={niche.sample} heading={`Pakiety: ${niche.label}`} />
 
-      <section id="zapytanie" className="mx-auto grid max-w-6xl gap-10 px-5 py-16 md:grid-cols-2">
-        <div>
-          <h2 className="text-3xl font-extrabold tracking-tight">Zapytaj o wycenę</h2>
-          <p className="mt-4 text-lg text-slate-700">Nie wiesz, który pakiet wybrać, albo potrzebujesz czegoś spoza cennika? Napisz, odpowiemy z propozycją.</p>
-          <p className="mt-4">Albo zadzwoń: <a href={TOVERNET_PHONE.href} className="font-bold underline">{TOVERNET_PHONE.label}</a></p>
-        </div>
-        <div className={b.box}>
-          <InquiryForm source={`cennik:${niche.key}`} intro={`Zapytanie z cennika, branża: ${niche.label}`} />
-        </div>
-      </section>
+        <section id="zapytanie" className="tn-section tn-section--subtle" aria-labelledby="ask-h">
+          <div className="tn-container tn-split tn-split--top">
+            <div className="tn-stack-4">
+              <h2 id="ask-h" className="tn-h2">Zapytaj o wycenę</h2>
+              <p className="tn-lead">Nie wiesz, który pakiet wybrać, albo potrzebujesz czegoś spoza cennika? Napisz, odpowiemy z propozycją.</p>
+              <p>Albo zadzwoń: <a href={TOVERNET_PHONE.href} className="tn-num">{TOVERNET_PHONE.label}</a></p>
+            </div>
+            <InquiryForm tone="site" source={`cennik:${niche.key}`} intro={`Zapytanie z cennika, branża: ${niche.label}`} />
+          </div>
+        </section>
 
-      <nav aria-label="Strony dla branż" className="mx-auto max-w-6xl px-5 pb-12 text-sm">
-        <ul className="flex flex-wrap gap-3">{NICHES.map((n) => <li key={n.key}><a href={n.path} className="underline">{n.label}</a></li>)}</ul>
-      </nav>
-    </main>
+        <nav id="branze" aria-labelledby="branze-h" className="tn-section">
+          <div className="tn-container">
+            <h2 id="branze-h" className="tn-h3" style={{ marginBottom: 'var(--tn-space-5)' }}>Strony dla branż</h2>
+            <ul className="tn-plain tn-chips">{NICHES.map((n) => <li key={n.key}><a href={n.path}>{n.label}</a></li>)}</ul>
+          </div>
+        </nav>
+      </main>
+      <Footer locale="pl" />
+    </div>
   );
 }

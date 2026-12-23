@@ -48,12 +48,15 @@ export function parse(html){
 function nodes(node,tag){if(typeof node==='string')return [];return [...(node.tag===tag?[node]:[]),...node.children.flatMap(n=>nodes(n,tag))];}
 function hidden(n){return OMIT.has(n.tag)||Object.hasOwn(n.a,'data-agent-exclude')||Object.hasOwn(n.a,'hidden')||Object.hasOwn(n.a,'inert')||/(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden)\b/i.test(n.a.style??'')||/(?:^|\s)(?:hidden|sr-only)(?:\s|$)/.test(n.a.class??'');}
 function visibleNodes(node,tag){if(typeof node==='string'||hidden(node))return [];return [...(node.tag===tag?[node]:[]),...node.children.flatMap(n=>visibleNodes(n,tag))];}
-function plain(node){if(typeof node==='string')return node;if(hidden(node))return '';if(node.tag==='br')return ' ';return node.children.map(plain).join(BLOCK.has(node.tag)?' ':'');}
+function plain(node){if(typeof node==='string')return node;if(hidden(node))return '';if(node.tag==='br')return ' ';return BLOCK.has(node.tag)?node.children.map(plain).join(' '):joinInline(node.children,plain);}
+// Adjacent element siblings (e.g. <span>Title</span><span>Text</span> inside a card link) are
+// separate visual lines; keep a space between them so words do not merge.
+function joinInline(children,fn){let out='';let prevEl=false;for(const n of children){const t=fn(n);const el=typeof n!=='string';if(el&&prevEl&&out&&t&&!/\s$/.test(out)&&!/^\s/.test(t))out+=' ';out+=t;if(t)prevEl=el;}return out;}
 function safeLink(href,base){if(!href)return null;try{const u=new URL(href,base);return ['http:','https:'].includes(u.protocol)&&!u.username&&!u.password?u.href:null;}catch{return null;}}
 function inline(node,base){
   if(typeof node==='string')return esc(node.replace(/\s+/g,' '));
   if(hidden(node))return '';
-  const c=node.children.map(n=>inline(n,base)).join('');
+  const c=joinInline(node.children,n=>inline(n,base));
   if(node.tag==='a'){const href=safeLink(node.a.href??'',base);return href&&c.trim()?'['+c.trim()+']('+href.replace(/[()]/g,ch=>encodeURIComponent(ch))+')':c;}
   if(node.tag==='br')return ' ';
   if(['strong','b'].includes(node.tag))return c.trim()?'**'+c.trim()+'**':'';

@@ -4,6 +4,8 @@ import PostHogProvider from "@/components/PostHogProvider";
 import LoginLinkConfirm from "@/components/tovernet/LoginLinkConfirm";
 import KsiegaiReturnLink from "@/components/tovernet/KsiegaiReturnLink";
 import "./globals.css";
+import "@/styles/tovernet-tokens.css";
+import "@/styles/site.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
