@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "next lint",
     "test": "node --test lib/tovernet/portfolio.test.ts",
-    "test:public-content": "node --test scripts/public-content-companions.test.mjs"
+    "test:public-content": "node --test scripts/public-content-companions.test.mjs",
+    "preview": "NEXT_PUBLIC_API_GATEWAY_URL=https://api.ksiegai.pl npm run build && node scripts/preview.mjs",
+    "preview:serve": "node scripts/preview.mjs"
   },
   "dependencies": {
     "@stripe/react-stripe-js": "^3.11.0",
