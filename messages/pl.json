@@ -33,10 +33,10 @@
       "description": "Rejestry osób, psów i miotów, rodowody, karty rejestracji, numeracja dokumentów, publiczna weryfikacja QR, historia zmian oraz panel współpracy biura z hodowcami.",
       "cta": "Zobacz Ofertę Dla Związków"
     },
-    "animalIndustry": {
-      "title": "Dla Firm Z Branży Zwierzęcej",
-      "description": "Dedykowane systemy dla transportu zwierząt, hoteli, groomerów, trenerów, schronisk, marketplace'ów, zoo, organizacji zajmujących się zwierzętami egzotycznymi i innych firm. Rezerwacje, dokumenty, płatności, obsługa klientów i procesy wewnętrzne.",
-      "cta": "Porozmawiajmy o Twoim Projekcie"
+    "funeralHomes": {
+      "title": "Dla Zakładów Pogrzebowych",
+      "description": "Dedykowany moduł KsięgaI rozwijany we współpracy z Nekrolog Łódź. Zarządzanie zleceniami i ceremoniami, generowanie klepsydr, faktury, KSeF i rozliczenia w jednym systemie.",
+      "cta": "Zobacz System dla Zakładów Pogrzebowych"
     },
     "finance": {
       "title": "Finanse i Administracja",
