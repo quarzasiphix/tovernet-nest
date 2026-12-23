@@ -122,17 +122,17 @@
   },
   "verticals": {
     "title": "TOVERNET Products",
-    "subtitle": "We don't just design infrastructure for others — we run these systems ourselves, day to day, under real legal and operational pressure.",
+    "subtitle": "Our own brands and platforms — from business management to digital systems for associations and the animal industry. Designed, developed and maintained by us.",
     "ksiegai": {
-      "title": "Financial Infrastructure",
-      "badge": "KSeF-Ready Systems",
-      "description": "Example of infrastructure under regulatory pressure. Central business registry: documents, decisions, roles, and finances in one auditable structure.",
+      "title": "KsięgaI",
+      "badge": "Invoicing, KSeF & Business Management",
+      "description": "A business platform for Polish entrepreneurs — invoices, documents, settlements and business management in one place.",
       "features": [
-        "Document reconciliation layer before KSeF",
-        "Verified business network",
-        "Full audit trail & compliance"
+        "Invoicing and KSeF integration",
+        "Documents, payments and settlements",
+        "Business management and permissions"
       ],
-      "cta": "Visit KsięgaI"
+      "cta": "Explore KsięgaI"
     },
     "globalPet": {
       "title": "Licensed Logistics Operations",
@@ -145,6 +145,39 @@
       ],
       "cta": "Coming Soon",
       "facebookCta": "Follow on Facebook"
+    },
+    "dalvo": {
+      "title": "Dalvo",
+      "badge": "International Business Platform",
+      "description": "The international brand of KsięgaI, built on the same engine and data infrastructure with local modules for different jurisdictions.",
+      "features": [
+        "One account across both brands",
+        "Invoices, documents and business management",
+        "Phased development for Poland, the US and the Netherlands"
+      ],
+      "cta": "Explore Dalvo"
+    },
+    "associations": {
+      "title": "Tovernet Associations",
+      "badge": "SaaS for Breeding Organizations",
+      "description": "A digital management platform for kennel clubs and breeding organizations — from registries to collaboration with breeders.",
+      "features": [
+        "Animal, breeder and litter registries",
+        "Pedigrees and QR document verification",
+        "Breeder portal and KsięgaI Pay integration"
+      ],
+      "cta": "Explore Tovernet Associations"
+    },
+    "anemalo": {
+      "title": "Anemalo",
+      "badge": "European Animal Ecosystem",
+      "description": "A platform in development connecting breeders, foundations, adoptions and communities in one digital ecosystem.",
+      "features": [
+        "Breeder profiles and animal discovery",
+        "Adoptions, foundations and community",
+        "Shared API gateway and multilingual support"
+      ],
+      "cta": "Explore Anemalo"
     }
   },
   "engagement": {
