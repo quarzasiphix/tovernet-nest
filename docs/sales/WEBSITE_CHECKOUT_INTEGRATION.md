@@ -4,6 +4,8 @@ Date: 2026-12-20 · Status: proposed plan
 Canonical engine spec: [KsięgaI mobile website sales plan](https://github.com/quarzasiphix/ksef-ai/blob/main/docs/sales/MOBILE_WEBSITE_SALES_PLAN.md)
 KsięgaI task: 87d2f228-ab03-4e20-95e6-99117ae3de45
 
+Related marketing redesign and execution backlog: [corporate redesign](../redesign/CORPORATE_REDESIGN.md) and [implementation TODO](../redesign/CORPORATE_REDESIGN_TODO.md). The redesign must preserve the shared catalog, assisted/self-service flow and existing contracts; the sales rollout is not blocked on the complete redesign.
+
 ## Commercial model
 Tovernet Websites should have one product catalog and two distribution channels: customer self-service on the website, and assisted selling from the founder's Galaxy S23 Ultra. A Dutch business owner should be able to start on either channel and finish on the other. The website is the acquisition and presentation layer, not a second accounting/payment system. KsięgaI/Dalvo owns the quote, contract, invoice and payment records.
 
