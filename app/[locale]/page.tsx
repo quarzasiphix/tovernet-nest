@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import {
-  ArrowRight, PawPrint, Building2, Truck, Calculator, Receipt, FileCheck, Sparkles, ShieldCheck, Lightbulb,
+  ArrowRight, PawPrint, Building2, Truck, Calculator, Receipt, FileCheck, Sparkles, ShieldCheck, Lightbulb, Globe,
 } from 'lucide-react';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
@@ -257,43 +257,66 @@ export default function Home({ params: { locale } }: { params: { locale: string 
               </p>
             </div>
 
-            <div className="max-w-3xl mx-auto">
-              {/* KsięgaI */}
-              <div className="group relative bg-gradient-to-br from-ksiegai-900/40 to-purple-900/40 border border-ksiegai-500/30 rounded-3xl p-10 hover-lift magical-glow overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-ksiegai-500/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
-                <div className="relative z-10">
-                  <div className="flex items-center gap-3 mb-6">
-                    <Calculator className="h-10 w-10 text-ksiegai-400" />
-                    <Receipt className="h-10 w-10 text-purple-400" />
+            <div className="grid md:grid-cols-2 gap-8">
+              {[
+                {
+                  key: 'ksiegai',
+                  href: `/${locale}/projekty/ksiegai`,
+                  Icon: Calculator,
+                  surface: 'from-ksiegai-900/40 to-purple-900/40 border-ksiegai-500/30 magical-glow',
+                  accent: 'text-ksiegai-300',
+                  badge: 'bg-ksiegai-500/20 border-ksiegai-400/30',
+                  button: 'bg-ksiegai-gradient',
+                },
+                {
+                  key: 'dalvo',
+                  href: `/${locale}/projekty/dalvo`,
+                  Icon: Globe,
+                  surface: 'from-teal-900/40 to-cyan-900/30 border-teal-500/30',
+                  accent: 'text-teal-300',
+                  badge: 'bg-teal-500/20 border-teal-400/30',
+                  button: 'bg-teal-700',
+                },
+                {
+                  key: 'associations',
+                  href: kennelClubHref(locale),
+                  Icon: Building2,
+                  surface: 'from-kennelclub-900/40 to-blue-900/30 border-kennelclub-500/30 magical-glow-blue',
+                  accent: 'text-kennelclub-300',
+                  badge: 'bg-kennelclub-500/20 border-kennelclub-400/30',
+                  button: 'bg-kennelclub-gradient',
+                },
+                {
+                  key: 'anemalo',
+                  href: `/${locale}/projekty/anemalo`,
+                  Icon: PawPrint,
+                  surface: 'from-anemalo-900/60 to-emerald-900/30 border-anemalo-500/40 magical-glow-forest',
+                  accent: 'text-anemalo-300',
+                  badge: 'bg-anemalo-500/20 border-anemalo-400/30',
+                  button: 'bg-anemalo-gradient',
+                },
+              ].map(({ key, href, Icon, surface, accent, badge, button }) => (
+                <article key={key} className={`group relative bg-gradient-to-br border rounded-3xl p-8 md:p-10 hover-lift overflow-hidden flex flex-col ${surface}`}>
+                  <Icon className={`h-10 w-10 mb-5 ${accent}`} />
+                  <h3 className="text-3xl font-bold text-white mb-4">{t(`verticals.${key}.title`)}</h3>
+                  <div className={`self-start inline-block px-3 py-1 border rounded-full mb-6 ${badge}`}>
+                    <span className={`text-sm font-semibold ${accent}`}>{t(`verticals.${key}.badge`)}</span>
                   </div>
-                  <h3 className="text-3xl font-bold text-white mb-4">
-                    {t('verticals.ksiegai.title')}
-                  </h3>
-                  <div className="inline-block px-3 py-1 bg-ksiegai-500/20 border border-ksiegai-400/30 rounded-full mb-6">
-                    <span className="text-ksiegai-300 text-sm font-semibold">{t('verticals.ksiegai.badge')}</span>
-                  </div>
-                  <p className="text-gray-300 mb-6 text-lg leading-relaxed">
-                    {t('verticals.ksiegai.description')}
-                  </p>
+                  <p className="text-gray-300 mb-6 text-lg leading-relaxed">{t(`verticals.${key}.description`)}</p>
                   <ul className="space-y-3 mb-8 text-gray-400">
-                    {t.raw('verticals.ksiegai.features').map((feature: string, i: number) => (
+                    {t.raw(`verticals.${key}.features`).map((feature: string, i: number) => (
                       <li key={i} className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-ksiegai-400 flex-shrink-0 mt-0.5" />
+                        <ArrowRight className={`h-5 w-5 flex-shrink-0 mt-0.5 ${accent}`} />
                         <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
-                  <a
-                    href={`/${locale}/projekty/ksiegai`}
-                    className="inline-flex items-center gap-2 bg-ksiegai-gradient text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity"
-                  >
-                    {t('verticals.ksiegai.cta')}
+                  <a href={href} className={`mt-auto self-start inline-flex items-center gap-2 text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity ${button}`}>
+                    {t(`verticals.${key}.cta`)}
                     <ArrowRight className="h-5 w-5" />
                   </a>
-                </div>
-              </div>
-
-
+                </article>
+              ))}
             </div>
           </div>
         </div>
