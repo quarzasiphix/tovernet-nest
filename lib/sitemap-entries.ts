@@ -52,6 +52,11 @@ export function generateSitemapEntries(): MetadataRoute.Sitemap {
 
   entries.push({ url: `${SITE_URL}/en/association-management-software/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8 });
 
+  const billingLanguages = { pl: SITE_URL + '/pl/dane-do-faktury/', en: SITE_URL + '/en/billing-details/', 'nl-NL': SITE_URL + '/nl/factuurgegevens/' };
+  for (const url of Object.values(billingLanguages)) {
+    entries.push({ url, changeFrequency: 'monthly', priority: 0.4, alternates: { languages: billingLanguages } });
+  }
+
   // Free invoice generator showcases (market-specific localized slugs).
   const generatorPaths = { pl: '/darmowy-generator-faktur/', en: '/free-invoice-generator/' };
   for (const locale of locales) {

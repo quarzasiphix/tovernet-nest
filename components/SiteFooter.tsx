@@ -109,6 +109,7 @@ export default function SiteFooter({ locale, hidePetTransport = false }: { local
           <div className="border-t border-white/10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-gray-500 text-sm">
             <p>&copy; {new Date().getFullYear()} {t('copyright')}</p>
             <div className="flex items-center gap-4">
+              <a href={locale === 'pl' ? '/pl/dane-do-faktury/' : '/en/billing-details/'} className="hover:text-gray-300 transition-colors">{locale === 'pl' ? 'Dane do faktury' : 'Billing details'}</a>
               <a href={`/${locale}/polityka-prywatnosci`} className="hover:text-gray-300 transition-colors">
                 {t('privacyPolicy')}
               </a>
