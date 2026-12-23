@@ -103,8 +103,8 @@ html { scroll-padding-top: calc(var(--tn-header-h) + var(--tn-space-4)); }
 /* ---------- Header ---------- */
 .tn-hdr { position: sticky; top: 0; z-index: var(--tn-z-header); background: rgba(255, 255, 255, 0.97); border-bottom: 1px solid var(--tn-border-subtle); font-family: var(--tn-font-sans); }
 .tn-hdr__in { position: relative; display: flex; align-items: center; gap: var(--tn-space-5); height: var(--tn-header-h); }
-.tn-brand { display: inline-flex; align-items: center; gap: var(--tn-space-2); min-height: var(--tn-target-min); font-size: 1.0625rem; font-weight: var(--tn-weight-semibold); letter-spacing: -0.01em; color: var(--tn-text-primary) !important; text-decoration: none; }
-.tn-brand img { width: 26px; height: 26px; }
+.tn-site-logo { display: inline-flex; flex: none; align-items: center; white-space: nowrap; gap: var(--tn-space-2); min-height: var(--tn-target-min); font-size: 1.0625rem; font-weight: var(--tn-weight-semibold); letter-spacing: -0.01em; color: var(--tn-text-primary) !important; text-decoration: none; }
+.tn-site-logo img { width: 26px; height: 26px; flex: none; }
 .tn-nav { display: none; }
 .tn-nav__item { position: relative; }
 .tn-nav__link { display: inline-flex; align-items: center; gap: var(--tn-space-1); min-height: var(--tn-target-min); padding: 0 var(--tn-space-3); border: 0; border-radius: var(--tn-radius-md); background: none; font: inherit; font-size: var(--tn-type-small); font-weight: var(--tn-weight-medium); color: var(--tn-text-secondary) !important; text-decoration: none; cursor: pointer; white-space: nowrap; }
@@ -300,8 +300,8 @@ a.tn-row:hover .tn-row__title { color: var(--tn-text-link); }
 textarea.tn-input { min-height: 8rem; resize: vertical; }
 .tn-input:focus-visible { outline: 2px solid var(--tn-focus-ring); outline-offset: 1px; }
 @media (min-width: 600px) { .tn-form__row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--tn-space-4); } }
-.tn-inverse .tn-brand { color: var(--tn-text-inverse) !important; }
-.tn-inverse-brand .tn-brand img { filter: brightness(0) invert(1); }
+.tn-inverse .tn-site-logo { color: var(--tn-text-inverse) !important; }
+.tn-inverse-brand .tn-site-logo img { filter: brightness(0) invert(1); }
 
 /* ---------- Home hero ---------- */
 .tn-hero-media { position: relative; }
