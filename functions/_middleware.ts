@@ -51,3 +51,4 @@ export async function publicContent(context:Context):Promise<Response>{
   const h=new Headers(res.headers);h.append('Link',discovery(base));vary(h,'Accept');
   return new Response(request.method==='HEAD'?null:res.body,{status:res.status,statusText:res.statusText,headers:h});
 }
+export const onRequest = publicContent;
