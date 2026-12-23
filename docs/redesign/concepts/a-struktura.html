@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Koncepcja A — Struktura | Tovernet</title>
+<link rel="stylesheet" href="/styles/tovernet-tokens.css">
+<link rel="stylesheet" href="concept-base.css">
+<style>
+/* Direction A — "Struktura": light, ruled, information-first. Hairline rules replace cards. */
+.hero { padding-block: var(--tn-space-9) var(--tn-space-9); }
+.hero__copy { grid-column: 1 / -1; }
+.hero__media { grid-column: 1 / -1; position: relative; }
+.hero__facts { display: flex; flex-wrap: wrap; gap: var(--tn-space-2) var(--tn-space-5); padding-top: var(--tn-space-5); border-top: 1px solid var(--tn-border-subtle); }
+.hero__phone { position: absolute; width: 27%; right: -2%; bottom: -10%; }
+@media (min-width: 1024px) {
+  .hero { padding-block: var(--tn-space-11) var(--tn-space-11); }
+  .hero .grid { align-items: center; }
+  .hero__copy { grid-column: 1 / span 6; }
+  .hero__media { grid-column: 7 / -1; }
+}
+@media (max-width: 599px) { .hero__phone { display: none; } }
+
+.sect-head { display: grid; gap: var(--tn-space-4); margin-bottom: var(--tn-space-8); }
+@media (min-width: 1024px) { .sect-head { grid-template-columns: repeat(12, minmax(0,1fr)); column-gap: var(--tn-gutter); align-items: end; } .sect-head > :first-child { grid-column: 1 / span 6; } .sect-head > :last-child { grid-column: 8 / -1; } }
+
+.pillars { display: grid; gap: var(--tn-space-8) var(--tn-gutter); }
+.pillar { border-top: 2px solid var(--tn-text-primary); padding-top: var(--tn-space-5); }
+.pillar ul { margin-top: var(--tn-space-5); border-top: 1px solid var(--tn-border-subtle); }
+.pillar li { border-bottom: 1px solid var(--tn-border-subtle); }
+.pillar li a { display: flex; justify-content: space-between; align-items: center; min-height: 48px; color: var(--tn-text-primary); text-decoration: none; font-weight: var(--tn-weight-medium); }
+.pillar li a:hover { color: var(--tn-text-link); }
+.pillar li a svg { width: 16px; height: 16px; color: var(--tn-text-tertiary); }
+@media (min-width: 840px) { .pillars { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+
+.svc { border-top: 1px solid var(--tn-border-default); }
+.svc__row { display: grid; gap: var(--tn-space-1) var(--tn-gutter); padding-block: var(--tn-space-5); border-bottom: 1px solid var(--tn-border-default); text-decoration: none; color: inherit; }
+.svc__row:hover .svc__name { color: var(--tn-text-link); }
+.svc__name { font-weight: var(--tn-weight-semibold); font-size: var(--tn-type-h4); line-height: var(--tn-lh-h4); }
+.svc__price { font-weight: var(--tn-weight-medium); }
+@media (min-width: 840px) { .svc__row { grid-template-columns: 4fr 5fr 2fr 24px; align-items: center; } }
+
+.product { display: grid; gap: var(--tn-space-6) var(--tn-gutter); padding-block: var(--tn-space-8); border-top: 1px solid var(--tn-border-default); }
+.product:first-of-type { border-top: 0; padding-top: 0; }
+.product dl { display: grid; grid-template-columns: max-content 1fr; gap: var(--tn-space-2) var(--tn-space-5); }
+.product dt { color: var(--tn-text-tertiary); font-size: var(--tn-type-small); }
+.product dd { font-size: var(--tn-type-small); }
+.placeholder-shot { aspect-ratio: 16 / 10; display: grid; place-items: center; text-align: center; padding: var(--tn-space-6); border: 1px dashed var(--tn-border-control); border-radius: var(--tn-radius-xl); color: var(--tn-text-tertiary); font-size: var(--tn-type-small); background: var(--tn-bg-subtle); }
+@media (min-width: 1024px) { .product { grid-template-columns: repeat(12, minmax(0,1fr)); align-items: center; } .product > div { grid-column: 1 / span 5; } .product > figure { grid-column: 7 / -1; } }
+
+.cases { display: grid; gap: var(--tn-space-9) var(--tn-gutter); }
+.case figure .shot img { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+.case__facts { margin-top: var(--tn-space-4); border-top: 1px solid var(--tn-border-subtle); }
+.case__facts li { padding-block: var(--tn-space-2); border-bottom: 1px solid var(--tn-border-subtle); font-size: var(--tn-type-small); color: var(--tn-text-secondary); }
+@media (min-width: 840px) { .cases { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+
+.industries { display: grid; border-top: 1px solid var(--tn-border-default); }
+.industries a { display: flex; justify-content: space-between; align-items: center; gap: var(--tn-space-4); min-height: 64px; padding-block: var(--tn-space-3); border-bottom: 1px solid var(--tn-border-default); color: var(--tn-text-primary); text-decoration: none; }
+.industries a:hover strong { color: var(--tn-text-link); }
+.industries span { color: var(--tn-text-secondary); font-size: var(--tn-type-small); }
+@media (min-width: 840px) { .industries { grid-template-columns: 1fr 1fr; column-gap: var(--tn-space-8); } }
+
+.dev { display: grid; gap: var(--tn-space-8) var(--tn-gutter); }
+.dev ul { border-top: 1px solid var(--tn-border-inverse); }
+.dev li { display: grid; grid-template-columns: 1fr auto; gap: var(--tn-space-1) var(--tn-space-4); padding-block: var(--tn-space-4); border-bottom: 1px solid var(--tn-border-inverse); }
+.dev li p { grid-column: 1 / -1; }
+.code { background: var(--tn-midnight-950); border: 1px solid var(--tn-border-inverse); border-radius: var(--tn-radius-lg); padding: var(--tn-space-5); font-family: var(--tn-font-mono); font-size: 13px; line-height: 1.7; color: var(--tn-slate-300); overflow-x: auto; }
+.code b { color: var(--tn-indigo-300); font-weight: 400; }
+@media (min-width: 1024px) { .dev { grid-template-columns: repeat(12, minmax(0,1fr)); } .dev > :first-child { grid-column: 1 / span 5; } .dev > :last-child { grid-column: 7 / -1; } }
+
+.pricing { display: grid; border: 1px solid var(--tn-border-default); border-radius: var(--tn-radius-lg); overflow: hidden; background: var(--tn-bg-surface); }
+.tier { padding: var(--tn-space-6); border-bottom: 1px solid var(--tn-border-default); display: flex; flex-direction: column; gap: var(--tn-space-4); }
+.tier:last-child { border-bottom: 0; }
+.tier--rec { background: var(--tn-accent-subtle); }
+.tier__price { font-size: var(--tn-type-h2); line-height: var(--tn-lh-h2); font-weight: var(--tn-weight-semibold); letter-spacing: var(--tn-tracking-heading); }
+.tier ul li { display: flex; gap: var(--tn-space-2); font-size: var(--tn-type-small); padding-block: 2px; }
+.tier ul svg { flex: none; width: 16px; height: 16px; margin-top: 2px; color: var(--tn-status-success); }
+.tier .btn { margin-top: auto; }
+@media (min-width: 840px) { .pricing { grid-template-columns: repeat(3, minmax(0,1fr)); } .tier { border-bottom: 0; border-right: 1px solid var(--tn-border-default); } .tier:last-child { border-right: 0; } }
+
+.steps { display: grid; gap: var(--tn-space-6) var(--tn-gutter); counter-reset: s; }
+.steps li { border-top: 1px solid var(--tn-border-default); padding-top: var(--tn-space-4); }
+@media (min-width: 840px) { .steps { grid-template-columns: repeat(4, minmax(0,1fr)); } }
+
+.cta { display: grid; gap: var(--tn-space-6); padding-top: var(--tn-space-8); border-top: 2px solid var(--tn-text-primary); }
+@media (min-width: 1024px) { .cta { grid-template-columns: 1fr auto; align-items: end; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+</svg>
+<a class="skip" href="#main">Przejdź do treści</a>
+<div class="concept-note">Koncepcja A „Struktura” — makieta do akceptacji, nie wersja produkcyjna. Ceny z katalogu (sprawdzone 2026-11-27), zrzuty z realizacji.</div>
+
+<header class="hdr">
+  <div class="container hdr__in">
+    <a class="brand" href="#"><img src="/public/brand/tovernet-mark-40.webp" alt="" width="24" height="24">Tovernet</a>
+    <nav class="nav" aria-label="Główna">
+      <button type="button" aria-expanded="false">Usługi<svg><use href="#i-chev"/></svg></button>
+      <button type="button" aria-expanded="false">Produkty<svg><use href="#i-chev"/></svg></button>
+      <button type="button" aria-expanded="false">Branże<svg><use href="#i-chev"/></svg></button>
+      <a href="#">Realizacje</a>
+      <a href="#">Dla deweloperów</a>
+      <a href="#">Cennik</a>
+    </nav>
+    <div class="hdr__end">
+      <a class="btn btn--secondary btn--sm hdr__login" href="#">Panel klienta</a>
+      <a class="btn btn--primary btn--sm" href="#">Porozmawiajmy</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="hero">
+    <div class="container grid">
+      <div class="hero__copy stack-6">
+        <h1 class="display">Technologia, na której rozwija się Twój biznes</h1>
+        <p class="lead">Projektujemy strony internetowe, tworzymy oprogramowanie i wdrażamy systemy dla firm. Od strony za 1 490 zł po system tworzony na zamówienie, z jednym zespołem, który zostaje z Tobą po wdrożeniu.</p>
+        <div class="actions">
+          <a class="btn btn--primary" href="#">Porozmawiajmy o projekcie</a>
+          <a class="btn btn--secondary" href="#cennik">Zobacz cennik</a>
+        </div>
+        <p class="hero__facts meta"><span>Tovernet sp. z o.o.</span><span>KRS 0001211630</span><span>Aleksandrów Łódzki</span></p>
+      </div>
+      <figure class="hero__media">
+        <div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>nekrolog-lodz.com</span></div><img src="/public/portfolio/nekrolog-lodz.webp" width="1200" height="750" alt="Strona główna nekrolog-lodz.com, zaprojektowana i utrzymywana przez Tovernet"></div>
+        <div class="phone hero__phone"><img src="/public/portfolio/ksiegai-phone.webp" width="390" height="844" alt="KsięgaI na telefonie: program do faktur i KSeF"></div>
+        <figcaption class="meta" style="max-width:68%">Realizacja: strona Nekrolog Łódź. Produkt: KsięgaI na telefonie.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="pillars-h">
+    <div class="container">
+      <div class="sect-head">
+        <h2 class="h2" id="pillars-h">Usługi, produkty i platforma — jeden zespół</h2>
+        <p class="muted body">Te same osoby budują strony klientów, rozwijają nasze produkty i utrzymują infrastrukturę, na której oba działają.</p>
+      </div>
+      <div class="pillars">
+        <div class="pillar">
+          <h3 class="h3">Usługi cyfrowe</h3>
+          <p class="muted small" style="margin-top:var(--tn-space-2)">Strony, modernizacje, systemy na zamówienie, integracje i stała opieka.</p>
+          <ul role="list">
+            <li><a href="#">Strony internetowe dla firm<svg><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#">Modernizacja istniejącej strony<svg><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#">Oprogramowanie na zamówienie<svg><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#">Opieka techniczna i SEO<svg><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <h3 class="h3">Produkty</h3>
+          <p class="muted small" style="margin-top:var(--tn-space-2)">Własne oprogramowanie, które projektujemy, rozwijamy i utrzymujemy.</p>
+          <ul role="list">
+            <li><a href="#">KsięgaI — faktury i KSeF<svg><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#">Dalvo — dla firm za granicą<svg><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#">Tovernet Związki<svg><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </div>
+        <div class="pillar">
+          <h3 class="h3">Platforma dla deweloperów</h3>
+          <p class="muted small" style="margin-top:var(--tn-space-2)">Interfejsy, na których działają nasze produkty, udostępnione do integracji.</p>
+          <ul role="list">
+            <li><a href="#">Serwer MCP KsięgaI<svg><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#">API i integracje KSeF<svg><use href="#i-arrow"/></svg></a></li>
+            <li><a href="#">SDK rezerwacji <span class="status status--plan" style="margin-left:auto;margin-right:var(--tn-space-3)">w przygotowaniu</span><svg><use href="#i-arrow"/></svg></a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="svc-h">
+    <div class="container">
+      <div class="sect-head">
+        <h2 class="h2" id="svc-h">Od czego zaczynasz</h2>
+        <p class="muted body">Nie musisz wymieniać tego, co działa. Dobieramy zakres do sytuacji firmy.</p>
+      </div>
+      <div class="svc" role="list">
+        <a class="svc__row" role="listitem" href="#"><span class="svc__name">Nowa strona firmowa</span><span class="muted">Dla firm bez strony albo z samą wizytówką w Google</span><span class="svc__price">od 1 490 zł</span><svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+        <a class="svc__row" role="listitem" href="#"><span class="svc__name">Modernizacja strony</span><span class="muted">Nowy wygląd i technologia bez utraty treści, adresów i pozycji w Google</span><span class="svc__price">wycena po analizie</span><svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+        <a class="svc__row" role="listitem" href="#"><span class="svc__name">Rezerwacje na obecnej stronie</span><span class="muted">WordPress i inne strony, bez przenoszenia całej witryny</span><span class="status status--plan">w przygotowaniu</span><svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+        <a class="svc__row" role="listitem" href="#"><span class="svc__name">Oprogramowanie na zamówienie</span><span class="muted">Panele klienta, rejestry, systemy branżowe i integracje</span><span class="svc__price">wycena indywidualna</span><svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+        <a class="svc__row" role="listitem" href="#"><span class="svc__name">Opieka i widoczność</span><span class="muted">Hosting, aktualizacje, zmiany treści i praca nad SEO</span><span class="svc__price">od 49 zł / mies.</span><svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="prod-h">
+    <div class="container">
+      <div class="sect-head">
+        <h2 class="h2" id="prod-h">Nasze produkty</h2>
+        <p class="muted body">Oprogramowanie, które sami prowadzimy pod prawdziwymi przepisami. Każdy produkt ma własną stronę; tutaj pokazujemy, czym jest i dla kogo.</p>
+      </div>
+      <article class="product">
+        <div class="stack-4">
+          <span class="status status--live">Dostępny</span>
+          <h3 class="h2">KsięgaI</h3>
+          <p class="muted">Program do faktur, KSeF i wyciągów bankowych dla polskich firm.</p>
+          <dl><dt>Zakres</dt><dd>Faktury i wysyłka do KSeF, dopasowanie przelewów z wyciągów, wiele firm i ról</dd><dt>Dla kogo</dt><dd>Firmy i biura w Polsce</dd></dl>
+          <a class="link-arrow" href="#">ksiegai.pl<svg><use href="#i-ext"/></svg></a>
+        </div>
+        <figure><div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>ksiegai.pl</span></div><img src="/public/portfolio/ksiegai.webp" width="1200" height="750" alt="Strona główna ksiegai.pl"></div></figure>
+      </article>
+      <article class="product">
+        <div class="stack-4">
+          <span class="status status--early">Wczesny dostęp</span>
+          <h3 class="h2">Dalvo</h3>
+          <p class="muted">Międzynarodowa wersja naszego oprogramowania dla firm, po angielsku, holendersku i polsku.</p>
+          <dl><dt>Zakres</dt><dd>Wiele firm w różnych krajach i walutach w jednym koncie</dd><dt>Dla kogo</dt><dd>Firmy działające poza Polską</dd></dl>
+          <a class="link-arrow" href="#">dalvo.work<svg><use href="#i-ext"/></svg></a>
+        </div>
+        <figure><div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>dalvo.work</span></div><img src="/public/portfolio/dalvo.webp" width="1200" height="750" alt="Strona główna dalvo.work"></div></figure>
+      </article>
+      <article class="product">
+        <div class="stack-4">
+          <span class="status status--live">Dostępny</span>
+          <h3 class="h2">Tovernet Związki</h3>
+          <p class="muted">Platforma dla związków i stowarzyszeń: członkowie, rejestry, dokumenty i opłaty.</p>
+          <dl><dt>Zakres</dt><dd>Kartoteka członków, rejestr, wnioski, opłaty przez KsięgaI Pay</dd><dt>Dla kogo</dt><dd>Związki kynologiczne i inne organizacje członkowskie</dd></dl>
+          <a class="link-arrow" href="#">Poznaj Tovernet Związki<svg><use href="#i-arrow"/></svg></a>
+        </div>
+        <figure><div class="placeholder-shot">Zrzut ekranu Tovernet Związki na danych demonstracyjnych — do wykonania przed publikacją. Nie używamy tu zrzutów systemu POK: to osobny projekt klienta.</div></figure>
+      </article>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="cases-h">
+    <div class="container">
+      <div class="sect-head">
+        <h2 class="h2" id="cases-h">Realizacje, które można sprawdzić</h2>
+        <p class="muted body">Każda realizacja ma ślad na stronie klienta albo opis na tovernet.online. Nie podajemy wyników, których nie możemy udowodnić.</p>
+      </div>
+      <div class="cases">
+        <article class="case">
+          <figure><div class="shot"><img src="/public/portfolio/nekrolog-lodz.webp" width="1200" height="750" alt="Strona nekrolog-lodz.com"></div></figure>
+          <div class="stack-2" style="margin-top:var(--tn-space-5)"><p class="meta">Zakład pogrzebowy, Łódź · strona i generator klepsydr</p><h3 class="h3">Nekrolog Łódź</h3></div>
+          <ul class="case__facts" role="list"><li>Oferta usług z osobnymi podstronami</li><li>SEO lokalne pod usługi w Łodzi</li><li>W stopce: „Partner technologiczny” → Tovernet</li></ul>
+          <a class="link-arrow" href="#">Opis realizacji<svg><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="case">
+          <figure><div class="shot"><img src="/public/portfolio/gryfin-york.webp" width="1200" height="750" alt="Strona hodowlagryfinyork.pl"></div></figure>
+          <div class="stack-2" style="margin-top:var(--tn-space-5)"><p class="meta">Hodowla psów · migracja z WordPressa i panel</p><h3 class="h3">Gryfin York</h3></div>
+          <ul class="case__facts" role="list"><li>Przeniesienie treści i zdjęć ze starej strony</li><li>Panel do samodzielnej zmiany treści</li><li>W stopce: „Tovernet — twórca strony”</li></ul>
+          <a class="link-arrow" href="#">Opis realizacji<svg><use href="#i-arrow"/></svg></a>
+        </article>
+        <article class="case">
+          <figure><div class="shot"><img src="/public/portfolio/pok-dogs.webp" width="1200" height="750" alt="Program biura POK: księga psów, dane testowe"></div></figure>
+          <div class="stack-2" style="margin-top:var(--tn-space-5)"><p class="meta">Związek kynologiczny · system na zamówienie</p><h3 class="h3">POKIU — program biura</h3></div>
+          <ul class="case__facts" role="list"><li>Księga rodowodowa i kartoteka hodowców</li><li>Weryfikacja rodowodu kodem QR</li><li>Niezależny system klienta; zrzuty na danych testowych</li></ul>
+          <a class="link-arrow" href="#">Opis realizacji<svg><use href="#i-arrow"/></svg></a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="ind-h">
+    <div class="container">
+      <div class="sect-head">
+        <h2 class="h2" id="ind-h">Rozwiązania dla branż</h2>
+        <p class="muted body">Strona, rezerwacje, dokumenty i płatności złożone pod konkretny rodzaj działalności.</p>
+      </div>
+      <nav class="industries" aria-label="Branże">
+        <a href="#"><span><strong>Salony beauty i barberzy</strong><br><span>Strona, oferta usług, rezerwacje online</span></span><svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+        <a href="#"><span><strong>Zakłady pogrzebowe</strong><br><span>Strona, nekrologi, klepsydry, oprogramowanie KsięgaI</span></span><svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+        <a href="#"><span><strong>Związki i stowarzyszenia</strong><br><span>Rejestry członków, dokumenty, opłaty</span></span><svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+        <a href="#"><span><strong>Hodowcy</strong><br><span>Strona hodowli z panelem miotów i szczeniąt</span></span><svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+        <a href="#"><span><strong>Firmy usługowe i budowlane</strong><br><span>Strony dla 30+ branż z gotowym zakresem</span></span><svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+        <a href="#"><span><strong>Biura rachunkowe</strong><br><span>Strona biura i współpraca w KsięgaI</span></span><svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+      </nav>
+    </div>
+  </section>
+
+  <section class="section inverse" aria-labelledby="dev-h">
+    <div class="container dev">
+      <div class="stack-5">
+        <h2 class="h2" id="dev-h">Dla deweloperów</h2>
+        <p class="lead">Nasze produkty działają na publicznych interfejsach. Udostępniamy je tam, gdzie są gotowe, i oznaczamy to, co dopiero powstaje.</p>
+        <ul role="list">
+          <li><strong>Serwer MCP KsięgaI</strong><span class="status status--live">dostępny</span><p class="small muted">Asystenci AI pracują na danych firmy po autoryzacji OAuth.</p></li>
+          <li><strong>Integracje KSeF</strong><span class="status status--live">w KsięgaI</span><p class="small muted">Wysyłka i odbiór faktur w Krajowym Systemie e-Faktur.</p></li>
+          <li><strong>SDK rezerwacji</strong><span class="status status--plan">w przygotowaniu</span><p class="small muted">Rezerwacje KsięgaI i Dalvo osadzane na stronie klienta.</p></li>
+        </ul>
+        <a class="link-arrow" href="#">Dokumentacja i zasoby<svg><use href="#i-arrow"/></svg></a>
+      </div>
+      <div>
+        <pre class="code" aria-label="Przykład konfiguracji klienta MCP"><code>{
+  <b>"mcpServers"</b>: {
+    <b>"ksiegai"</b>: {
+      <b>"url"</b>: "https://mcp.ksiegai.pl/mcp"
+    }
+  }
+}</code></pre>
+        <p class="micro muted" style="margin-top:var(--tn-space-3)">Adres z dokumentacji apps/mcp — do potwierdzenia przed publikacją.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="cennik" aria-labelledby="price-h">
+    <div class="container">
+      <div class="sect-head">
+        <h2 class="h2" id="price-h">Strony internetowe — cennik</h2>
+        <p class="muted body">Cena końcowa: sprzedawca korzysta ze zwolnienia z VAT (art. 113 ust. 1). Płatność jednorazowa albo w 10 ratach. Opieka po publikacji od 49 zł miesięcznie.</p>
+      </div>
+      <div class="pricing">
+        <div class="tier"><h3 class="h4">Start</h3><p class="tier__price">1 490 zł</p><p class="small muted">Jedna dopracowana strona, która zbiera telefony i zapytania.</p><ul role="list"><li><svg><use href="#i-check"/></svg>Strona główna z kontaktem</li><li><svg><use href="#i-check"/></svg>1 runda poprawek</li></ul><a class="btn btn--secondary" href="#">Wybieram Start</a></div>
+        <div class="tier tier--rec"><h3 class="h4">Firma <span class="status status--live" style="margin-left:var(--tn-space-2)">polecany</span></h3><p class="tier__price">2 990 zł</p><p class="small muted">Strona z podstronami usług i tekstami, które piszemy za Ciebie.</p><ul role="list"><li><svg><use href="#i-check"/></svg>Podstrony usług</li><li><svg><use href="#i-check"/></svg>Teksty od nas</li><li><svg><use href="#i-check"/></svg>2 rundy poprawek</li></ul><a class="btn btn--primary" href="#">Wybieram Firma</a></div>
+        <div class="tier"><h3 class="h4">Pro</h3><p class="tier__price">5 900 zł</p><p class="small muted">Rozbudowana strona z integracją i pracą nad widocznością.</p><ul role="list"><li><svg><use href="#i-check"/></svg>Integracja</li><li><svg><use href="#i-check"/></svg>Praca nad widocznością</li><li><svg><use href="#i-check"/></svg>3 rundy poprawek</li></ul><a class="btn btn--secondary" href="#">Wybieram Pro</a></div>
+      </div>
+      <p class="meta" style="margin-top:var(--tn-space-4)">Większy projekt albo system? <a href="#">Poproś o wycenę</a>. Pełne porównanie i dodatki w <a href="#">cenniku</a>.</p>
+    </div>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="proc-h">
+    <div class="container">
+      <h2 class="h2" id="proc-h" style="margin-bottom:var(--tn-space-8)">Jak pracujemy</h2>
+      <ol class="steps" role="list">
+        <li class="stack-2"><h3 class="h4">Rozmowa i zakres</h3><p class="small muted">Ustalamy cel, zakres i cenę. Dostajesz ofertę na piśmie.</p></li>
+        <li class="stack-2"><h3 class="h4">Projekt do akceptacji</h3><p class="small muted">Widzisz projekt przed wdrożeniem i zgłaszasz poprawki.</p></li>
+        <li class="stack-2"><h3 class="h4">Wdrożenie</h3><p class="small muted">Publikujemy na Twojej domenie. Domena i treści należą do Ciebie.</p></li>
+        <li class="stack-2"><h3 class="h4">Opieka</h3><p class="small muted">Aktualizacje, zmiany i rozwój w ramach wybranego planu.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container"><div class="cta">
+      <div class="stack-4"><h2 class="h1">Porozmawiajmy o Twojej firmie</h2><p class="lead">Opisz, czego potrzebujesz. Przygotujemy zakres i wycenę. Możesz też zadzwonić: +48 690 975 231.</p></div>
+      <div class="actions"><a class="btn btn--primary" href="#">Napisz do nas</a><a class="btn btn--secondary" href="tel:+48690975231">Zadzwoń</a></div>
+    </div></div>
+  </section>
+</main>
+
+<footer class="inverse ftr">
+  <div class="container">
+    <div class="ftr__cols">
+      <div class="stack-3"><a class="brand" href="#" style="color:var(--tn-text-inverse)"><img src="/public/brand/tovernet-mark-40.webp" alt="" width="24" height="24">Tovernet</a><p class="small muted">Strony internetowe, oprogramowanie i integracje dla firm.</p></div>
+      <div><h2>Usługi</h2><ul role="list"><li><a href="#">Strony dla firm</a></li><li><a href="#">Modernizacja</a></li><li><a href="#">Na zamówienie</a></li><li><a href="#">Cennik</a></li></ul></div>
+      <div><h2>Produkty</h2><ul role="list"><li><a href="#">KsięgaI</a></li><li><a href="#">Dalvo</a></li><li><a href="#">Tovernet Związki</a></li><li><a href="#">Dla deweloperów</a></li></ul></div>
+      <div><h2>Firma</h2><ul role="list"><li><a href="#">Realizacje</a></li><li><a href="#">Poradnik</a></li><li><a href="#">O nas</a></li><li><a href="#">Kontakt</a></li></ul></div>
+      <div><h2>Dokumenty</h2><ul role="list"><li><a href="#">Regulamin</a></li><li><a href="#">Polityka prywatności</a></li><li><a href="#">Umowa powierzenia</a></li><li><a href="#">Panel klienta</a></li></ul></div>
+    </div>
+    <div class="ftr__legal micro"><span>Tovernet Sp. z o.o., ul. Rafała Bratoszewskiego 1/92, 95-070 Aleksandrów Łódzki · KRS 0001211630 · NIP 7322228540 · REGON 543498784</span><span>PL · EN</span></div>
+  </div>
+</footer>
+</body>
+</html>

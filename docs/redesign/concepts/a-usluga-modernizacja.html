@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Modernizacja strony internetowej — koncepcja strony usługi | Tovernet</title>
+<link rel="stylesheet" href="/styles/tovernet-tokens.css">
+<link rel="stylesheet" href="concept-base.css">
+<style>
+/* Service page template in direction A. Same components as the homepage concept. */
+.crumbs { padding-top: var(--tn-space-6); }
+.crumbs ol { display: flex; flex-wrap: wrap; gap: var(--tn-space-2); list-style: none; padding: 0; font-size: var(--tn-type-small); color: var(--tn-text-tertiary); }
+.crumbs li + li::before { content: '/'; margin-right: var(--tn-space-2); }
+.crumbs a { color: var(--tn-text-secondary); }
+.hero { padding-block: var(--tn-space-8) var(--tn-space-9); }
+.hero .grid { align-items: center; }
+.hero__copy, .hero__media { grid-column: 1 / -1; }
+@media (min-width: 1024px) { .hero__copy { grid-column: 1 / span 6; } .hero__media { grid-column: 8 / -1; } }
+.note { font-size: var(--tn-type-small); color: var(--tn-text-secondary); border-left: 2px solid var(--tn-border-control); padding-left: var(--tn-space-3); }
+
+.sect-head { display: grid; gap: var(--tn-space-3); margin-bottom: var(--tn-space-8); max-width: 44rem; }
+.signs { display: grid; gap: 0 var(--tn-space-8); border-top: 1px solid var(--tn-border-default); }
+.signs li { display: grid; grid-template-columns: 20px 1fr; gap: var(--tn-space-3); padding-block: var(--tn-space-4); border-bottom: 1px solid var(--tn-border-default); }
+.signs svg { width: 20px; height: 20px; color: var(--tn-text-tertiary); margin-top: 2px; }
+@media (min-width: 840px) { .signs { grid-template-columns: 1fr 1fr; } }
+
+table { width: 100%; border-collapse: collapse; font-size: var(--tn-type-small); }
+th, td { text-align: left; vertical-align: top; padding: var(--tn-space-4) var(--tn-space-4) var(--tn-space-4) 0; border-bottom: 1px solid var(--tn-border-default); }
+thead th { color: var(--tn-text-tertiary); font-weight: var(--tn-weight-medium); border-bottom-color: var(--tn-text-primary); }
+tbody th { font-weight: var(--tn-weight-semibold); width: 30%; }
+@media (max-width: 599px) { thead { display: none; } tbody tr { display: grid; padding-block: var(--tn-space-3); border-bottom: 1px solid var(--tn-border-default); } tbody th, tbody td { border: 0; padding: 2px 0; width: auto; } }
+
+.scopes { display: grid; border: 1px solid var(--tn-border-default); border-radius: var(--tn-radius-lg); background: var(--tn-bg-surface); overflow: hidden; }
+.scope { padding: var(--tn-space-6); display: flex; flex-direction: column; gap: var(--tn-space-3); border-bottom: 1px solid var(--tn-border-default); }
+.scope:last-child { border-bottom: 0; }
+.scope ul { padding-left: 1.1em; font-size: var(--tn-type-small); color: var(--tn-text-secondary); }
+.scope ul li + li { margin-top: var(--tn-space-1); }
+.scope__price { margin-top: auto; padding-top: var(--tn-space-4); border-top: 1px solid var(--tn-border-subtle); font-size: var(--tn-type-small); font-weight: var(--tn-weight-medium); }
+@media (min-width: 840px) { .scopes { grid-template-columns: repeat(3, 1fr); } .scope { border-bottom: 0; border-right: 1px solid var(--tn-border-default); } .scope:last-child { border-right: 0; } }
+
+.steps { display: grid; gap: var(--tn-space-5) var(--tn-gutter); padding: 0; list-style: none; }
+.steps li { border-top: 2px solid var(--tn-text-primary); padding-top: var(--tn-space-4); }
+.steps .meta { margin-bottom: var(--tn-space-1); }
+@media (min-width: 840px) { .steps { grid-template-columns: repeat(5, 1fr); } }
+
+.split { display: grid; gap: var(--tn-space-8) var(--tn-gutter); align-items: center; }
+@media (min-width: 1024px) { .split { grid-template-columns: 1fr 1fr; } }
+
+.faq { border-top: 1px solid var(--tn-border-default); max-width: 52rem; }
+.faq details { border-bottom: 1px solid var(--tn-border-default); }
+.faq summary { display: flex; justify-content: space-between; align-items: center; gap: var(--tn-space-4); min-height: 56px; padding-block: var(--tn-space-3); cursor: pointer; font-weight: var(--tn-weight-semibold); list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary svg { flex: none; width: 20px; height: 20px; transition: transform var(--tn-duration-base) var(--tn-ease-standard); }
+.faq details[open] summary svg { transform: rotate(180deg); }
+.faq details p { padding-bottom: var(--tn-space-5); color: var(--tn-text-secondary); max-width: var(--tn-measure); }
+
+.cta { display: grid; gap: var(--tn-space-6); padding-top: var(--tn-space-8); border-top: 2px solid var(--tn-text-primary); }
+@media (min-width: 1024px) { .cta { grid-template-columns: 1fr auto; align-items: end; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 8v5M12 16h.01"/></symbol>
+</svg>
+<a class="skip" href="#main">Przejdź do treści</a>
+<div class="concept-note">Koncepcja strony usługi w kierunku A — makieta do akceptacji. Bezpłatna analiza wymaga decyzji podatkowej przed uruchomieniem (zob. docs/services).</div>
+<header class="hdr">
+  <div class="container hdr__in">
+    <a class="brand" href="#"><img src="/public/brand/tovernet-mark-40.webp" alt="" width="24" height="24">Tovernet</a>
+    <nav class="nav" aria-label="Główna">
+      <button type="button" aria-expanded="false">Usługi<svg><use href="#i-chev"/></svg></button>
+      <button type="button" aria-expanded="false">Produkty<svg><use href="#i-chev"/></svg></button>
+      <button type="button" aria-expanded="false">Branże<svg><use href="#i-chev"/></svg></button>
+      <a href="#">Realizacje</a>
+      <a href="#">Dla deweloperów</a>
+      <a href="#">Cennik</a>
+    </nav>
+    <div class="hdr__end">
+      <a class="btn btn--secondary btn--sm hdr__login" href="#">Panel klienta</a>
+      <a class="btn btn--primary btn--sm" href="#">Porozmawiajmy</a>
+      <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false"><svg><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <nav class="container crumbs" aria-label="Ścieżka"><ol><li><a href="#">Tovernet</a></li><li><a href="#">Usługi</a></li><li aria-current="page">Modernizacja strony</li></ol></nav>
+  <section class="hero">
+    <div class="container grid">
+      <div class="hero__copy stack-6">
+        <h1 class="h1">Modernizacja strony internetowej bez utraty tego, co już działa</h1>
+        <p class="lead">Odświeżamy wygląd, wymieniamy przestarzałą technologię i przejmujemy obsługę strony. Zachowujemy treści, adresy i pozycje w wyszukiwarce, a domena i dostępy zostają przy Tobie.</p>
+        <div class="actions"><a class="btn btn--primary" href="#analiza">Zamów analizę strony</a><a class="btn btn--secondary" href="#zakres">Zobacz zakres</a></div>
+        <p class="note">Analiza obecnej strony jest bezpłatna. Robimy ją, bo chcemy zaproponować wdrożenie — decyzja należy do Ciebie.</p>
+      </div>
+      <figure class="hero__media"><div class="shot"><div class="shot__bar"><i></i><i></i><i></i><span>hodowlagryfinyork.pl</span></div><img src="/public/portfolio/gryfin-york.webp" width="1200" height="750" alt="Strona Gryfin York po przeniesieniu ze starego WordPressa"></div><figcaption class="meta">Gryfin York: przenieśliśmy treści i zdjęcia ze starego WordPressa i zbudowaliśmy nową stronę z panelem.</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="signs-h">
+    <div class="container">
+      <div class="sect-head"><h2 class="h2" id="signs-h">Kiedy modernizacja ma sens</h2><p class="muted">Jeśli rozpoznajesz dwie lub więcej z tych sytuacji, warto przyjrzeć się stronie.</p></div>
+      <ul class="signs" role="list">
+        <li><svg><use href="#i-dot"/></svg><span>Strona źle wygląda albo trudno jej używać na telefonie.</span></li>
+        <li><svg><use href="#i-dot"/></svg><span>Nie możesz samodzielnie zmienić cen, zdjęć ani godzin otwarcia.</span></li>
+        <li><svg><use href="#i-dot"/></svg><span>Nie wiesz, kto ma dostęp do domeny i hostingu, albo nie masz go Ty.</span></li>
+        <li><svg><use href="#i-dot"/></svg><span>Wygląd strony nie pasuje już do firmy po zmianie nazwy lub oferty.</span></li>
+        <li><svg><use href="#i-dot"/></svg><span>Strona długo się ładuje albo działa na nieaktualnym oprogramowaniu.</span></li>
+        <li><svg><use href="#i-dot"/></svg><span>Klienci nie mogą zarezerwować wizyty ani zapłacić online.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="keep-h">
+    <div class="container">
+      <div class="sect-head"><h2 class="h2" id="keep-h">Co zachowujemy</h2><p class="muted">Modernizacja zaczyna się od spisu tego, co już pracuje dla firmy.</p></div>
+      <table>
+        <thead><tr><th scope="col">Element</th><th scope="col">Jak go chronimy</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Treści i zdjęcia</th><td>Przenosimy je na nową stronę; zmieniamy tylko to, co uzgodnisz.</td></tr>
+          <tr><th scope="row">Adresy podstron</th><td>Zostawiamy te same adresy. Gdy adres musi się zmienić, ustawiamy przekierowanie 301 ze starego na nowy.</td></tr>
+          <tr><th scope="row">Widoczność w Google</th><td>Sprawdzamy indeksowanie przed i po przełączeniu. Nie gwarantujemy pozycji — ograniczamy ryzyko ich utraty.</td></tr>
+          <tr><th scope="row">Domena i poczta</th><td>Domena pozostaje Twoją własnością. Przy zmianie DNS nie przerywamy działania poczty.</td></tr>
+          <tr><th scope="row">Formularze i integracje</th><td>Przenosimy formularze, mapy i narzędzia, z których korzystasz, albo wskazujemy lepsze zamienniki.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section section--subtle" id="zakres" aria-labelledby="scope-h">
+    <div class="container">
+      <div class="sect-head"><h2 class="h2" id="scope-h">Trzy zakresy modernizacji</h2><p class="muted">Zakres i cenę ustalamy po analizie strony. Jeśli nowa strona mieści się w pakiecie z cennika, obowiązuje cena pakietu.</p></div>
+      <div class="scopes">
+        <div class="scope"><h3 class="h3">Odświeżenie</h3><p class="small muted">Nowy wygląd na obecnej technologii.</p><ul><li>Układ i typografia dopasowane do telefonów</li><li>Aktualizacja identyfikacji wizualnej</li><li>Poprawki szybkości i dostępności</li></ul><p class="scope__price">wycena po analizie</p></div>
+        <div class="scope"><h3 class="h3">Przebudowa</h3><p class="small muted">Nowa strona z przeniesieniem treści.</p><ul><li>Migracja treści, zdjęć i adresów</li><li>Mapa przekierowań 301</li><li>Panel do samodzielnej edycji</li></ul><p class="scope__price">wg pakietu Firma (2 990 zł) lub Pro (5 900 zł), albo wycena</p></div>
+        <div class="scope"><h3 class="h3">Przejęcie obsługi</h3><p class="small muted">Bierzemy odpowiedzialność za działającą stronę.</p><ul><li>Uporządkowanie dostępów i kont</li><li>Kopie zapasowe i aktualizacje</li><li>Przeniesienie hostingu, gdy to potrzebne</li></ul><p class="scope__price">opieka od 49 zł / mies.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="proc-h">
+    <div class="container">
+      <div class="sect-head"><h2 class="h2" id="proc-h">Jak przebiega modernizacja</h2></div>
+      <ol class="steps">
+        <li><p class="meta">Etap 1</p><h3 class="h4">Analiza</h3><p class="small muted">Spis podstron, treści, dostępów i integracji.</p></li>
+        <li><p class="meta">Etap 2</p><h3 class="h4">Plan</h3><p class="small muted">Zakres, cena i mapa adresów do akceptacji.</p></li>
+        <li><p class="meta">Etap 3</p><h3 class="h4">Wdrożenie na kopii</h3><p class="small muted">Nowa strona powstaje obok działającej.</p></li>
+        <li><p class="meta">Etap 4</p><h3 class="h4">Przełączenie</h3><p class="small muted">Przekierowania, DNS, kontrola indeksowania.</p></li>
+        <li><p class="meta">Etap 5</p><h3 class="h4">Opieka</h3><p class="small muted">Aktualizacje i zmiany w wybranym planie.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section--subtle" aria-labelledby="keep2-h">
+    <div class="container split">
+      <div class="stack-4"><span class="status status--plan">w przygotowaniu</span><h2 class="h2" id="keep2-h">Nie musisz wymieniać dobrej strony</h2><p class="muted body">Jeśli strona działa, możemy dodać do niej rezerwacje wizyt z KsięgaI — także na WordPressie. Twoi klienci rezerwują na Twojej stronie, a Ty prowadzisz kalendarz w jednym miejscu.</p><a class="link-arrow" href="#">Rezerwacje na istniejącej stronie<svg width="16" height="16"><use href="#i-arrow"/></svg></a></div>
+      <div class="note">Moduł rezerwacji na stronach zewnętrznych jest w przygotowaniu. Do czasu wdrożenia pokazujemy go tylko na wersji demonstracyjnej, wyraźnie oznaczonej.</div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-h">
+    <div class="container">
+      <div class="sect-head"><h2 class="h2" id="faq-h">Pytania</h2></div>
+      <div class="faq">
+        <details open><summary>Czy stracę pozycje w Google?<svg><use href="#i-chev"/></svg></summary><p>Każda zmiana strony niesie ryzyko. Ograniczamy je, zachowując adresy, ustawiając przekierowania 301 i sprawdzając indeksowanie po przełączeniu. Nie obiecujemy konkretnych pozycji.</p></details>
+        <details><summary>Czy muszę zmienić hosting?<svg><use href="#i-chev"/></svg></summary><p>Nie zawsze. Zmianę proponujemy, gdy obecny hosting ogranicza bezpieczeństwo, szybkość albo Twoją kontrolę nad stroną.</p></details>
+        <details><summary>Kto będzie właścicielem domeny i treści?<svg><use href="#i-chev"/></svg></summary><p>Ty. Domena należy do Twojej firmy, a eksport treści zapewnia regulamin.</p></details>
+        <details><summary>Czy podajecie hasła w formularzu?<svg><use href="#i-chev"/></svg></summary><p>Nie prosimy o hasła w formularzach ani e-mailem. Dostęp przekazujesz przez zaproszenie w panelu dostawcy, po podpisaniu umowy.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="analiza">
+    <div class="container"><div class="cta">
+      <div class="stack-4"><h2 class="h1">Sprawdźmy Twoją stronę</h2><p class="lead">Podaj adres strony. Przygotujemy analizę tego, co widać publicznie, i propozycję zakresu. Bez haseł i bez zobowiązań.</p></div>
+      <div class="actions"><a class="btn btn--primary" href="#">Zamów analizę</a><a class="btn btn--secondary" href="tel:+48690975231">Zadzwoń</a></div>
+    </div></div>
+  </section>
+</main>
+
+<footer class="inverse ftr">
+  <div class="container">
+    <div class="ftr__cols">
+      <div class="stack-3"><a class="brand" href="#" style="color:var(--tn-text-inverse)"><img src="/public/brand/tovernet-mark-40.webp" alt="" width="24" height="24">Tovernet</a><p class="small muted">Strony internetowe, oprogramowanie i integracje dla firm.</p></div>
+      <div><h2>Usługi</h2><ul role="list"><li><a href="#">Strony dla firm</a></li><li><a href="#">Modernizacja</a></li><li><a href="#">Cennik</a></li></ul></div>
+      <div><h2>Produkty</h2><ul role="list"><li><a href="#">KsięgaI</a></li><li><a href="#">Dalvo</a></li><li><a href="#">Tovernet Związki</a></li></ul></div>
+      <div><h2>Firma</h2><ul role="list"><li><a href="#">Realizacje</a></li><li><a href="#">O nas</a></li><li><a href="#">Kontakt</a></li></ul></div>
+      <div><h2>Dokumenty</h2><ul role="list"><li><a href="#">Regulamin</a></li><li><a href="#">Prywatność</a></li><li><a href="#">Panel klienta</a></li></ul></div>
+    </div>
+    <div class="ftr__legal micro"><span>Tovernet Sp. z o.o. · KRS 0001211630 · NIP 7322228540 · REGON 543498784</span><span>PL · EN</span></div>
+  </div>
+</footer>
+</body>
+</html>
