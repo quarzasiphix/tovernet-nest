@@ -69,3 +69,8 @@ Free eligible public profiles and association member registry access. Paid white
 
 ## Local responsibilities — Tovernet Nest
 Keep this repo the marketing/sales surface, not another application backend. Plan separate Tover Breeders and Tover Beauty landing pages, demo sites, lead forms, pricing experiments and SEO content in appropriate locales. Position white-label sites/booking widgets, CMS, optional SEO analytics and managed SEO as shared offerings. Link to KsięgaI/Dalvo, Anemalo and Związki where appropriate; no claims of live functionality or customer endorsements without verification. Preserve existing brand/i18n and offer commitments. Start with Gryfin and proposed Bartek pilots; technical capability lives in the owning apps.
+
+
+## Tover Beauty booking SDK rollout (2026-12-23)
+
+See the [website booking and directory delivery checklist](sales/TOVER_BEAUTY_BOOKING_INTEGRATION.md). Integrate the shared KsięgaI/Dalvo booking SDK into client websites and offer an opt-in free public business profile; measure directory discovery separately from direct bookings. Keep marketing claims and customer package benefits aligned with verified functionality.
