@@ -3,7 +3,7 @@ import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import {
-  ArrowRight, PawPrint, Building2, Truck, Calculator, Receipt, Plane, FileCheck, Sparkles, Facebook, ShieldCheck, Lightbulb,
+  ArrowRight, PawPrint, Building2, Truck, Calculator, Receipt, FileCheck, Sparkles, ShieldCheck, Lightbulb,
 } from 'lucide-react';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
@@ -20,8 +20,8 @@ export async function generateMetadata({ params: { locale } }: { params: { local
       ? 'Dedykowane Systemy i Strony Internetowe Dla Każdej Branży | TOVERNET'
       : 'Custom Websites & Systems For Any Industry | TOVERNET',
     description: isPolish
-      ? 'Strony internetowe, panele klientów i dedykowane systemy — od zgodności z KSeF po licencjonowaną logistykę, hodowców i organizacje kynologiczne. Realne projekty, realna odpowiedzialność.'
-      : 'Websites, client portals, and dedicated systems — from KSeF compliance to licensed logistics, breeders, and kennel clubs. Real projects, real accountability.',
+      ? 'Strony internetowe, panele klientów i dedykowane systemy — od zgodności z KSeF po systemy dla hodowców i organizacji kynologicznych. Realne projekty, realna odpowiedzialność.'
+      : 'Websites, client portals, and dedicated systems — from KSeF compliance to systems for breeders and kennel clubs. Real projects, real accountability.',
     keywords: isPolish
       ? ['dedykowane systemy dla firm', 'strony i systemy dla branży zwierzęcej', 'integracja KSeF', 'oprogramowanie dla hodowców psów', 'panel administracyjny hodowla', 'systemy dla związków kynologicznych']
       : ['custom business software', 'websites for the animal industry', 'KSeF integration', 'dog breeder software', 'kennel admin panel', 'kennel club systems'],
@@ -257,7 +257,7 @@ export default function Home({ params: { locale } }: { params: { locale: string 
               </p>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-8">
+            <div className="max-w-3xl mx-auto">
               {/* KsięgaI */}
               <div className="group relative bg-gradient-to-br from-ksiegai-900/40 to-purple-900/40 border border-ksiegai-500/30 rounded-3xl p-10 hover-lift magical-glow overflow-hidden">
                 <div className="absolute top-0 right-0 w-64 h-64 bg-ksiegai-500/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
@@ -293,42 +293,7 @@ export default function Home({ params: { locale } }: { params: { locale: string 
                 </div>
               </div>
 
-              {/* GlobalPet Transport */}
-              <div className="group relative bg-gradient-to-br from-globalpet-900/40 to-green-900/40 border border-globalpet-500/30 rounded-3xl p-10 hover-lift magical-glow-green overflow-hidden">
-                <div className="absolute top-0 right-0 w-64 h-64 bg-globalpet-500/10 rounded-full blur-3xl -mr-32 -mt-32"></div>
-                <div className="relative z-10">
-                  <div className="flex items-center gap-3 mb-6">
-                    <PawPrint className="h-10 w-10 text-globalpet-400" />
-                    <Plane className="h-10 w-10 text-green-400" />
-                  </div>
-                  <h3 className="text-3xl font-bold text-white mb-4">
-                    {t('verticals.globalPet.title')}
-                  </h3>
-                  <div className="inline-block px-3 py-1 bg-globalpet-500/20 border border-globalpet-400/30 rounded-full mb-6">
-                    <span className="text-globalpet-300 text-sm font-semibold">{t('verticals.globalPet.badge')}</span>
-                  </div>
-                  <p className="text-gray-300 mb-6 text-lg leading-relaxed">
-                    {t('verticals.globalPet.description')}
-                  </p>
-                  <ul className="space-y-3 mb-8 text-gray-400">
-                    {t.raw('verticals.globalPet.features').map((feature: string, i: number) => (
-                      <li key={i} className="flex items-start gap-2">
-                        <ArrowRight className="h-5 w-5 text-globalpet-400 flex-shrink-0 mt-0.5" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <a
-                    href="https://www.facebook.com/share/194QgDs1Nu/"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 bg-globalpet-gradient text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity"
-                  >
-                    <Facebook className="h-5 w-5" />
-                    {t('verticals.globalPet.facebookCta')}
-                  </a>
-                </div>
-              </div>
+
             </div>
           </div>
         </div>
@@ -377,7 +342,7 @@ export default function Home({ params: { locale } }: { params: { locale: string 
         </div>
       </section>
 
-      <SiteFooter locale={locale} />
+      <SiteFooter locale={locale} hidePetTransport />
     </div>
   );
 }
