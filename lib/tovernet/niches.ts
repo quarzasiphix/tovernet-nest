@@ -7,7 +7,7 @@ import { CONSTRUCTION_VARIANTS } from './construction';
 // tovernet.offer_path() in the KsięgaI database.
 
 /** Construction landing keys, plus the keys of the niches in lib/tovernet/niches/. */
-export type NicheKey = 'budowlane' | 'elektrycy' | 'hydraulicy' | 'wykonczenia' | 'drogowe' | (string & {});
+export type NicheKey = 'budowlane' | 'elektrycy' | 'hydraulicy' | 'wykonczenia' | 'drogowe' | 'specjalistyczne' | (string & {});
 
 export type Niche = {
   key: NicheKey;
@@ -105,6 +105,21 @@ export const NICHES: Niche[] = [
       ['Obszar działania', 'Region pracy jasno na stronie.'],
     ],
     faq: [['Czy strona może zawierać listę sprzętu?', 'Tak, przygotujemy sekcję z parkiem maszynowym na podstawie danych od Ciebie.'], ...COMMON_FAQ],
+  },
+  {
+    key: 'specjalistyczne', path: '/strony-dla-firm-specjalistycznych/', variant: 'specialist', label: 'Roboty specjalistyczne',
+    title: 'Strony internetowe dla firm robót specjalistycznych | Tovernet',
+    description: 'Strona dla firmy robót specjalistycznych: dekarstwo, rozbiórki, rusztowania, izolacje. Konkretny zakres prac i zapytanie o wycenę z telefonu.',
+    h1: 'Strona dla firmy robót specjalistycznych, która od razu mówi, jaki zakres prac wykonujesz',
+    intro: 'Dachy, rozbiórki, rusztowania, izolacje, podwykonawstwo dla generalnych wykonawców. Klient i kierownik budowy chcą szybko sprawdzić, czy robisz dokładnie ten zakres i gdzie pracujesz. Tak projektujemy strony dla firm specjalistycznych.',
+    sample: { display_name: 'Przykładowe Roboty Specjalistyczne', legal_name: 'Przykładowe Roboty Specjalistyczne sp. z o.o.', city: 'Poznań' },
+    needs: [
+      ['Dokładny zakres zamiast ogólników', 'Wypisujemy prace, które naprawdę wykonujesz, żeby nie przychodziły zapytania spoza Twojej specjalizacji.'],
+      ['Zlecenia prywatne i podwykonawstwo', 'Inaczej mówimy do właściciela domu, inaczej do firmy budowlanej szukającej podwykonawcy.'],
+      ['Zapytanie z konkretami', 'Formularz prosi o rodzaj prac, lokalizację i termin, żeby łatwiej było umówić oględziny i wycenić.'],
+      ['Obszar działania i telefon', 'Region pracy jasno na stronie, numer klikalny na każdym ekranie telefonu.'],
+    ],
+    faq: [['Czy wpiszecie moje uprawnienia i ubezpieczenie?', 'Tak, jeśli je masz i podasz szczegóły. Nie wpisujemy uprawnień, certyfikatów ani polis, których nie potwierdzisz.'], ...COMMON_FAQ],
   },
 ];
 

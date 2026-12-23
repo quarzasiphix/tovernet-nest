@@ -80,9 +80,9 @@ export default function ConstructionSite({ company, variant, embedded = false }:
       </header>
 
       <section className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-14 md:grid-cols-2 md:py-24">
-        <div>
+        <div className="min-w-0">
           <p style={{ color: t.accent }} className="mb-4 text-sm font-bold uppercase tracking-[0.18em]">{v.trade}</p>
-          <Title className={`text-4xl leading-[1.05] md:text-6xl ${light ? 'font-semibold tracking-tight' : 'font-black uppercase tracking-tight'}`}>
+          <Title className={`break-words text-3xl leading-[1.05] sm:text-4xl md:text-6xl ${light ? 'font-semibold tracking-tight' : 'font-black uppercase tracking-tight'}`}>
             {v.headline(city)}
           </Title>
           <p style={{ color: t.muted }} className="mt-6 max-w-md text-lg leading-relaxed">{v.lead}</p>

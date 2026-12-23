@@ -48,7 +48,7 @@ export function primaryNav(locale: Locale): NavItem[] {
       { href: '/pl/system-dla-zakladow-pogrzebowych/', label: 'Zakłady pogrzebowe' },
       { href: '/pl/zwiazki-kynologiczne/', label: 'Związki i stowarzyszenia' },
       { href: '/pl/hodowcy/', label: 'Hodowcy' },
-      { href: '/cennik/#branze', label: 'Wszystkie branże' },
+      { href: '/strony-dla/', label: 'Wszystkie branże' },
     ] }] },
     { key: 'work', label: 'Realizacje', href: '/pl/projekty/' },
     { key: 'dev', label: 'Dla deweloperów', href: '/pl/dla-deweloperow/' },

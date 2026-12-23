@@ -56,6 +56,7 @@ export function generateSitemapEntries(): MetadataRoute.Sitemap {
   }
 
   // Polish-only niche landing pages, outside the locale tree.
+  entries.push({ url: `${SITE_URL}/strony-dla/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 });
   for (const niche of NICHES) {
     entries.push({ url: `${SITE_URL}${niche.path}`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.9 });
   }
