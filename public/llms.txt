@@ -27,7 +27,7 @@ Every canonical page in the sitemap has a Markdown (`index.md`) and JSON (`index
 - [Beauty salons](https://tovernet.online/strony-dla-salonow-kosmetycznych/index.md), [hair salons](https://tovernet.online/strony-dla-fryzjerow/index.md), [spa](https://tovernet.online/strony-dla-gabinetow-masazu-i-spa/index.md): new site, modernisation, or booking without replacing the current site
 - [Funeral homes: websites and systems](https://tovernet.online/pl/system-dla-zakladow-pogrzebowych/index.md)
 - [Breeders](https://tovernet.online/pl/hodowcy/index.md)
-- Other industries: see the industry list on [the pricing page](https://tovernet.online/cennik/index.md)
+- [All industry templates](https://tovernet.online/strony-dla/index.md): every website template (35+ industries) with a link to its page, including [specialist construction trades](https://tovernet.online/strony-dla-firm-specjalistycznych/index.md)
 
 ## Products (status checked 2026-12-23)
 - [KsięgaI](https://tovernet.online/pl/produkty/ksiegai/index.md): available. Invoicing, KSeF, revenue ledger, company profile and online booking for small Polish businesses. Own site: https://www.ksiegai.pl/llms.txt

@@ -54,7 +54,7 @@ const COPY = {
       ['Salony kosmetyczne i beauty', 'Strona, oferta usług, rezerwacje', '/strony-dla-salonow-kosmetycznych/'],
       ['Zakłady pogrzebowe', 'Strona, nekrologi, klepsydry', '/pl/system-dla-zakladow-pogrzebowych/'],
       ['Związki i stowarzyszenia', 'Członkowie, rejestry, opłaty', '/pl/zwiazki-kynologiczne/'],
-      ['Wszystkie branże', 'Ponad 30 branż z gotowym zakresem strony', '/cennik/#branze'],
+      ['Wszystkie branże', 'Ponad 30 branż z gotowym zakresem strony', '/strony-dla/'],
     ],
     priceH: 'Strony internetowe: cennik',
     priceLead: (inst: boolean) => `Ceny końcowe: sprzedawca korzysta ze zwolnienia podmiotowego z VAT (art. 113 ust. 1 ustawy o VAT).${inst ? ' Płatność jednorazowa albo w ratach.' : ''}`,

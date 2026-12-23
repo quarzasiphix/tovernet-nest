@@ -112,6 +112,14 @@ Tasks are checkable only with evidence. Stop at approval/production boundaries.
 - [x] Dev server: PL-only pages no longer export `dynamicParams = false` (Next 14.2 dev throws "missing generateStaticParams" with `output: export`); static export still emits only `pl` (verified: no `out/en/uslugi`, no `out/pl/projekty/ksiegai`).
 - [ ] `/cennik/` returns 404 under `next dev` (middleware rewrite, pre-existing; works in the static export).
 
+## Industry hub (2026-12-23)
+
+- [x] `/strony-dla/` hub: all 35 industry templates in 8 groups, thumbnails captured from each page's fictional sample (`public/templates/`, regenerate with `scripts/capture-templates.mjs`), ItemList JSON-LD, in sitemap and `llms.txt`; nav and homepage "Wszystkie branże" point here (was `/cennik/#branze`). Visual QA 6/6 OK.
+- [x] `/strony-dla-firm-specjalistycznych/` for the construction `specialist` variant (PKD 43.x not covered by other trades).
+- [x] Construction sample hero no longer overflows at 320px (also fixed on `/strony-dla-firm-drogowych/`).
+- [ ] KsięgaI dependency: `tovernet.offer_path()` still maps `specialist` to `/strony-dla-firm-budowlanych/`; change it in a KsięgaI migration so new specialist offers open the new page (offers render correctly on either page meanwhile).
+- [ ] Dev only: `/cennik/` 404s under `next dev` unless `NEXT_PUBLIC_TOVERNET_SELF_SERVICE=1` is set in `.env.local`.
+
 ## Remaining after the first implementation PR (2026-12-23)
 
 - [ ] EN versions of the new PL-only pages (`lib/sitemap-entries.ts` `PL_ONLY_ROUTES`; header EN nav points to existing EN pages meanwhile).
