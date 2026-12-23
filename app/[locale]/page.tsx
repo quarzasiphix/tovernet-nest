@@ -1,9 +1,10 @@
 import { kennelClubHref } from '@/lib/kennel-club-paths';
+import { funeralHref } from '@/lib/funeral-solution';
 import type { Metadata } from 'next';
 import { useTranslations } from 'next-intl';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import {
-  ArrowRight, PawPrint, Building2, Truck, Calculator, Receipt, FileCheck, Sparkles, ShieldCheck, Lightbulb, Globe,
+  ArrowRight, PawPrint, Building2, Flower2, Calculator, Receipt, FileCheck, Sparkles, ShieldCheck, Lightbulb, Globe,
 } from 'lucide-react';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
@@ -108,14 +109,14 @@ export default function Home({ params: { locale } }: { params: { locale: string 
               </a>
 
               <a
-                href={`/${locale}#contact`}
-                className="group relative bg-gradient-to-br from-globalpet-900/30 to-green-900/20 border border-globalpet-500/20 rounded-2xl p-8 hover-lift magical-glow-green overflow-hidden block"
+                href={funeralHref(locale)}
+                className="group relative bg-gradient-to-br from-amber-900/30 to-stone-900/30 border border-amber-500/20 rounded-2xl p-8 hover-lift magical-glow-amber overflow-hidden block"
               >
-                <Truck className="h-10 w-10 text-globalpet-400 mb-4" />
-                <h3 className="text-2xl font-bold text-white mb-3">{t('paths.animalIndustry.title')}</h3>
-                <p className="text-gray-300 mb-6 leading-relaxed">{t('paths.animalIndustry.description')}</p>
-                <span className="inline-flex items-center gap-2 text-globalpet-400 font-semibold group-hover:gap-3 transition-all">
-                  {t('paths.animalIndustry.cta')}
+                <Flower2 className="h-10 w-10 text-amber-400 mb-4" />
+                <h3 className="text-2xl font-bold text-white mb-3">{t('paths.funeralHomes.title')}</h3>
+                <p className="text-gray-300 mb-6 leading-relaxed">{t('paths.funeralHomes.description')}</p>
+                <span className="inline-flex items-center gap-2 text-amber-400 font-semibold group-hover:gap-3 transition-all">
+                  {t('paths.funeralHomes.cta')}
                   <ArrowRight className="h-5 w-5" />
                 </span>
               </a>
