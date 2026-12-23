@@ -58,6 +58,24 @@ for (const url of urls) {
         return r.width > 0 && r.right > width + 1 && cs.position !== 'fixed' && !el.closest('[data-qa-allow-overflow], pre, .tabs');
       }).slice(0, 5).map((el) => `${el.tagName.toLowerCase()}.${[...el.classList].join('.')}`);
       if (wide.length) out.blocking.push(`elements past the right edge: ${wide.join(', ')}`);
+      // The shared brand link must remain horizontal and inside the sticky header.
+      const logo = document.querySelector('.tn-hdr .tn-site-logo, .tn-hdr .tn-brand');
+      if (logo) {
+        const mark = logo.querySelector('img');
+        const wordmark = logo.querySelector('span');
+        const header = logo.closest('.tn-hdr').getBoundingClientRect();
+        const bounds = logo.getBoundingClientRect();
+        if (bounds.top < header.top - 1 || bounds.bottom > header.bottom + 1) {
+          out.blocking.push('header logo extends outside the header');
+        }
+        if (mark && wordmark) {
+          const icon = mark.getBoundingClientRect();
+          const word = wordmark.getBoundingClientRect();
+          if (word.left < icon.right - 1 || Math.abs((icon.top + icon.bottom - word.top - word.bottom) / 2) > 1) {
+            out.blocking.push('header logo and wordmark are not horizontally aligned');
+          }
+        }
+      }
       const h1 = document.querySelectorAll('h1').length;
       if (h1 !== 1) out.blocking.push(`expected one h1, found ${h1}`);
       let prev = 0;
