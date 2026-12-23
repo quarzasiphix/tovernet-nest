@@ -51,14 +51,13 @@ export default function ServisKamienicaProject({ params: { locale } }: { params:
           <p className="text-xl text-gray-300 max-w-3xl mb-8">{c.subtitle}</p>
           <a href="https://serviskamienica.com" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 bg-amber-400 text-slate-950 font-semibold rounded-lg px-6 py-3">{c.visit}<ArrowUpRight className="w-5 h-5" /></a>
         </section>
-        <section className="rounded-2xl overflow-hidden border border-white/10 bg-[#152b35] mb-16 p-8 md:p-12">
-          <p className="text-amber-400 font-bold tracking-widest text-xs mb-8">SERVIS KAMIENICA · ŁÓDŹ</p>
-          <div className="grid md:grid-cols-2 gap-10 items-center">
-            <div><p className="text-3xl md:text-5xl font-bold leading-tight">Dbamy o budynki. Na każdej wysokości.</p><p className="text-gray-300 mt-4">Prace alpinistyczne, rynny, elewacje i obsługa nieruchomości.</p></div>
-            <div aria-hidden="true" className="grid grid-cols-3 gap-3 border border-white/20 p-5 rounded-lg">{Array.from({length: 9}, (_, i) => <div key={i} className="h-16 border border-amber-400/50 rounded-t-full" />)}</div>
-          </div>
-          <p className="text-gray-400 text-xs mt-8">{locale === 'pl' ? 'Prezentacja kierunku wizualnego projektu' : 'Illustration of the project’s visual direction'}</p>
-        </section>
+        <figure className="mb-16">
+          <a href="https://serviskamienica.com" target="_blank" rel="noopener noreferrer" className="block rounded-2xl overflow-hidden border border-white/10">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/portfolio/servis-kamienica.webp" width={1200} height={750} alt={locale === 'pl' ? 'Strona główna serviskamienica.com na komputerze' : 'serviskamienica.com homepage on a desktop'} className="w-full h-auto" />
+          </a>
+          <figcaption className="text-gray-400 text-xs mt-3">{locale === 'pl' ? 'Strona główna, zrzut z 23.12.2026' : 'Homepage, captured 23 Dec 2026'}</figcaption>
+        </figure>
         <section className="max-w-3xl mb-16"><h2 className="text-3xl font-bold mb-4">{c.aboutTitle}</h2><p className="text-gray-300 text-lg leading-relaxed">{c.about}</p></section>
         <section className="mb-16"><h2 className="text-3xl font-bold mb-6">{c.scopeTitle}</h2><ul className="grid sm:grid-cols-2 gap-4">{c.features.map(feature => <li key={feature} className="flex items-start gap-3 p-5 bg-white/5 rounded-xl border border-white/10"><CheckCircle2 className="w-5 h-5 text-amber-400 shrink-0" /><span>{feature}</span></li>)}</ul></section>
         <section className="max-w-3xl mb-16"><h2 className="text-3xl font-bold mb-4">{c.approachTitle}</h2><p className="text-gray-300 text-lg leading-relaxed">{c.approach}</p></section>

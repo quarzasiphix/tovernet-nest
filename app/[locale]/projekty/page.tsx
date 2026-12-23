@@ -11,8 +11,7 @@ import {
 } from '@/lib/tovernet/portfolio';
 
 /**
- * Work index. Content comes only from lib/tovernet/portfolio.ts (verified entries) plus
- * Servis Kamienica, which was already published on this page. No outcomes or figures.
+ * Work index. Content comes only from lib/tovernet/portfolio.ts (verified entries). No outcomes or figures.
  */
 
 // Live site did not answer on 2026-12-23. Its case study stays reachable; recheck before listing.
@@ -42,7 +41,6 @@ const COPY = {
     ctaLead: 'Opisz firmę i to, czego potrzebujesz. Zaproponujemy zakres i cenę.',
     ctaBtn: 'Porozmawiajmy',
     ctaAlt: 'Zobacz cennik',
-    servis: { name: 'Servis Kamienica', category: 'Firma budowlana i obsługa nieruchomości', summary: 'Strona dla firmy wykonującej prace alpinistyczne i obsługę nieruchomości: katalog usług, oferta dla zarządców i kontakt w sprawie wyceny.' },
   },
   en: {
     title: 'Our work: websites and systems for businesses | Tovernet',
@@ -66,7 +64,6 @@ const COPY = {
     ctaLead: 'Tell us about your business and what you need. We will propose a scope and price.',
     ctaBtn: 'Get in touch',
     ctaAlt: 'See pricing',
-    servis: { name: 'Servis Kamienica', category: 'Construction and property services', summary: 'A website for a rope-access and property maintenance company: service catalogue, offer for property managers and quotation enquiries.' },
   },
 } as const;
 
@@ -129,7 +126,6 @@ export default function ProjectsPage({ params: { locale: raw } }: { params: { lo
     '@context': 'https://schema.org', '@type': 'ItemList', name: c.h1,
     itemListElement: [
       ...caseStudies.map((p) => ({ name: p.name, url: `https://tovernet.online${evidenceHref(p.caseStudy!, locale)}/` })),
-      { name: c.servis.name, url: `https://tovernet.online/${locale}/projekty/servis-kamienica/` },
     ].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
   };
 
@@ -150,17 +146,6 @@ export default function ProjectsPage({ params: { locale: raw } }: { params: { lo
         <SectHead id="sites-h" title={c.sitesH} lead={c.sitesLead} />
         <div className="tn-cases">
           {sites.map((p) => <WorkCard key={p.slug} p={p} locale={locale} />)}
-          <article className="tn-case tn-work tn-work--text">
-            <div className="tn-case__body tn-stack-2">
-              <p className="tn-meta">{c.servis.category}</p>
-              <h3 className="tn-h3">{c.servis.name}</h3>
-              <p className="tn-muted">{c.servis.summary}</p>
-            </div>
-            <div className="tn-actions" style={{ alignItems: 'center' }}>
-              <LinkArrow href={`/${locale}/projekty/servis-kamienica/`}>{c.caseStudy}</LinkArrow>
-              <a className="tn-link-arrow" href="https://serviskamienica.com" rel="noopener">serviskamienica.com<ArrowUpRight aria-hidden="true" /></a>
-            </div>
-          </article>
         </div>
       </Section>
 
