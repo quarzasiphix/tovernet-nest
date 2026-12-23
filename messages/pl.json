@@ -122,17 +122,17 @@
   },
   "verticals": {
     "title": "Produkty TOVERNET",
-    "subtitle": "Nie tylko projektujemy infrastrukturę dla innych — te systemy sami prowadzimy na co dzień, pod realną presją prawną i operacyjną.",
+    "subtitle": "Nasze własne marki i platformy — od zarządzania firmą po cyfrowe rozwiązania dla organizacji i branży zwierzęcej. Projektujemy je, rozwijamy i utrzymujemy sami.",
     "ksiegai": {
-      "title": "Infrastruktura Finansowa",
-      "badge": "Systemy Gotowe na KSeF",
-      "description": "Przykład infrastruktury pod presją regulacyjną. Centralny rejestr biznesowy: dokumenty, decyzje, role i finanse w jednej audytowalnej strukturze.",
+      "title": "KsięgaI",
+      "badge": "Faktury, KSeF i zarządzanie firmą",
+      "description": "Platforma biznesowa dla polskich przedsiębiorców — faktury, dokumenty, rozliczenia i zarządzanie firmą w jednym miejscu.",
       "features": [
-        "Warstwa uzgadniania dokumentów przed KSeF",
-        "Zweryfikowana sieć firm",
-        "Pełna ścieżka audytu i zgodność"
+        "Fakturowanie i integracja z KSeF",
+        "Dokumenty, płatności i rozliczenia",
+        "Zarządzanie firmą i uprawnieniami"
       ],
-      "cta": "Odwiedź KsięgaI"
+      "cta": "Poznaj KsięgaI"
     },
     "globalPet": {
       "title": "Licencjonowane Operacje Logistyczne",
@@ -145,6 +145,39 @@
       ],
       "cta": "Wkrótce",
       "facebookCta": "Obserwuj na Facebooku"
+    },
+    "dalvo": {
+      "title": "Dalvo",
+      "badge": "Międzynarodowa platforma biznesowa",
+      "description": "Międzynarodowa marka KsięgaI, oparta na wspólnym silniku i danych, z lokalnymi modułami dla różnych jurysdykcji.",
+      "features": [
+        "Jedno konto w obu markach",
+        "Faktury, dokumenty i zarządzanie firmą",
+        "Moduły dla Polski, USA i Holandii rozwijane etapami"
+      ],
+      "cta": "Poznaj Dalvo"
+    },
+    "associations": {
+      "title": "Tovernet Związki",
+      "badge": "SaaS dla organizacji hodowlanych",
+      "description": "Platforma do cyfrowego zarządzania związkami kynologicznymi i organizacjami hodowlanymi — od rejestrów po współpracę z hodowcami.",
+      "features": [
+        "Rejestry zwierząt, hodowców i miotów",
+        "Rodowody i weryfikacja dokumentów QR",
+        "Panel hodowcy i integracja z KsięgaI Pay"
+      ],
+      "cta": "Poznaj Tovernet Związki"
+    },
+    "anemalo": {
+      "title": "Anemalo",
+      "badge": "Europejski ekosystem dla zwierząt",
+      "description": "Rozwijana platforma łącząca hodowców, fundacje, adopcje i społeczność w jednym cyfrowym ekosystemie.",
+      "features": [
+        "Profile hodowli i wyszukiwanie zwierząt",
+        "Adopcje, fundacje i społeczność",
+        "Wspólny gateway API i obsługa wielu języków"
+      ],
+      "cta": "Poznaj Anemalo"
     }
   },
   "engagement": {
