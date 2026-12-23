@@ -4,8 +4,9 @@ import { Section, SectHead, Crumbs, crumbsJsonLd, JsonLd, LinkArrow } from '@/co
 import { plMetadata, plOnlyParams } from '@/lib/site/page';
 import { SELLER } from '@/lib/seller';
 
-export const generateStaticParams = plOnlyParams;
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return plOnlyParams();
+}
 
 export const metadata = plMetadata('/o-nas/', 'O nas: Tovernet Sp. z o.o. | strony, oprogramowanie, produkty',
   'Tovernet Sp. z o.o. z Aleksandrowa Łódzkiego buduje strony internetowe, oprogramowanie na zamówienie i własne produkty: KsięgaI, Dalvo i Tovernet Związki. Dane rejestrowe i zasady pracy.');

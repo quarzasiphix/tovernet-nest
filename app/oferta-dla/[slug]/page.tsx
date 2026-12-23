@@ -6,7 +6,6 @@ import { QUOTES } from '@/lib/tovernet/quotes/registry';
 
 // Personal offers (ksiegai docs/plans/tovernet/30-custom-offers.md). Unlisted: unguessable slug,
 // noindex, not in the sitemap. Static export: one page per entry in QUOTES.
-export const dynamicParams = false;
 
 export function generateStaticParams() {
   return Object.keys(QUOTES).map((slug) => ({ slug }));

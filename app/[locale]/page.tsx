@@ -145,15 +145,15 @@ export default async function Home({ params: { locale } }: { params: { locale: L
 
       <Section id="solutions" tone="subtle" labelledBy="paths-h">
         <SectHead id="paths-h" title={c.pathsH} lead={c.pathsLead} />
-        <div className="tn-paths tn-paths--4">
+        <ul className="tn-plain tn-paths tn-paths--4">
           {c.paths.map((p) => (
-            <a key={p.a} className="tn-path" href={p.href}>
+            <li key={p.a}><a className="tn-path" href={p.href}>
               <span className="tn-path__q">{p.q}</span>
               <span className="tn-path__a">{p.a}</span>
               <span className="tn-path__meta"><span>{p.meta(from)}</span><ArrowRight aria-hidden="true" /></span>
-            </a>
+            </a></li>
           ))}
-        </div>
+        </ul>
       </Section>
 
       <Section labelledBy="eco-h">

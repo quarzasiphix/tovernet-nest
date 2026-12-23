@@ -1,25 +1,45 @@
 # Tovernet
 
-> Tovernet sp. z o.o. develops digital infrastructure, websites and business software. Public information is available in Polish and English.
+> Tovernet sp. z o.o. (Poland) builds technology for businesses: company websites, its own software products, dedicated business systems and integrations with tools a company already uses. One team from design to maintenance. Public information is in Polish, with selected pages in English.
 
-## Public content
-- [Language index (Markdown)](https://tovernet.online/index.md)
-- [Language index (JSON)](https://tovernet.online/index.json)
-- [Polish home](https://tovernet.online/pl/)
-- [English home](https://tovernet.online/en/)
+Every canonical page in the sitemap has a Markdown (`index.md`) and JSON (`index.json`) companion generated from the same exported HTML, e.g. https://tovernet.online/pl/uslugi/index.md.
+
+## Start here
+- [Polish home](https://tovernet.online/pl/index.md): what Tovernet does, where to start, products, case studies, prices
+- [English home](https://tovernet.online/en/index.md)
+- [Services overview](https://tovernet.online/pl/uslugi/index.md)
+- [Website pricing](https://tovernet.online/cennik/index.md): Start, Firma and Pro packages, monthly care plans, add-ons
+- [Products overview](https://tovernet.online/pl/produkty/index.md): products with their current availability status
+- [Case studies](https://tovernet.online/pl/projekty/index.md)
+- [Contact](https://tovernet.online/pl/kontakt/index.md)
+- [About and company data](https://tovernet.online/pl/o-nas/index.md)
 - [Sitemap](https://tovernet.online/sitemap.xml)
 
-## Products
-- [Tovernet Związki (Polish)](https://tovernet.online/pl/zwiazki-kynologiczne/) — association registry, pedigrees, breeders, finance and optional online payments through KsięgaI Pay.
-- [Tovernet Associations](https://tovernet.online/en/association-management-software/) — membership organization software and assisted implementation; workflows beyond kennel clubs are scoped individually.
-- [Tovernet Associations (Kennel clubs)](https://tovernet.online/en/kennel-club-software/) — specialized kennel club solution.
-- [Tovernet Associations (Dutch)](https://tovernet.online/nl/stamboek-software/) — stamboeksoftware voor rasverenigingen en kattenclubs.
-- [Tovernet Związki pricing and scope (Markdown)](https://tovernet.online/pl/zwiazki-kynologiczne/index.md)
-- [Tovernet Związki (JSON)](https://tovernet.online/pl/zwiazki-kynologiczne/index.json)
-- [Websites for breeders](https://tovernet.online/pl/hodowcy/)
-- [POK early adopter case study](https://tovernet.online/pl/projekty/pokiu/)
-- [KsięgaI](https://www.ksiegai.pl/llms.txt) — Polish business and invoicing software.
-- [Dalvo](https://dalvo.work/llms.txt) — international sister brand.
+## Services
+- [Company websites](https://tovernet.online/strony-dla-firm/index.md): new website in a fixed-price package (Start, Firma, Pro), orderable online
+- [Website modernisation](https://tovernet.online/pl/modernizacja-strony-internetowej/index.md): refresh (quoted individually) or rebuild (package price when the scope fits), keeping content, URLs and search visibility; works with existing WordPress sites
+- [Website takeover and migration](https://tovernet.online/pl/przejecie-obslugi-strony/index.md): domain, hosting and access put in order; quoted individually
+- [Custom business software](https://tovernet.online/pl/oprogramowanie-na-zamowienie/index.md): client panels, registries, industry systems, process automation; quoted individually
+- [Integrations with an existing website](https://tovernet.online/pl/integracje/index.md): booking, payments and KsięgaI invoicing next to a site the customer already has, with per-feature status
+- Branding and logo design are offered as an add-on to a website project.
+
+## Websites by industry
+- [Beauty salons](https://tovernet.online/strony-dla-salonow-kosmetycznych/index.md), [hair salons](https://tovernet.online/strony-dla-fryzjerow/index.md), [spa](https://tovernet.online/strony-dla-gabinetow-masazu-i-spa/index.md): new site, modernisation, or booking without replacing the current site
+- [Funeral homes: websites and systems](https://tovernet.online/pl/system-dla-zakladow-pogrzebowych/index.md)
+- [Breeders](https://tovernet.online/pl/hodowcy/index.md)
+- Other industries: see the industry list on [the pricing page](https://tovernet.online/cennik/index.md)
+
+## Products (status checked 2026-12-23)
+- [KsięgaI](https://tovernet.online/pl/produkty/ksiegai/index.md): available. Invoicing, KSeF, revenue ledger, company profile and online booking for small Polish businesses. Own site: https://www.ksiegai.pl/llms.txt
+- KsięgaI Pay: available inside Tovernet products only. Online payments; the payment operator is Stripe, Tovernet is not a bank or payment institution.
+- [Dalvo](https://tovernet.online/pl/produkty/dalvo/index.md): early access. International brand of KsięgaI on the same platform and account. Own site: https://dalvo.work/llms.txt
+- [Tovernet Związki](https://tovernet.online/pl/zwiazki-kynologiczne/index.md): first implementations, sales-led. Membership, breeding, registry, applications and fees for associations. English: [association software](https://tovernet.online/en/association-management-software/index.md), [kennel clubs](https://tovernet.online/en/kennel-club-software/index.md). Dutch: [stamboeksoftware](https://tovernet.online/nl/stamboek-software/index.md)
+
+## Developers
+- [Developer page](https://tovernet.online/pl/dla-deweloperow/index.md): MCP server for KsięgaI (preview; requires OAuth sign-in), KSeF in KsięgaI (available), booking embed for external sites (in preparation), public API/SDK (planned)
 
 ## Representation and limitations
-Canonical public pages listed in the sitemap may have index.md and index.json companions generated from the same exported HTML. Private offers, account areas and demo data are excluded. Subscription limits and quoted prices are subject to agreed terms; payment processing and onboarding are separate. Do not treat demo values as production metrics. No write actions or private APIs are offered by these representations.
+- Status labels mean: available, early access / first implementations, preview, in preparation, planned. Do not describe preview, in-preparation or planned items as available.
+- Prices on the pricing page come from the published catalogue and are final prices; the seller uses the Polish small-business VAT exemption (art. 113 ust. 1). Modernisation, takeover and custom software are quoted individually; quotes and payment terms are agreed per customer.
+- Sample sites shown on industry pages use fictional companies and are excluded from the Markdown/JSON companions. Do not treat sample or demo values as customer data or production metrics.
+- Private offers, checkout, client panel and account areas are excluded. These representations offer no write actions or private APIs.

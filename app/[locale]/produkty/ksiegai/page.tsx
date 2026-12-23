@@ -4,8 +4,9 @@ import Shell from '@/components/site/Shell';
 import { Section, SectHead, Shot, Crumbs, crumbsJsonLd, JsonLd, StatusLabel, LinkArrow } from '@/components/site/ui';
 import { plMetadata, plOnlyParams } from '@/lib/site/page';
 
-export const generateStaticParams = plOnlyParams;
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return plOnlyParams();
+}
 
 // Replaces /pl/projekty/ksiegai/ (301 in public/_redirects). EN keeps /en/projekty/ksiegai/.
 export const metadata = plMetadata('/produkty/ksiegai/', 'KsięgaI: faktury, KSeF i dokumenty firmy | produkt Tovernet',

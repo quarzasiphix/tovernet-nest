@@ -6,8 +6,9 @@ import { plMetadata, plOnlyParams } from '@/lib/site/page';
 import { sitePricing, zl } from '@/lib/site/pricing';
 import { SELF_SERVICE_SITE } from '@/lib/tovernet/selfService';
 
-export const generateStaticParams = plOnlyParams;
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return plOnlyParams();
+}
 
 export const metadata = plMetadata('/uslugi/', 'Usługi: strony internetowe, modernizacja, oprogramowanie, integracje | Tovernet',
   'Strony internetowe dla firm w pakietach, modernizacja i przejęcie obsługi stron, oprogramowanie na zamówienie, integracje i stała opieka. Jeden zespół od projektu po utrzymanie.');

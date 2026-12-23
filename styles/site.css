@@ -376,3 +376,4 @@ a.tn-node:hover { border-color: var(--tn-text-primary); }
 .tn-menu a strong { flex-wrap: wrap; column-gap: var(--tn-space-2); row-gap: 0; }
 .tn-menu a strong .tn-status { white-space: nowrap; }
 @media (max-width: 599px) { .tn-sample { margin-inline: calc(-1 * var(--tn-margin)); border-radius: 0; border-inline: 0; } }
+.tn-paths > li { display: grid; }

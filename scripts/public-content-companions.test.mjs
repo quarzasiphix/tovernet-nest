@@ -52,3 +52,11 @@ test('Tovernet excludes demo content and routes absent from sitemap',t=>{
  assert.equal(existsSync(path.join(f.dir,'unsitemap/index.json')),false);
  assert.equal(existsSync(path.join(f.dir,'pl/oferta/private/index.json')),false);
 });
+
+test('adjacent inline elements keep a word boundary',t=>{
+ const f=fixture(t);
+ f.html('pl/index.html','/pl','<a href="/x"><span>Nowa strona</span><span>Pakiet ze stroną</span><strong>od 1 490 zł</strong></a><p>Cena <strong>149</strong> zł</p>');
+ f.sitemap(['/pl']); generate(f.dir,origin);
+ const md=f.read('pl/index.md');
+ assert.match(md,/Nowa strona Pakiet ze stroną \*\*od 1 490 zł\*\*/);assert.match(md,/Cena \*\*149\*\* zł/);
+});

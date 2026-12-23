@@ -5,8 +5,9 @@ import { Section, SectHead, Shot, Crumbs, crumbsJsonLd, JsonLd, StatusLabel, Lin
 import { plMetadata, plOnlyParams } from '@/lib/site/page';
 import { PRODUCTS, statusText } from '@/lib/site/status';
 
-export const generateStaticParams = plOnlyParams;
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return plOnlyParams();
+}
 
 export const metadata = plMetadata('/produkty/', 'Produkty Tovernet: KsięgaI, KsięgaI Pay, Dalvo, Tovernet Związki',
   'Oprogramowanie, które Tovernet rozwija i utrzymuje: KsięgaI do faktur i KSeF, płatności KsięgaI Pay, międzynarodowe Dalvo i Tovernet Związki dla organizacji członkowskich. Z aktualnym statusem dostępności.');

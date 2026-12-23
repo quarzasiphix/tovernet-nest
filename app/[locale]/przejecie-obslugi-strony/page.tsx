@@ -7,8 +7,9 @@ import { plMetadata, plOnlyParams } from '@/lib/site/page';
 import { SELLER } from '@/lib/seller';
 import { ArrowRight } from 'lucide-react';
 
-export const generateStaticParams = plOnlyParams;
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return plOnlyParams();
+}
 
 const PATH = '/przejecie-obslugi-strony';
 export const metadata = plMetadata(`${PATH}/`, 'Przejęcie obsługi strony internetowej i migracja hostingu | Tovernet',

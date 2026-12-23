@@ -5,8 +5,9 @@ import LeadForm from '@/components/site/LeadForm';
 import { plMetadata, plOnlyParams } from '@/lib/site/page';
 import { SELLER } from '@/lib/seller';
 
-export const generateStaticParams = plOnlyParams;
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return plOnlyParams();
+}
 
 export const metadata = plMetadata('/kontakt/', 'Kontakt | Tovernet', `Napisz albo zadzwoń: ${SELLER.phone}, ${SELLER.email}. ${SELLER.name}, ${SELLER.street}, ${SELLER.postal} ${SELLER.city}.`);
 

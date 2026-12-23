@@ -5,8 +5,9 @@ import { plMetadata, plOnlyParams } from '@/lib/site/page';
 import type { Status } from '@/lib/site/status';
 import { SELLER } from '@/lib/seller';
 
-export const generateStaticParams = plOnlyParams;
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return plOnlyParams();
+}
 
 export const metadata = plMetadata('/dla-deweloperow/', 'Dla deweloperów: serwer MCP KsięgaI, KSeF, integracje | Tovernet',
   'Interfejsy, na których działają produkty Tovernet: serwer MCP KsięgaI (podgląd), KSeF w KsięgaI i rezerwacje na stronach klientów (w przygotowaniu). Każdy zasób ma status.');

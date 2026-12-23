@@ -67,8 +67,9 @@ export async function generateMetadata({ params: { locale } }: Props): Promise<M
 }
 
 // Polish version moved to /pl/produkty/… (301 in public/_redirects); only English is exported here.
-export const generateStaticParams = () => [{ locale: 'en' }];
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return [{ locale: 'en' }];
+}
 
 export default function DalvoCaseStudy({ params: { locale } }: Props) {
   unstable_setRequestLocale(locale);

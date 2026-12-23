@@ -7,8 +7,9 @@ import { plMetadata, plOnlyParams } from '@/lib/site/page';
 import { sitePricing, zl } from '@/lib/site/pricing';
 import { SELLER } from '@/lib/seller';
 
-export const generateStaticParams = plOnlyParams;
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return plOnlyParams();
+}
 
 const PATH = '/modernizacja-strony-internetowej';
 export const metadata = plMetadata(`${PATH}/`, 'Modernizacja strony internetowej bez utraty treści i pozycji | Tovernet',

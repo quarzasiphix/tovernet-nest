@@ -6,8 +6,9 @@ import { plMetadata, plOnlyParams } from '@/lib/site/page';
 import { SELLER } from '@/lib/seller';
 import type { Status } from '@/lib/site/status';
 
-export const generateStaticParams = plOnlyParams;
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return plOnlyParams();
+}
 
 const PATH = '/integracje';
 export const metadata = plMetadata(`${PATH}/`, 'Integracje z istniejącą stroną: rezerwacje, płatności, faktury | Tovernet',

@@ -6,8 +6,9 @@ import LeadForm from '@/components/site/LeadForm';
 import { plMetadata, plOnlyParams } from '@/lib/site/page';
 import { SELLER } from '@/lib/seller';
 
-export const generateStaticParams = plOnlyParams;
-export const dynamicParams = false;
+export function generateStaticParams() {
+  return plOnlyParams();
+}
 
 const PATH = '/oprogramowanie-na-zamowienie';
 export const metadata = plMetadata(`${PATH}/`, 'Oprogramowanie na zamówienie i automatyzacja dla firm | Tovernet',

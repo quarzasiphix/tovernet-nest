@@ -85,7 +85,8 @@ export default function NichePage({ nicheKey }: { nicheKey: NicheKey }) {
         <section aria-label="Przykładowa strona" className="tn-section" style={{ paddingTop: 0 }}>
           <div className="tn-container">
             <p className="tn-meta" style={{ marginBottom: 'var(--tn-space-3)' }}>Przykład z fikcyjną firmą:</p>
-            <div className="tn-sample">
+            {/* Fictional sample company: excluded from index.md/index.json for AI agents. */}
+            <div className="tn-sample" data-agent-exclude="">
               <ConceptSite company={{ ...niche.sample, krs: null }} variant={niche.variant} embedded />
             </div>
           </div>

@@ -21,9 +21,9 @@ export default function BeautyPaths({ nicheKey }: { nicheKey: string }) {
           <h2 id="paths-h" className="tn-h2">Od czego zacząć</h2>
           <p className="tn-lead">Nie musisz zmieniać wszystkiego naraz. Wybierz to, co pasuje do salonu dzisiaj.</p>
         </div>
-        <div className="tn-paths tn-paths--3">
+        <ul className="tn-plain tn-paths tn-paths--3">
           {paths.map((p, i) => (
-            <a key={p.a} className="tn-path" href={p.href}>
+            <li key={p.a}><a className="tn-path" href={p.href}>
               <span className="tn-path__q">{p.q}</span>
               <span className="tn-path__a">{p.a}</span>
               <span className="tn-small tn-muted">{p.d}</span>
@@ -36,9 +36,9 @@ export default function BeautyPaths({ nicheKey }: { nicheKey: string }) {
                   : <span>{p.meta}</span>}
                 <ArrowRight aria-hidden="true" />
               </span>
-            </a>
+            </a></li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

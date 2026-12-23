@@ -102,6 +102,15 @@ Tasks are checkable only with evidence. Stop at approval/production boundaries.
 - [ ] `scripts/visual-qa.mjs` at 320/375/768/1024/1440/1920 (+384) with 0 blocking findings; manual checklist `.claude/skills/tovernet-design/checklists/visual-qa.md`; screenshots in the PR.
 - [ ] Implementation review checklist passed; claims traced to sources.
 
+## AI search / agent readability (2026-12-23)
+
+- [x] `public/llms.txt` rewritten for the new IA: services, industries, products with dated status labels, developer page, pricing and limitation rules; every linked `index.md` verified to exist after `npm run build`.
+- [x] Companion converter keeps a word boundary between adjacent inline elements (card links no longer merge words); test added (`npm run test:public-content`: 5/5).
+- [x] Fictional sample sites on industry pages marked `data-agent-exclude` (not in `index.md`/`index.json`).
+- [x] Situation cards (homepage, beauty) are lists, so each path is one Markdown item.
+- [x] Dev server: PL-only pages no longer export `dynamicParams = false` (Next 14.2 dev throws "missing generateStaticParams" with `output: export`); static export still emits only `pl` (verified: no `out/en/uslugi`, no `out/pl/projekty/ksiegai`).
+- [ ] `/cennik/` returns 404 under `next dev` (middleware rewrite, pre-existing; works in the static export).
+
 ## Remaining after the first implementation PR (2026-12-23)
 
 - [ ] EN versions of the new PL-only pages (`lib/sitemap-entries.ts` `PL_ONLY_ROUTES`; header EN nav points to existing EN pages meanwhile).
