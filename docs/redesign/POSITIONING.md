@@ -32,12 +32,12 @@ How they connect (the story every page tells):
 | KsięgaI | Dostępny | ksiegai.pl live; operator credit "Księgai tworzy i prowadzi Tovernet sp. z o.o." | Spelling decision D3 |
 | KsięgaI Pay | Dostępny w produktach Tovernet | Live 2026-11-20 for Związki payments (KsięgaI Pay plan) | Never describe as a bank or licensed payment institution; Stripe is the processor |
 | Dalvo | Wczesny dostęp | dalvo.work, operator credit | Country capabilities differ; disclose |
-| Tovernet Związki | Dostępny (Free plan published; first customer WZHZ in onboarding) | Commits 8e0e73d, 9c2fe36 on main | Need demo-data screenshots; confirm WZHZ may be named publicly |
+| Tovernet Związki | **Pierwsze wdrożenia** (founder decision 2026-12-23) | Landing, pricing and demo live; sales-led ("Omów wdrożenie"); first customer in onboarding | Customer is not named publicly; relabel "Dostępny" once a customer runs on it; demo-data screenshots still needed |
 | Tovernet Beauty (working name) | Koncepcja / w przygotowaniu | PR #7 plans | Name not final; no public product page until booking SDK pilot works |
 | Public booking on KsięgaI profiles | Dostępne (na profilu KsięgaI) | Deployed 2026-12-09 (ksiegai-public-booking) | Embed on external sites = not yet |
 | Booking SDK / widget for external sites | W przygotowaniu | KsięgaI 18-booking-sdk-directory.md (draft) | Package names are proposals |
 | Business directory (KsięgaI/Dalvo) | Dostępny jako katalog; bez obietnic ruchu | KsięgaI community directory routes | Never imply marketplace-level demand |
-| MCP server | Dostępny (do potwierdzenia publicznie) | `apps/mcp`, OAuth, `mcp.ksiegai.pl/mcp` | Verify public availability and plan limits before listing |
+| MCP server | **Podgląd** (2026-12-23) | `mcp.ksiegai.pl/mcp` → 401 without token, OAuth metadata 200 | Listed on `/pl/dla-deweloperow/` as preview; confirm plan limits/public terms before "Dostępny" |
 | Public API | Częściowo (agents OpenAPI) | gateway `agentsOpenapi.ts` | List only documented endpoints |
 | KSeF SDK | Nie opublikowany | none found | Roadmap only |
 | POKIU | Client system (not a product) | case study, demo-data screenshots | Independent from Związki |

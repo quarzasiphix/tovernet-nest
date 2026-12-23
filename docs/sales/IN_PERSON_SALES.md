@@ -1,7 +1,7 @@
 # In-person sales: the website as a sales presentation (Galaxy S23 Ultra)
 
 Date: 2026-12-23 · Status: requirements for the website side. Engine (quote, contract, signature,
-Tap to Pay, CRM) is owned by KsięgaI — canonical plan ksef-ai `docs/sales/MOBILE_WEBSITE_SALES_PLAN.md`
+Tap to Pay, CRM) is owned by KsięgaI — canonical plan formerly in the retired ksef-ai repo (`docs/sales/MOBILE_WEBSITE_SALES_PLAN.md`); its home in quarzasiphix/ksiegai is to be confirmed — do not open ksef-ai
 (proposed, not implemented). Shared catalogue/checkout: `WEBSITE_CHECKOUT_INTEGRATION.md`.
 
 ## 1. What exists today vs what is planned
@@ -47,8 +47,10 @@ prices tabular; demo links in same tab with "Wróć do oferty"; works offline-to
 fallback text, never fake success); presentation mode = normal site (no separate sales app in
 tovernet-nest).
 
-## 5. Founder decisions
+## 5. Founder decisions (2026-12-23)
 
-S1 deferred-payment policy and wording · S2 QR link expiry · S3 which demo sites are approved for
-showing in meetings · S4 whether the KsięgaI sales mode or the website self-service is the default
-close in Polish meetings until signature/Tap to Pay ship.
+- **S1** Deferred payment, including 0 zł upfront, is an optional B2B arrangement negotiated per deal. It is never the default public price and never appears on public pages.
+- **S2** QR offer links support expiry and revocation; proposed offer-access period: 7 days. Authentication tokens (panel login, invite links) follow their own secure lifecycle and are not extended by offer access.
+- **S3** Approved demo list: still open.
+- **S4** Preferred close: personalised offer, agreement review, then signing and payment according to the agreed terms. Unimplemented steps (on-phone signature, Tap to Pay) are not simulated; until they exist the close uses the existing offer link and checkout.
+- Website rebuilds use Start/Firma/Pro when the scope fits; refreshes and takeovers are quoted individually; branding/rebranding is an additional service.

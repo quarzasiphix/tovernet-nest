@@ -6,20 +6,23 @@ This is the **only** TODO list for the Tovernet website redesign, its services p
 sales work. Backend work is tracked in the owning repos (links in "Dependencies"); do not duplicate it here.
 Tasks are checkable only with evidence. Stop at approval/production boundaries.
 
-## Decisions needed from the founder (blocking items marked ⛔)
+## Founder decisions (approved 2026-12-23)
 
-- [ ] ⛔ D1 Visual direction: A "Struktura" (recommended), B "Platforma", C "Ścieżki" — [VISUAL_DIRECTIONS.md](VISUAL_DIRECTIONS.md)
-- [ ] ⛔ D2 Homepage H1 line
-- [ ] ⛔ D3 Official product spelling: "KsięgaI" vs "Księgai" (legibility: capital I reads as l)
-- [ ] D4 Flat logo variant replacing the purple gradient mark
-- [ ] D5 Typeface (Inter recommended)
-- [ ] D6 Keep "Baza wiedzy / O nas / Kontakt" out of the top bar (recommended) or add them
-- [ ] D7 Move `/pl/projekty/ksiegai|dalvo` to `/pl/produkty/*` with 301 (recommended) or keep
-- [ ] D8 May WZHZ be named publicly as a Związki customer? Is Tovernet Związki shown as "Dostępny"?
-- [ ] D9 Is MCP (`mcp.ksiegai.pl/mcp`) public and listable on the developer hub?
-- [ ] P1 Rebuild priced by package when scope fits (modernisation page) · P2 refresh/takeover pricing model · P3 standalone rebranding offer
-- [ ] ⛔ (assessment launch) Tax adviser answer on art. 113 ust. 13 / free assessment — [FREE_INFRASTRUCTURE_ASSESSMENT.md §8](../services/FREE_INFRASTRUCTURE_ASSESSMENT.md)
-- [ ] S1–S4 In-person sales: deferred-payment policy, QR expiry, approved demos, default close — [IN_PERSON_SALES.md §5](../sales/IN_PERSON_SALES.md)
+- [x] D1 Direction A "Struktura" as the design system, with direction C's ecosystem map and customer-situation cards where they help (homepage, beauty landing).
+- [x] D2 Homepage H1: "Budujemy technologię dla biznesu." Supporting copy names websites, software products, dedicated business systems and integrations.
+- [x] D3 Keep the "KsięgaI" spelling for now; no ecosystem-wide rebrand. (Known: Inter renders the capital I like a lowercase l; revisit separately.)
+- [x] D4 Flat variant of the existing logo: `public/brand/tovernet-mark-flat.svg` (single indigo, four nodes, one filled). Designer polish optional.
+- [x] D5 Inter (already self-hosted).
+- [x] D6 Six-item desktop navigation; Baza wiedzy, O nas, Kontakt in the footer, mobile sheet and contextual links.
+- [x] D7 `/pl/produkty/` routes approved with permanent redirects from `/pl/projekty/ksiegai|dalvo` (SEO equity kept).
+- [x] D8 WZHZ is **not** named publicly. Tovernet Związki is labelled "Pierwsze wdrożenia" (early), not "Dostępny": production has landing, pricing and demo, sales are "Omów wdrożenie", first customer in onboarding (checked 2026-12-23). Relabel only after a customer runs on it.
+- [x] D9 MCP and the developer platform are shown with available / preview / planned labels. MCP = "Podgląd": `mcp.ksiegai.pl/mcp` answers 401 and OAuth metadata 200 (2026-12-23); plan limits and public terms not confirmed.
+- [x] P1 Website rebuilds use Start/Firma/Pro when the scope fits · P2 refreshes and takeovers are quoted individually · P3 branding/rebranding is an additional service.
+- [x] S1 Deferred payment, including 0 zł upfront, is an optional negotiated B2B arrangement only, never the public price.
+- [x] S2 QR offer links: expiry and revocation, proposed offer-access period 7 days; authentication tokens keep their own secure lifecycle (separate from offer access).
+- [x] S4 Preferred in-person close: personalised offer, agreement review, then signing/payment per the agreed terms. Never simulate unimplemented functionality.
+- [ ] ⛔ Free technical assessment stays behind a launch gate until the tax treatment is reviewed (art. 113 ust. 13 VAT) — [FREE_INFRASTRUCTURE_ASSESSMENT.md §8](../services/FREE_INFRASTRUCTURE_ASSESSMENT.md). Public pages say "wycena", never "bezpłatna analiza".
+- [ ] S3 Approved demo list for in-person sales — [IN_PERSON_SALES.md §5](../sales/IN_PERSON_SALES.md)
 
 ## P0 — audit and direction
 
@@ -30,28 +33,32 @@ Tasks are checkable only with evidence. Stop at approval/production boundaries.
 - [x] Positioning, IA/route map with preservation rules. Evidence: [POSITIONING.md](POSITIONING.md), [INFORMATION_ARCHITECTURE.md](INFORMATION_ARCHITECTURE.md).
 - [x] Identify published catalogue terms and offer/QR workflow gaps. Evidence: AUDIT §4, [IN_PERSON_SALES.md](../sales/IN_PERSON_SALES.md) §1.
 - [x] Separate implementation branch from current main; old redesign untouched.
-- [ ] ⛔ Founder selects direction (D1–D3). **Nothing below starts before this.**
-- [ ] Re-verify `portfolio.ts` entries and statuses (last verified 2026-11-16) before porting.
+- [x] Founder selected direction A + C elements (2026-12-23).
+- [x] Re-verified client credits 2026-12-23: nekrolog-lodz.com/tovernet, hodowlagryfinyork.pl/tovernet, klepsydra.nekrolog-lodz.com/tovernet answer and name Tovernet. **kolorowapasja.pl did not answer** (connection failed) — not featured on new pages; recheck before using. `VERIFIED_ON` in `portfolio.ts` left at 2026-11-16 until the full registry is rechecked.
 
 ## P0 — sales-ready foundation (after approval)
 
-- [ ] Import `styles/tovernet-tokens.css` in `app/globals.css`; build `components/site/` (header with menus + mobile sheet, footer from `SELLER`, container, section, list row, product block, screenshot frame, pricing table, status, FAQ, form). Old components untouched until pages switch.
-- [ ] Port from `feat/site-redesign-self-start` (file-by-file, not merge): `lib/tovernet/portfolio.ts` + test, credibility drawer logic, `ProjectPreview` behaviour, `?pakiet=` preselect, Anemalo noindex; StartFlow only after confirming `tovernetStart.request` is deployed.
-- [ ] Homepage in approved direction; trim mobile length (target ≤ 8 screens at 390px).
-- [ ] `/cennik/` mobile-first comparison (catalogue-driven; instalments, care plans, VAT line).
-- [ ] Beauty landing: upgrade `/strony-dla-salonow-kosmetycznych/` with three paths; siblings cross-linked; demo labelled.
-- [ ] Services hub + `/strony-dla-firm/` upgrade + `/pl/modernizacja-strony-internetowej/` ([WEBSITE_MODERNIZATION.md](../services/WEBSITE_MODERNIZATION.md)).
-- [ ] Contact page + form states; consent banner restyled as compact bottom sheet.
+- [x] Tokens + `styles/site.css` imported in `app/layout.tsx`; `components/site/` built: Header (dropdowns, Escape/outside-click close, mobile sheet with scroll lock), Footer (full `SELLER_BLOCK`, DSA report link, cookie settings), Shell, ui primitives (Section, SectHead, Shot, Faq, Crumbs, Cta, JsonLd, StatusLabel), Cases, EcosystemMap, PricingTiers, LeadForm, BeautyPaths. Legacy `SiteNav`/`SiteFooter` now render the new header/footer on every older page. Interaction test (Playwright): menus hidden by default, open/close by click, Escape returns focus, outside click closes, sheet locks scroll and closes on Escape.
+- [x] Ported `lib/tovernet/portfolio.ts` + test (`npm test`: 14/14 pass); used by homepage cases.
+- [ ] Still to port: credibility drawer, `ProjectPreview` behaviour, `?pakiet=` preselect, Anemalo noindex; StartFlow only after confirming `tovernetStart.request` is deployed.
+- [x] Homepage (PL + EN) in direction A with C's situation cards and ecosystem map; prices from the catalogue at build time (`lib/site/pricing.ts`, template fallback). Mobile 390px ≈ 10 400px (≈ 12 screens) after trimming (product section folded into the map, compact cards, 2 facts per case). Target ≤ 8 screens not met yet: candidates are hiding the industries list and steps on phones.
+- [x] `/cennik/` in the new shell; Shop, niche selector, analytics and InquiryForm unchanged in behaviour (InquiryForm `tone="site"`). `#branze` anchor added for the nav.
+- [ ] Shop internals (`shop.module.css`, studio fonts, dark band) still in the old style; restyle with regression tests for checkout.
+- [x] NichePage generic view rebuilt in the shell (all 35 `strony-dla-*` pages). Beauty pages (kosmetyka, fryzjerzy, spa) get three paths: new site / modernisation / booking without changing the site (profile booking "dostępny", on-site calendar "w przygotowaniu"). Personal offers (`OfferGate`, preload) untouched. CTA placements keep `landing_header` / `landing_header_prices` names so PostHog funnels stay continuous.
+- [x] `/pl/uslugi/` hub and `/pl/modernizacja-strony-internetowej/` (rebuild = package price when it fits; refresh/takeover quoted; branding add-on). `/strony-dla-firm/` uses the new NichePage.
+- [x] `/pl/kontakt/` with LeadForm (labelled fields, sending/sent states, mailto fallback, same `tovernetLead.submit` action and `contact_form_submitted` event). Homepage keeps `#contact` (and `#kontakt`, `#solutions`) anchors used across the site. Consent banner restyled (light, 44px buttons), wording unchanged.
 - [ ] Verify end-to-end on test data: industry page → package → NIP lookup → checkout/offer; existing offer links and `/panel` unaffected.
 - [ ] PostHog: keep existing events; add `service_page_cta`, `assessment_requested` (no PII).
 
 ## P1 — services, products, industries, case studies
 
-- [ ] `/pl/przejecie-obslugi-strony/`, `/pl/oprogramowanie-na-zamowienie/`, `/pl/opieka-nad-strona/`, `/pl/integracje/` (status-labelled).
-- [ ] Product hub + KsięgaI/Dalvo overviews (D7); Związki via existing landing; demo-data screenshots of Tovernet Związki (never POK).
+- [x] `/pl/przejecie-obslugi-strony/`, `/pl/oprogramowanie-na-zamowienie/`, `/pl/integracje/` (status table checked 2026-12-23; lead source `booking_integration`).
+- [ ] `/pl/opieka-nad-strona/` (care plans are on `/cennik/` for now).
+- [x] `/pl/produkty/`, `/pl/produkty/ksiegai/`, `/pl/produkty/dalvo/`; 301s in `public/_redirects` (incl. `index.md`/`index.json` companions); old PL routes no longer exported, EN `/en/projekty/ksiegai|dalvo` kept with hreflang to the new PL URLs; internal links resolved through `lib/site/paths.ts`.
+- [ ] Demo-data screenshots of Tovernet Związki (never POK) for the product hub.
 - [ ] Realizacje index restyle + case-study template using `ProjectPreview`; POKIU as independent client system.
 - [ ] Industries hub; funeral (PR #2 content), associations, breeders, remaining `strony-dla-*` via the new `NichePage` template.
-- [ ] About page (company data from `SELLER`, approach, engineering).
+- [x] `/pl/o-nas/` (company data from `SELLER`, working rules; no invented team or figures).
 - [ ] Route/SEO regression: every existing URL 200 or 301; canonical/hreflang/sitemap/JSON-LD; static export; public-content tests.
 
 ## P1 — free assessment (after tax review)
@@ -62,7 +69,7 @@ Tasks are checkable only with evidence. Stop at approval/production boundaries.
 
 ## P1 — developer hub (parallel to SDK work)
 
-- [ ] `/pl/dla-deweloperow/` indexing only released resources (MCP after D9), roadmap labelled; links to owning repos' docs.
+- [x] `/pl/dla-deweloperow/`: MCP (Podgląd, config snippet), KSeF in KsięgaI (Dostępny), booking embed (W przygotowaniu), public API/SDK (W planach). No docs links until the owning repo publishes them.
 - [ ] Booking integration pages follow SDK pilot ([BOOKING_SDK_SALES_PATH.md](../sales/BOOKING_SDK_SALES_PATH.md)).
 
 ## P1 — SEO research
@@ -80,7 +87,7 @@ Tasks are checkable only with evidence. Stop at approval/production boundaries.
 
 | Need | Owner / plan | Blocks |
 |---|---|---|
-| Catalogue, quotes, orders, agreements, payments | KsięgaI `docs/plans/tovernet/*`, ksef-ai `docs/sales/MOBILE_WEBSITE_SALES_PLAN.md` | pricing parity, in-person close |
+| Catalogue, quotes, orders, agreements, payments | KsięgaI `docs/plans/tovernet/*` (quarzasiphix/ksiegai). The mobile sales plan lived in the retired ksef-ai repo; its canonical home in ksiegai is still to be confirmed by the owner | pricing parity, in-person close |
 | Booking SDK + directory | KsięgaI `docs/plans/service-commerce/18-booking-sdk-directory.md` | `/pl/integracje/` claims, beauty package inclusions |
 | CRM lead/task API | KsięgaI | assessment workflow, QR handoff |
 | QR resume links | KsięgaI (offer lifecycle) | in-person handoff |
@@ -94,3 +101,12 @@ Tasks are checkable only with evidence. Stop at approval/production boundaries.
 - [ ] `npm run build` (static export), lint, `npm run test:public-content`, relevant offer tests; record commands and results.
 - [ ] `scripts/visual-qa.mjs` at 320/375/768/1024/1440/1920 (+384) with 0 blocking findings; manual checklist `.claude/skills/tovernet-design/checklists/visual-qa.md`; screenshots in the PR.
 - [ ] Implementation review checklist passed; claims traced to sources.
+
+## Remaining after the first implementation PR (2026-12-23)
+
+- [ ] EN versions of the new PL-only pages (`lib/sitemap-entries.ts` `PL_ONLY_ROUTES`; header EN nav points to existing EN pages meanwhile).
+- [ ] Legacy dark pages (hodowcy, projekty index, case studies, poradnik, audit guides, funeral, kennel clubs) restyled to tokens; they already use the new header/footer. QA shows pre-existing issues there (small targets, decorative blur past the edge on /pl/hodowcy at 320–375).
+- [ ] Beauty sample site (ConceptSite) gallery: elements past the edge inside its clipped frame at 320–768 — same on production; page does not scroll sideways.
+- [ ] `components/SiteMenu.tsx` is unused since the header switch; remove in a cleanup PR.
+- [ ] Homepage ≤ 8 screens on phones.
+- [ ] Coordinate booking copy with the KsięgaI SDK/directory workstream (`docs/plans/service-commerce/18-booking-sdk-directory.md` on its PR branch): change "w przygotowaniu" only after a working pilot.
