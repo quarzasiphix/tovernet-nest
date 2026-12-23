@@ -56,7 +56,8 @@ Tasks are checkable only with evidence. Stop at approval/production boundaries.
 - [ ] `/pl/opieka-nad-strona/` (care plans are on `/cennik/` for now).
 - [x] `/pl/produkty/`, `/pl/produkty/ksiegai/`, `/pl/produkty/dalvo/`; 301s in `public/_redirects` (incl. `index.md`/`index.json` companions); old PL routes no longer exported, EN `/en/projekty/ksiegai|dalvo` kept with hreflang to the new PL URLs; internal links resolved through `lib/site/paths.ts`.
 - [ ] Demo-data screenshots of Tovernet Związki (never POK) for the product hub.
-- [ ] Realizacje index restyle + case-study template using `ProjectPreview`; POKIU as independent client system.
+- [x] Realizacje index `/pl/projekty/` + `/en/projekty/` in the new shell (2026-12-23): client websites, client systems (POKIU as an independent client system), products with status labels; content only from `portfolio.ts` + the already-published Servis Kamienica; Kolorowa Pasja hidden until its site answers again (case study still reachable); ItemList JSON-LD; visual QA 12/12 OK.
+- [ ] Case-study pages (`/pl/projekty/<slug>/`) restyle using `ProjectPreview`.
 - [ ] Industries hub; funeral (PR #2 content), associations, breeders, remaining `strony-dla-*` via the new `NichePage` template.
 - [x] `/pl/o-nas/` (company data from `SELLER`, working rules; no invented team or figures).
 - [ ] Route/SEO regression: every existing URL 200 or 301; canonical/hreflang/sitemap/JSON-LD; static export; public-content tests.

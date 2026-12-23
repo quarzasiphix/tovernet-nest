@@ -377,3 +377,13 @@ a.tn-node:hover { border-color: var(--tn-text-primary); }
 .tn-menu a strong .tn-status { white-space: nowrap; }
 @media (max-width: 599px) { .tn-sample { margin-inline: calc(-1 * var(--tn-margin)); border-radius: 0; border-inline: 0; } }
 .tn-paths > li { display: grid; }
+/* Work index (/pl/projekty/) */
+.tn-work .tn-actions { margin-top: var(--tn-space-4); }
+.tn-work__foot { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--tn-space-2) var(--tn-space-4); margin-top: var(--tn-space-4); }
+.tn-work__foot a { overflow-wrap: anywhere; display: inline-flex; align-items: center; min-height: 44px; }
+.tn-work__foot { align-items: center; }
+.tn-work--text { padding: var(--tn-space-6); border: 1px dashed var(--tn-border-default); border-radius: var(--tn-radius-lg); align-self: start; }
+.tn-work--text .tn-case__body { margin-top: 0; }
+.tn-prow { display: grid; gap: var(--tn-space-2) var(--tn-gutter); padding-block: var(--tn-space-5); }
+.tn-prow a { color: inherit; }
+@media (min-width: 840px) { .tn-prow { grid-template-columns: 1fr auto; align-items: center; } }

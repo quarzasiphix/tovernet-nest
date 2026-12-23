@@ -38,7 +38,7 @@ export function Shot({ src, alt, url, crop, width = 1440, height = 900, caption,
   return (
     <figure style={{ margin: 0 }}>
       <div className={`tn-shot${crop ? ' tn-shot--crop' : ''}`}>
-        {url && <div className="tn-shot__bar" aria-hidden="true"><i /><i /><i /><span>{url}</span></div>}
+        {url && <div className="tn-shot__bar" aria-hidden="true" data-agent-exclude=""><i /><i /><i /><span>{url}</span></div>}
         <img src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
       </div>
       {caption && <figcaption className="tn-figcap tn-meta">{caption}</figcaption>}
