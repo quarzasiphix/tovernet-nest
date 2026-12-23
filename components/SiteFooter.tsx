@@ -5,7 +5,7 @@ import PhoneCTA from './PhoneCTA';
 import SellerFooter from './legal/SellerFooter';
 import { funeralHref } from '@/lib/funeral-solution';
 
-export default function SiteFooter({ locale }: { locale: string }) {
+export default function SiteFooter({ locale, hidePetTransport = false }: { locale: string; hidePetTransport?: boolean }) {
   const t = useTranslations('footer');
   const tn = useTranslations('nav');
 
@@ -71,12 +71,14 @@ export default function SiteFooter({ locale }: { locale: string }) {
                 <li>
                   <a href={locale === 'pl' ? '/pl/darmowy-generator-faktur/' : '/en/free-invoice-generator/'} className="hover:text-tovernet-400 transition-colors">{locale === 'pl' ? 'Darmowy generator faktur' : 'Free invoice generator'}</a>
                 </li>
-                <li>
-                  {/* TODO: swap back to https://globalpet.online once GlobalPet Transport's licence comes through */}
-                  <a href="https://www.facebook.com/share/194QgDs1Nu/" target="_blank" rel="noopener noreferrer" className="hover:text-globalpet-400 transition-colors">
-                    {t('globalPet')}
-                  </a>
-                </li>
+                {!hidePetTransport && (
+                  <li>
+                    {/* TODO: swap back to https://globalpet.online once GlobalPet Transport's licence comes through */}
+                    <a href="https://www.facebook.com/share/194QgDs1Nu/" target="_blank" rel="noopener noreferrer" className="hover:text-globalpet-400 transition-colors">
+                      {t('globalPet')}
+                    </a>
+                  </li>
+                )}
                 <li>
                   <a href={`/${locale}/projekty/anemalo`} className="hover:text-anemalo-400 transition-colors">
                     {t('anemalo')}
