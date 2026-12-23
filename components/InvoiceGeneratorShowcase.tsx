@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { localePath } from '@/lib/site/paths';
 import { ArrowRight, ArrowUpRight, FileText, CheckCircle2, Globe } from 'lucide-react';
 import SiteNav from '@/components/SiteNav';
 import SiteFooter from '@/components/SiteFooter';
@@ -79,7 +80,7 @@ export default function InvoiceGeneratorShowcase({ locale }: { locale: Locale })
         <section className="py-14 max-w-3xl">
           <h2 className="text-2xl md:text-3xl font-bold mb-4">{c.why}</h2>
           <p className="text-gray-300 leading-relaxed mb-6">{c.body}</p>
-          <a href={`/${locale}/projekty/${c.project}/`} className={`inline-flex items-center gap-2 font-semibold ${accent} hover:text-white`}>{c.about}<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
+          <a href={localePath(locale, `/projekty/${c.project}/`)} className={`inline-flex items-center gap-2 font-semibold ${accent} hover:text-white`}>{c.about}<ArrowRight className="h-4 w-4" aria-hidden="true" /></a>
           <div className="mt-8"><a href={pl ? 'https://dalvo.work/pl/narzedzia/generator-faktur-holandia-usa' : 'https://www.ksiegai.pl/darmowy-generator-faktur/'} className="inline-flex gap-2 items-center text-gray-300 hover:text-white"><Globe className="h-5 w-5 shrink-0" aria-hidden="true" />{c.other}<ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" /></a></div>
         </section>
       </main>

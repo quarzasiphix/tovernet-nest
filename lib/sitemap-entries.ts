@@ -15,8 +15,6 @@ const STATIC_ROUTES: StaticRoute[] = [
   { path: '/hodowcy', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/projekty', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/projekty/gryfin-york', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/projekty/ksiegai', priority: 0.7, changeFrequency: 'monthly' },
-  { path: '/projekty/dalvo', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/projekty/anemalo', priority: 0.7, changeFrequency: 'monthly' },
   { path: '/projekty/kolorowa-pasja', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/projekty/pokiu', priority: 0.6, changeFrequency: 'monthly' },
@@ -27,6 +25,12 @@ const STATIC_ROUTES: StaticRoute[] = [
   { path: '/polityka-prywatnosci', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/regulamin', priority: 0.3, changeFrequency: 'yearly' },
   { path: '/umowa-powierzenia', priority: 0.2, changeFrequency: 'yearly' },
+];
+
+/** Redesigned pages that exist in Polish only (app/[locale]/…, generateStaticParams = pl). */
+export const PL_ONLY_ROUTES = [
+  '/uslugi/', '/modernizacja-strony-internetowej/', '/przejecie-obslugi-strony/', '/oprogramowanie-na-zamowienie/',
+  '/integracje/', '/produkty/', '/dla-deweloperow/', '/o-nas/', '/kontakt/',
 ];
 
 function alternatesFor(pathByLocale: Record<'pl' | 'en', string>) {
@@ -40,6 +44,16 @@ function alternatesFor(pathByLocale: Record<'pl' | 'en', string>) {
 
 export function generateSitemapEntries(): MetadataRoute.Sitemap {
   const entries: MetadataRoute.Sitemap = [];
+
+  // Redesign 2026-12-23: Polish-only pages (EN counterparts pending) and moved product pages.
+  for (const path of PL_ONLY_ROUTES) {
+    entries.push({ url: `${SITE_URL}/pl${path}`, lastModified: new Date(), changeFrequency: 'monthly', priority: path === '/uslugi/' || path === '/produkty/' ? 0.8 : 0.7 });
+  }
+  for (const slug of ['ksiegai', 'dalvo']) {
+    const alternates = { languages: { pl: `${SITE_URL}/pl/produkty/${slug}/`, en: `${SITE_URL}/en/projekty/${slug}` } };
+    entries.push({ url: `${SITE_URL}/pl/produkty/${slug}/`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.8, alternates });
+    entries.push({ url: `${SITE_URL}/en/projekty/${slug}`, lastModified: new Date(), changeFrequency: 'monthly', priority: 0.7, alternates });
+  }
 
   // Polish-only niche landing pages, outside the locale tree.
   for (const niche of NICHES) {

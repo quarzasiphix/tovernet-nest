@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { localePath } from '@/lib/site/paths';
 import { useTranslations } from 'next-intl';
 import { unstable_setRequestLocale } from 'next-intl/server';
 import { ArrowRight, BookOpen, Users, FileCheck, Trophy, Receipt, History, Building2, ShieldCheck, LayoutDashboard, FileUp, Clock3, UserPlus, Calculator, QrCode, ScanLine, KeyRound, Lock, ExternalLink } from 'lucide-react';
@@ -244,7 +245,7 @@ export default function KennelClubsPage({ params: { locale } }: { params: { loca
               </div>
             </div>
             <a
-              href={`/${locale}/projekty/ksiegai`}
+              href={localePath(locale, '/projekty/ksiegai')}
               className="inline-flex items-center gap-2 bg-ksiegai-gradient text-white px-6 py-3 rounded-lg font-semibold hover:opacity-90 transition-opacity flex-shrink-0"
             >
               {t('ksiegaiBanner.cta')}

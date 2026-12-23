@@ -17,6 +17,7 @@ export async function generateMetadata({ params: { locale } }: { params: { local
   return buildMetadata({
     locale,
     path: '/projekty/ksiegai',
+    otherLocalePath: '/produkty/ksiegai/',
     title: isPolish
       ? 'KsięgaI — Architektura Systemu | TOVERNET'
       : "KsięgaI — System Architecture | TOVERNET",
@@ -29,6 +30,10 @@ export async function generateMetadata({ params: { locale } }: { params: { local
     type: 'article',
   });
 }
+
+// Polish version moved to /pl/produkty/… (301 in public/_redirects); only English is exported here.
+export const generateStaticParams = () => [{ locale: 'en' }];
+export const dynamicParams = false;
 
 export default function KsiegaiCaseStudy({ params: { locale } }: { params: { locale: 'pl' | 'en' } }) {
   unstable_setRequestLocale(locale);

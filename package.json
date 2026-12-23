@@ -7,6 +7,7 @@
     "build": "next build && node scripts/public-content-companions.mjs out https://tovernet.online locale-root",
     "start": "next start",
     "lint": "next lint",
+    "test": "node --test lib/tovernet/portfolio.test.ts",
     "test:public-content": "node --test scripts/public-content-companions.test.mjs"
   },
   "dependencies": {

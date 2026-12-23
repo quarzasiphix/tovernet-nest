@@ -5,6 +5,7 @@
 // Usage:
 //   node scripts/visual-qa.mjs <out-dir> <url> [url...]
 //   WIDTHS=360,1440 FULL=0 node scripts/visual-qa.mjs ...
+//   PROXY_GATEWAY=1 (local only: serve gateway calls despite CORS) DISMISS_CONSENT=1 (hide the banner)
 // Playwright is not a project dependency: set PLAYWRIGHT_MODULE to an installed copy
 // (e.g. $(npm root -g)/playwright) and optionally CHROMIUM to a browser binary.
 //
@@ -33,6 +34,18 @@ let blocking = 0;
 for (const url of urls) {
   for (const width of WIDTHS) {
     const page = await browser.newPage({ viewport: { width, height: width < 600 ? 844 : 900 } });
+    if (process.env.PROXY_GATEWAY) {
+      // Local renders only: the gateway's CORS allows https://tovernet.online, so fetch it from
+      // Node and hand the browser the answer (catalogue, lookups) with a permissive header.
+      await page.route('https://api.ksiegai.pl/**', async (route) => {
+        if (route.request().method() === 'OPTIONS') return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*', 'access-control-allow-headers': '*', 'access-control-allow-methods': 'POST, GET, OPTIONS' } });
+        const res = await route.fetch({ headers: { ...route.request().headers(), origin: 'https://tovernet.online' } });
+        await route.fulfill({ response: res, headers: { ...res.headers(), 'access-control-allow-origin': '*' } });
+      });
+    }
+    if (process.env.DISMISS_CONSENT) {
+      await page.addInitScript(() => { try { localStorage.setItem('tovernet_consent', JSON.stringify({ v: 1, analytics: false, at: new Date().toISOString() })); } catch {} });
+    }
     await page.goto(url, { waitUntil: 'networkidle', timeout: 60000 });
     await page.waitForTimeout(500);
     const result = await page.evaluate(({ width, MIN_TARGET }) => {
