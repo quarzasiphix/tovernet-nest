@@ -1,7 +1,9 @@
 # Tovernet corporate website redesign — product-led technology company
 
 Date: 2026-12-23 | Status: founder-requested direction; design and implementation proposal, not shipped.
-Companion: [implementation backlog](CORPORATE_REDESIGN_TODO.md).
+Companion: [implementation backlog](CORPORATE_REDESIGN_TODO.md). Document index: [README.md](README.md).
+
+> Update 2026-12-23 (design-system stage): the proposed tokens in §3 are now defined and justified in the design skill [`.claude/skills/tovernet-design/`](../../.claude/skills/tovernet-design/SKILL.md) with values in `styles/tovernet-tokens.css` (the skill wins where they differ). Audit: [AUDIT_2026-12-23.md](AUDIT_2026-12-23.md); positioning: [POSITIONING.md](POSITIONING.md); IA: [INFORMATION_ARCHITECTURE.md](INFORMATION_ARCHITECTURE.md); concepts awaiting approval: [VISUAL_DIRECTIONS.md](VISUAL_DIRECTIONS.md).
 Related: [ecosystem vision](../white-label-ecosystem-vision.md), [website sales/checkout](../sales/WEBSITE_CHECKOUT_INTEGRATION.md), [offer lifecycle](../offers/README.md), PR #7 (booking SDK/directory marketing), PR #2 (funeral), PR #1 (Związki), PR #3 (billing details). Check current branch/PR status before implementing; do not assume any open branch is deployed.
 
 ## 1. Positioning and decisions
