@@ -128,6 +128,8 @@ html { scroll-padding-top: calc(var(--tn-header-h) + var(--tn-space-4)); }
 .tn-lang:hover { color: var(--tn-text-primary) !important; background: var(--tn-bg-subtle); }
 @media (min-width: 600px) { .tn-hdr__cta { display: inline-flex !important; } }
 @media (min-width: 1024px) {
+  .tn-hdr .tn-site-logo { font-size: var(--tn-type-h3); }
+  .tn-hdr .tn-site-logo img { width: var(--tn-space-7); height: var(--tn-space-7); }
   .tn-nav { display: flex; align-items: center; margin-left: var(--tn-space-2); }
   .tn-menu-btn { display: none; }
   .tn-hdr__desk { display: inline-flex !important; }
@@ -334,6 +336,7 @@ textarea.tn-input { min-height: 8rem; resize: vertical; }
 .tn-links a > span:first-child { min-width: 0; }
 .tn-links .tn-status { white-space: normal; text-align: right; }
 @media (min-width: 1024px) and (max-width: 1279px) {
+  .tn-hdr .tn-site-logo img { width: var(--tn-space-6); height: var(--tn-space-6); }
   .tn-nav__link { padding: 0 var(--tn-space-2); }
   .tn-lang.tn-hdr__desk { display: none !important; }
   .tn-hdr__in { gap: var(--tn-space-3); }
